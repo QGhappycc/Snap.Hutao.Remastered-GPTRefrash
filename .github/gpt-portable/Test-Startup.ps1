@@ -20,6 +20,7 @@ try {
         Start-Sleep 1
         if ($window -and $window.HasExited) {
             Write-Output "::notice::First-run process $($window.Id) exited with $($window.ExitCode)"
+            if ($stable -gt 0) { throw 'First-run application exited after showing the versioned window' }
             $window = $null
             $stable = 0
         }
@@ -47,9 +48,15 @@ try {
     Write-Output '::notice::Window 0.2.10.261227 stayed responsive with isolated profile for ten consecutive samples'
 } catch {
     Write-Output "::error::Startup line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message -replace '[\r\n]+',' ')"
+    Start-Sleep 2
     $events = Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000,1001,1026;StartTime=$start} -ErrorAction SilentlyContinue
     foreach ($event in $events) {
         if ($event.Message -notmatch 'Snap\.Hutao\.Remastered') { continue }
+        if ($event.Id -eq 1000) {
+            $values = $event.Properties.Value
+            Write-Output "::notice::Module $($values[3]) error $($values[6]) offset $($values[7])"
+            continue
+        }
         $codes = [regex]::Matches($event.Message,'(?i)\b(?:0x)?[0-9a-f]{8}\b|[\w.]+Exception\b|[\w.]+\.dll\b').Value |
             Select-Object -Unique -First 12
         Write-Output "::notice::Application event $($event.Id) $($codes -join ' ')"

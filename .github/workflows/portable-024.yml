@@ -1,86 +1,69 @@
-name: Diagnose the WinUI startup error in the provisional Home package
+name: Package 0.2.10.261227 for GPTRefrash
 on:
   push:
     branches: [release/0.2.10.261227]
 permissions:
   contents: write
 jobs:
-  diagnose:
+  package:
     if: >-
-      github.repository_id == '1508607949' && github.ref == 'refs/heads/release/0.2.10.261227' && startsWith(github.event.head_commit.message, 'test: compare Home startup')
+      github.repository_id == '1508607949' && github.ref == 'refs/heads/release/0.2.10.261227' && startsWith(github.event.head_commit.message, 'release: build 0.2.10.261227')
     runs-on: windows-latest
-    timeout-minutes: 15
-    steps:
-      - name: Fetch the unpublished candidate
+    timeout-minutes: 90
+    defaults:
+      run:
         shell: pwsh
+        working-directory: .github/gpt-portable
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11'
+      - name: Receive a short-lived source URL on the Windows runner
         env:
           GH_TOKEN: ${{ github.token }}
+        run: python build.py receive
+      - name: Prepare verified source snapshot
+        run: python build.py prepare
+      - name: Release tests and view model bindings
+        run: python build.py tests
+      - name: Verify updater integrity checks and data retention offline
+        run: ./Test-PortableUpdate.ps1
+      - name: Restore Cake
+        run: python build.py tools
+      - name: Publish Native AOT x64 application
+        run: python build.py native
+      - name: Check XAML and unpackaged runtime
+        run: python build.py validate
+      - name: Publish portable launcher
+        run: python build.py launcher_files
+      - name: Package and verify both archives with pinned offline resources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python build.py pack
+      - name: Test updater in Windows PowerShell 5.1
         run: |
-          trap { Write-Output "::error::Inputs line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message)"; exit 1 }
-          Set-Location $env:RUNNER_TEMP
-          $repo = $env:GITHUB_REPOSITORY
-          $d = gh api "repos/$repo/releases/499529434" | ConvertFrom-Json
-          if ($LASTEXITCODE -or !$d.draft -or $d.tag_name -cne 'v0.2.10.261227') { throw 'Not the expected candidate' }
-          $name = 'Snap.Hutao.Remastered-0.2.10.261227-Portable-Full-win-x64.zip'
-          gh release download v0.2.10.261227 -R $repo -p $name
-          if ($LASTEXITCODE -or (Get-FileHash $name).Hash -ne '7ff0cb4234d35e0bc6103aad9eb7ef11799193e209582a95c7d1e33c2ae3027f') { throw 'Unexpected new package' }
-          7z.exe x -y -oNew $name | Out-Null
-          if ($LASTEXITCODE) { throw 'Cannot extract new package' }
-      - name: Report only public WinUI module locations on a disposable, signed-out launch
-        shell: pwsh
+          Push-Location package
+          $result = cmd.exe /c Update-Portable.cmd -CheckOnly -NonInteractive | Out-String
+          if ($LASTEXITCODE -or !$result.Contains('QGhappycc/Snap.Hutao.Remastered-GPTRefrash') -or !$result.Contains('0.2.10.261227')) { throw 'Current version or repository mismatch' }
+          Pop-Location
+      - name: Attach four verified assets to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python build.py upload
+      - name: Verify launcher, first-run component recovery and isolated profile
+        id: smoke
+        run: ./Test-Startup.ps1
+      - name: Isolate startup failures using clean profiles and different public data
+        if: failure() && steps.smoke.outcome == 'failure'
         run: |
-          trap { Write-Output "::error::Launch line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message)"; exit 1 }
-          Set-Location $env:RUNNER_TEMP
-          $folder = Join-Path $env:RUNNER_TEMP 'LocalCrash'
-          $null = New-Item -ItemType Directory -Path $folder
-          $env:SNAP_HUTAO_PROFILE_ROOT = "$env:RUNNER_TEMP\Profile"
-          $null = New-Item -ItemType Directory -Path $env:SNAP_HUTAO_PROFILE_ROOT
-          Set-Content -Encoding utf8NoBOM -Path "$env:SNAP_HUTAO_PROFILE_ROOT/settings.json" -Value '{"Snap::Hutao::Application::Update::LastVersion":"0.2.10.261227","Snap::Hutao::Application::Elevation::AutoRestartAsAdmin":false}'
-          $key = 'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\Snap.Hutao.Remastered.exe'
-          if (Test-Path $key) { throw 'A crash collection policy already exists' }
-          try {
-            $null = New-Item -Path $key -Force
-            $null = New-ItemProperty -LiteralPath $key -Name DumpFolder -Value $folder -PropertyType ExpandString
-            $null = New-ItemProperty -LiteralPath $key -Name DumpType -Value 1 -PropertyType DWord
-            $p = Start-Process "$env:RUNNER_TEMP\New\App\Snap.Hutao.Remastered.exe" -PassThru -WorkingDirectory "$env:RUNNER_TEMP\New\App"
-            if (!$p.WaitForExit(20000)) { $p.Kill(); throw 'Did not reproduce' }
-            Write-Output "::notice::Application exit code $($p.ExitCode)"
-            Start-Sleep -Seconds 3
-          } finally {
-            Remove-Item -LiteralPath $key -Force -ErrorAction SilentlyContinue
-          }
-          try {
-            $dmp = Get-ChildItem -LiteralPath $folder -Filter 'Snap.Hutao.Remastered*.dmp' | Select-Object -First 1
-            if (!$dmp) { throw 'No diagnostic from Windows Error Reporting' }
-            @'
-          # Read the exception thread from our test app. Keep only public UI library
-          # locations. Never export a dump, stack data, private symbols or paths.
-          from pathlib import Path
-          import struct,sys
-          raw=Path(sys.argv[1]).read_bytes()
-          def u32(i):return struct.unpack_from('<I',raw,i)[0]
-          def u64(i):return struct.unpack_from('<Q',raw,i)[0]
-          assert raw[:4]==b'MDMP'
-          entries={u32(p):u32(p+8) for p in range(u32(12),u32(12)+12*u32(8),12)}
-          ex=entries[6]
-          modules=entries[4]
-          dlls={}
-          for index in range(u32(modules)):
-              m=modules+4+108*index
-              name=u32(m+20)
-              file=raw[name+4:name+4+u32(name)].decode('utf-16le').split('\\')[-1].lower()
-              if file in ('winui3package.dll','microsoft.ui.xaml.dll','microsoft.windowsappsdk.dll'):
-                  dlls[file]=(u64(m),u64(m)+u32(m+8))
-          threads=entries[3]
-          for i in range(u32(threads)):
-              t=threads+4+i*48
-              if u32(t)!=u32(ex):continue
-              rva=u32(t+36)
-              for file,(start,end) in dlls.items():
-                  frames=[hex(pc-start) for pc in [u64(ex+24)]+[u64(a) for a in range(rva,rva+u32(t+32)-7,8)] if start<=pc<end]
-                  print('::notice::',file,'symbol locations',','.join(dict.fromkeys(frames))[:320])
-          '@ | python - $dmp.FullName
-            if ($LASTEXITCODE) { throw 'Could not decode the Windows report' }
-          } finally {
-            Remove-Item -LiteralPath $folder -Recurse -Force
+          $work = Join-Path $env:RUNNER_TEMP 'Hutao Isolated'
+          $full = Resolve-Path 'release/*-Portable-Full-win-x64.zip'
+          7z.exe x -y "-o$work" $full.Path | Out-Null
+          if ($LASTEXITCODE) { throw 'Diagnostic extraction failed' }
+          foreach ($scenario in 'Disabled','Default','Offline','Live') {
+            powershell.exe -NoProfile -File ./Test-HomeUI.ps1 -InstallRoot $work -Scenario $scenario
+            Write-Output "::notice::Isolated Home $scenario exit $LASTEXITCODE"
           }

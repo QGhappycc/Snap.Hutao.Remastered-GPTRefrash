@@ -45,7 +45,10 @@ public sealed partial class AnnouncementViewModel : Abstraction.ViewModel
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(RedeemCodeItems))]
+    [NotifyPropertyChangedFor(nameof(HasRedeemCodes))]
     public partial ImmutableArray<CodeWrapper> RedeemCodes { get; set; } = [];
+
+    public bool HasRedeemCodes => !RedeemCodes.IsDefaultOrEmpty;
 
     // Keep immutable service results inside the view model; cross the WinRT
     // ItemsSource boundary with a reference-type list rather than a boxed struct.

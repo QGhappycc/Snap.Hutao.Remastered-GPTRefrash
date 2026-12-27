@@ -9,6 +9,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 trap { Write-Output "::error::$version line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message -replace '[\r\n]+',' ')"; exit 1 }
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Hosted runner required' }
+. "$PSScriptRoot/../HomeTestProfile.ps1"
 $catalog = Get-Content -LiteralPath "$PSScriptRoot/published.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $root = Join-Path $env:RUNNER_TEMP 'Update from earlier releases'
 $base = 'https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download'
@@ -94,8 +95,8 @@ foreach ($entry in $catalog.PSObject.Properties) {
         $markers = @('App/BundledImages/marker.txt','App/BundledMetadata/marker.txt','App/OfflineContentDelivery/marker.txt','Snap.Hutao.Data/marker.txt')
         $nonce = [guid]::NewGuid().ToString()
         foreach ($marker in $markers) { Set-Content -LiteralPath $marker -Value $nonce -Encoding ascii }
-        $state = @{ 'Snap::Hutao::Application::Update::LastVersion'=$version; 'Snap::Hutao::Application::Elevation::AutoRestartAsAdmin'=$false }
-        [IO.File]::WriteAllText("$work\Snap.Hutao.Data\settings.json", ($state | ConvertTo-Json), [Text.UTF8Encoding]::new($false))
+        $state = New-HomeTestProfile $version 'Default'
+        [IO.File]::WriteAllText("$work\Snap.Hutao.Data\settings.json", ($state | ConvertTo-Json -Depth 6), [Text.UTF8Encoding]::new($false))
         $settingsHash = (Get-FileHash 'Snap.Hutao.Data/settings.json').Hash
         $check = cmd.exe /d /c "$command -CheckOnly -NonInteractive" | Out-String
         if ($LASTEXITCODE -or !$check.Contains("$base/v$latest/$output") -or (Test-Path 'App/.local-components-checked')) { throw 'Update selection failed' }

@@ -33,6 +33,12 @@ def verify(app):
                  'GetScheduleAsync', 'GetBirthdaysAsync', 'HomeAnnouncementActPreviewEnabled',
                  'IsHomeAnnouncementActivityCalendarPresented', 'UseCookies = false', 'AllowAutoRedirect = false'):
         assert name in home, name
+    # A collapsed CommandBar on Home can fire Loaded without an OverflowPopup.
+    # The native acrylic handler assumes one exists and aborts startup.
+    page = (app / 'UI/Xaml/View/Page/AnnouncementPage.xaml').read_text(encoding='utf-8')
+    assert '<CommandBar' not in page and '<AppBarButton' not in page
+    assert 'x:Load="{x:Bind DataContext.HasRedeemCodes, Mode=OneWay}"' in page
+    assert 'OnCopyCodeLoaded' in page and 'OnCopyCodeUnloaded' in page
     assert not any((app / path).exists() for path in REMOVED)
     for view in ('GuideView.xaml', 'Page/SettingPage.xaml', 'Page/AnnouncementPage.xaml', 'Card/CalendarCard.xaml'):
         path = app / 'UI/Xaml/View' / view

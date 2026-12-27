@@ -5,7 +5,6 @@
     xmlns:cw="using:CommunityToolkit.WinUI"
     xmlns:cwm="using:CommunityToolkit.WinUI.Media"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:essential="using:WinUI3Package"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mxi="using:Microsoft.Xaml.Interactivity"
     xmlns:shux="using:Snap.Hutao.Remastered.UI.Xaml"
@@ -128,66 +127,64 @@
                     <EntranceThemeTransition FromVerticalOffset="50"/>
                     <RepositionThemeTransition IsStaggeringEnabled="False"/>
                 </StackPanel.ChildrenTransitions>
-                <Border
+                <!-- The global CommandBar acrylic helper expects an OverflowPopup even
+                     when its parent is collapsed. A single optional action has no overflow. -->
+                <Button
+                    x:Name="HomeRedeemCodes"
+                    AutomationProperties.AutomationId="HomeRedeemCodes"
                     HorizontalAlignment="Right"
-                    cw:Effects.Shadow="{ThemeResource CompatCardShadow}"
-                    Visibility="{x:Bind DataContext.RedeemCodeItems, Converter={StaticResource EmptyCollectionToVisibilityConverter}, Mode=OneWay}">
-                    <Grid Style="{ThemeResource AcrylicGridCardStyle}">
-                        <CommandBar DefaultLabelPosition="Right">
-                            <AppBarButton
-                                Icon="{shuxm:FontIcon Glyph=&#xE728;}"
-                                Label="{shuxm:ResourceString Name=ViewPageAnnouncementRedeemCodeLabel}">
-                                <AppBarButton.Flyout>
-                                    <Flyout
-                                        essential:FlyoutHelper.AcrylicWorkaround="True"
-                                        FlyoutPresenterStyle="{ThemeResource FlyoutPresenterPadding12Style}"
-                                        Placement="BottomEdgeAlignedRight">
-                                        <ItemsControl ItemsPanel="{ThemeResource StackPanelSpacing8Template}" ItemsSource="{x:Bind DataContext.RedeemCodeItems, Mode=OneWay}">
-                                            <ItemsControl.ItemTemplate>
-                                                <DataTemplate x:DataType="shwhtem:CodeWrapper">
-                                                    <Grid
-                                                        Padding="8"
-                                                        ColumnSpacing="12"
-                                                        Style="{ThemeResource GridShimmerStyle}">
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition/>
-                                                            <ColumnDefinition Width="auto"/>
-                                                        </Grid.ColumnDefinitions>
-                                                        <StackPanel Grid.Column="0">
-                                                            <TextBlock
-                                                                IsTextSelectionEnabled="True"
-                                                                Style="{ThemeResource BaseTextBlockStyle}"
-                                                                Text="{x:Bind Code, Mode=OneTime}"
-                                                                TextTrimming="CharacterEllipsis"
-                                                                TextWrapping="NoWrap"/>
-                                                            <TextBlock
-                                                                Opacity="0.7"
-                                                                Style="{ThemeResource CaptionTextBlockStyle}"
-                                                                Text="{x:Bind Title, Mode=OneTime}"
-                                                                TextTrimming="CharacterEllipsis"
-                                                                TextWrapping="NoWrap"/>
-                                                        </StackPanel>
-                                                        <wl:LiquidGlassButton
-                                                            Grid.Column="1"
-                                                            VerticalAlignment="Stretch"
-                                                            shuxcth:ControlMaterialState.IsManaged="True"
-                                                            Background="Transparent"
-                                                            CommandParameter="{x:Bind Code, Mode=OneTime}"
-                                                            Content="{StaticResource FontIconContentCopy}"
-                                                            FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                                            Loaded="OnCopyCodeLoaded"
-                                                            Style="{StaticResource ButtonRevealStyle}"
-                                                            Unloaded="OnCopyCodeUnloaded"/>
-                                                    </Grid>
-                                                </DataTemplate>
-                                            </ItemsControl.ItemTemplate>
-                                        </ItemsControl>
-                                    </Flyout>
-                                </AppBarButton.Flyout>
-                            </AppBarButton>
-                        </CommandBar>
-                    </Grid>
-                </Border>
+                    x:Load="{x:Bind DataContext.HasRedeemCodes, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon FontSize="16" Glyph="&#xE728;"/>
+                        <TextBlock Text="{shuxm:ResourceString Name=ViewPageAnnouncementRedeemCodeLabel}"/>
+                    </StackPanel>
+                    <Button.Flyout>
+                        <Flyout
+                            FlyoutPresenterStyle="{ThemeResource FlyoutPresenterPadding12Style}"
+                            Placement="BottomEdgeAlignedRight">
+                            <ItemsControl ItemsPanel="{ThemeResource StackPanelSpacing8Template}" ItemsSource="{x:Bind DataContext.RedeemCodeItems, Mode=OneWay}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="shwhtem:CodeWrapper">
+                                        <Grid
+                                            Padding="8"
+                                            ColumnSpacing="12"
+                                            Style="{ThemeResource GridShimmerStyle}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition Width="auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock
+                                                    IsTextSelectionEnabled="True"
+                                                    Style="{ThemeResource BaseTextBlockStyle}"
+                                                    Text="{x:Bind Code, Mode=OneTime}"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    TextWrapping="NoWrap"/>
+                                                <TextBlock
+                                                    Opacity="0.7"
+                                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                                    Text="{x:Bind Title, Mode=OneTime}"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    TextWrapping="NoWrap"/>
+                                            </StackPanel>
+                                            <wl:LiquidGlassButton
+                                                Grid.Column="1"
+                                                VerticalAlignment="Stretch"
+                                                shuxcth:ControlMaterialState.IsManaged="True"
+                                                Background="Transparent"
+                                                CommandParameter="{x:Bind Code, Mode=OneTime}"
+                                                Content="{StaticResource FontIconContentCopy}"
+                                                FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                                Loaded="OnCopyCodeLoaded"
+                                                Style="{StaticResource ButtonRevealStyle}"
+                                                Unloaded="OnCopyCodeUnloaded"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
 
                 <Grid
                     x:Name="ActivityCalendarGrid"

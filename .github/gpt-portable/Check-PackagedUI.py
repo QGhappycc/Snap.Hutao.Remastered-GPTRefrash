@@ -21,7 +21,7 @@ def count_limits(data, high, low):
     return len(re.findall(constant(high) + constant(low), data, re.S))
 
 def verify(pri):
-    for marker in ("HomeActivityCalendar", "HomeDashboard", "HomeBirthdayCalendar", "HomeBirthdayName"):
+    for marker in ("HomeActivityCalendar", "HomeDashboard", "HomeBirthdayCalendar", "HomeBirthdayName", "HomeRedeemCodes"):
         assert marker.encode("utf-16le") in pri, f"Missing Home control {marker}"
     for marker in ("HutaoAnnouncementControl", "HutaoAnnouncementTemplate", "GameAnnouncementPivot",
                    "AnnouncementPivotItemContentTemplate", "ViewPageSettingHomeAnnouncementRegionHeader",

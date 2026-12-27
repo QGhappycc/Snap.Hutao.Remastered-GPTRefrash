@@ -17,26 +17,32 @@ $exe = "$InstallRoot\App\Snap.Hutao.Remastered.exe"
 if ((Get-Item $exe).VersionInfo.ProductVersion -ne $version) { throw 'Unexpected executable version' }
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 
-$root = Join-Path $env:RUNNER_TEMP ('Home ' + [guid]::NewGuid())
+. "$PSScriptRoot/HomeTestProfile.ps1"
+$upgraded = $Origin -ne 'fresh'
+if ($upgraded) {
+    if ($Scenario -ne 'Default' -or $Origin -notmatch '^0\.(1\.3\.261225|2\.[4-9]\.261226)$' -or
+        (Split-Path $InstallRoot -Leaf) -ne $Origin -or !(Test-Path "$InstallRoot\Snap.Hutao.Data\marker.txt")) {
+        throw 'Not an isolated archived installation'
+    }
+    # Exercise the upgraded directory and its preserved settings in place.
+    $root = $InstallRoot
+} else {
+    $root = Join-Path $env:RUNNER_TEMP ('Home ' + [guid]::NewGuid())
+}
 $profile = "$root\Snap.Hutao.Data"
 $cache = "$profile\Cache\Calendar"
 New-Item -ItemType Directory -Path $cache -Force | Out-Null
-$null = New-Item -ItemType Junction -Path "$root\App" -Target "$InstallRoot\App"
-Copy-Item "$InstallRoot\Snap.Hutao.Portable.exe","$InstallRoot\portable-version.txt" $root
 $utf8 = [Text.UTF8Encoding]::new($false)
-$state = @{
-    'Snap::Hutao::Application::Update::LastVersion' = $version
-    'Snap::Hutao::Application::Elevation::AutoRestartAsAdmin' = $false
-    'Snap::Hutao::UI::Home::Announcement::ActPreviewEnabled' = ($Scenario -eq 'Preview')
-    'Snap::Hutao::UI::Home::Announcement::ActivityCalendar::Presented' = ($Scenario -ne 'Disabled')
-    'Snap::Hutao::UI::Home::Card::Calendar::Presented' = $true
+if ($upgraded) {
+    $prior = Get-Content "$profile\settings.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($prior.'Snap::Hutao::Application::Update::LastVersion' -ne $Origin -or
+        !$prior.'Snap::Hutao::Web::Homa::ExcludedAnnouncementIds'.'9000001') { throw 'Prior settings missing' }
+} else {
+    $null = New-Item -ItemType Junction -Path "$root\App" -Target "$InstallRoot\App"
+    Copy-Item "$InstallRoot\Snap.Hutao.Portable.exe","$InstallRoot\portable-version.txt" $root
+    $state = New-HomeTestProfile $version $Scenario
+    [IO.File]::WriteAllText("$profile\settings.json", ($state | ConvertTo-Json -Depth 6), $utf8)
 }
-foreach ($card in 'Achievement','DailyNote','GachaStatistics','LaunchGame','SignIn','TravelersDiary') {
-    $state["Snap::Hutao::UI::Home::Card::${card}::Presented"] = $false
-}
-# Let previous excluded announcement IDs survive as inert data, as on an upgrade.
-$state['Snap::Hutao::Web::Homa::ExcludedAnnouncementIds'] = @{ '9000001'='2026-12-30T00:00:00Z' }
-[IO.File]::WriteAllText("$profile\settings.json", ($state | ConvertTo-Json -Depth 6), $utf8)
 
 if ($Scenario -notin 'Live','Offline') {
     $now = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
@@ -92,7 +98,11 @@ try {
         $proc.Refresh()
         if (!$proc.MainWindowHandle -or !$proc.Responding -or !(Test-Path "$profile\Userdata.db")) { continue }
         try {
-            $screen = [AutomationElement]::FromHandle($proc.MainWindowHandle)
+            # The changelog is a separate owned window after an upgrade.
+            $filter = [PropertyCondition]::new([AutomationElement]::ProcessIdProperty, [int]$proc.Id)
+            $windows = [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $filter)
+            $screen = $windows | Where-Object { $_.Current.Name.Contains($version) } | Select-Object -First 1
+            if (!$screen) { continue }
             $elements = $screen.FindAll([TreeScope]::Descendants, [Condition]::TrueCondition)
             $names = @()
             $ids = @()
@@ -102,8 +112,8 @@ try {
             }
         } catch [ElementNotAvailableException] { continue }
         $joined = $names -join '|'
-        if (($ids -contains 'HutaoAnnouncementControl') -or ($ids -contains 'GameAnnouncementPivot') -or $joined -match 'Forbidden notice|Expired sample|01/01 08:00 .*1970') {
-            throw 'Obsolete announcement or expired activity is visible'
+        if (($ids -contains 'HutaoAnnouncementControl') -or ($ids -contains 'GameAnnouncementPivot') -or ($ids -contains 'HomeRedeemCodes') -or $joined -match 'Forbidden notice|Expired sample|01/01 08:00 .*1970') {
+            throw 'Obsolete announcement, empty code button or expired activity is visible'
         }
         $observedNames = @($names | Where-Object { $_ -match 'sample|Home|Calendar|material|birthday' } | Select-Object -First 14)
         $markers = @($ids | Where-Object { $_ -match '^(Home|Calendar|Guide|Birthday|Exception)' } | Sort-Object -Unique | Select-Object -First 15)
@@ -139,6 +149,13 @@ try {
     if (!$ready) {
         throw "Home check failed. Activity=$eventsVisible birthday=$birthdayVisible preview=$previewVisible dashboard=$homeVisible. $lastScreen. Observed $($observedNames -join ' / ')"
     }
+    if ($upgraded) {
+        $saved = Get-Content "$profile\settings.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($saved.'Snap::Hutao::Application::Update::LastVersion' -ne $version -or
+            $saved.'Snap::Hutao::Application::Elevation::AutoRestartAsAdmin' -ne $false) {
+            throw 'Upgraded Home did not use the existing profile or lost administrator preference'
+        }
+    }
     Write-Output "::notice::Home $Origin $Scenario verified on $version with no announcement controls"
 } finally {
     if ($proc -and !$proc.HasExited) {
@@ -146,5 +163,5 @@ try {
         if (!$proc.WaitForExit(5000)) { $proc.Kill(); $null = $proc.WaitForExit(5000) }
     }
     if ($block) { Remove-NetFirewallRule -Name $block.Name }
-    if (Test-Path "$root\App") { [IO.Directory]::Delete("$root\App") }
+    if (!$upgraded -and (Test-Path "$root\App")) { [IO.Directory]::Delete("$root\App") }
 }
