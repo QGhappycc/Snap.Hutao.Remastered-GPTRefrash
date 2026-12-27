@@ -1,4 +1,4 @@
-# Windows PowerShell 5.1. Exercise only a disposable copy of our own portable application.
+﻿# Windows PowerShell 5.1. Exercise only a disposable copy of our own portable application.
 param(
     [Parameter(Mandatory)][string]$InstallRoot,
     [ValidateSet('Default','Preview','Disabled','Live','Offline','Cached')][string]$Scenario = 'Default',
@@ -129,7 +129,13 @@ try {
         $eventsVisible = $joined -match 'Event sample' -and $joined -match 'Challenge sample' -and $joined -match 'Wish sample'
         $previewVisible = $joined -match 'Preview sample'
         $birthdayVisible = $joined -match 'Birthday sample'
-        $homeVisible = ($ids -contains 'HomeBirthdayCalendar') -or ($ids -contains 'HomeDashboard') -or $birthdayVisible
+        # Passive XAML panels need not have UIA peers. Verify all seven selectable
+        # calendar days and the rendered birthday row, including its empty state.
+        $days = @($names | Where-Object { $_ -eq 'Snap.Hutao.Remastered.ViewModel.Calendar.CalendarDay' }).Count
+        $emptyDay = ($names -contains 'That day is not the birthday of any character') -or
+            ($names -contains '当天没有角色过生日') -or ($names -contains '當天沒有角色過生日')
+        $homeVisible = $days -eq 7 -and ($emptyDay -or ($ids -contains 'HomeBirthdayName'))
+        $lastScreen += " calendarDays=$days emptyDay=$emptyDay"
         if ($Scenario -eq 'Live') {
             $scheduleFile = Get-ChildItem -Path "$cache\schedule-*.json" | Select-Object -First 1
             $birthdayFile = Get-ChildItem -Path "$cache\birthdays-*.json" | Select-Object -First 1
@@ -146,13 +152,13 @@ try {
             if ($started.Elapsed.TotalSeconds -ge 15 -and $homeVisible -and !(Get-ChildItem $cache -Filter '*.json')) { $ready = $true }
         } elseif ($Scenario -eq 'Disabled') {
             if ($eventsVisible -or $previewVisible) { throw 'Disabled activity calendar still displayed' }
-            if ($birthdayVisible -and $started.Elapsed.TotalSeconds -ge 9) { $ready = $true }
-        } elseif ($eventsVisible -and $birthdayVisible -and ($previewVisible -eq ($Scenario -eq 'Preview'))) {
+            if ($homeVisible -and $birthdayVisible -and $started.Elapsed.TotalSeconds -ge 9) { $ready = $true }
+        } elseif ($homeVisible -and $eventsVisible -and $birthdayVisible -and ($previewVisible -eq ($Scenario -eq 'Preview'))) {
             $ready = $true
         }
-        if ($ready) { break }
+        if ($ready -and $proc.Responding -and !$proc.HasExited) { break }
     }
-    if (!$ready) {
+    if (!$ready -or !$proc -or $proc.HasExited -or !$proc.Responding) {
         $files = @(Get-ChildItem "$cache" -Filter '*.json' | ForEach-Object { $_.Name })
         Write-Output "::notice::Home $Scenario cache $($files -join ',')"
         throw "Home check failed. Activity=$eventsVisible birthday=$birthdayVisible preview=$previewVisible dashboard=$homeVisible. $lastScreen. Observed $($observedNames -join ' / ')"
