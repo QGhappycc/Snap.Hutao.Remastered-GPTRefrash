@@ -1,69 +1,98 @@
-name: Package 0.2.10.261227 for GPTRefrash
+name: Compare startup of the archived and candidate dashboards
 on:
   push:
     branches: [release/0.2.10.261227]
 permissions:
   contents: write
 jobs:
-  package:
+  diagnose:
     if: >-
-      github.repository_id == '1508607949' && github.ref == 'refs/heads/release/0.2.10.261227' && startsWith(github.event.head_commit.message, 'release: build 0.2.10.261227')
+      github.repository_id == '1508607949' && github.ref == 'refs/heads/release/0.2.10.261227' && startsWith(github.event.head_commit.message, 'test: compare Home startup')
     runs-on: windows-latest
-    timeout-minutes: 90
-    defaults:
-      run:
-        shell: pwsh
-        working-directory: .github/gpt-portable
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: '11'
-      - name: Receive a short-lived source URL on the Windows runner
+      - name: Fetch the two pinned test cases
+        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python build.py receive
-      - name: Prepare verified source snapshot
-        run: python build.py prepare
-      - name: Release tests and view model bindings
-        run: python build.py tests
-      - name: Verify updater integrity checks and data retention offline
-        run: ./Test-PortableUpdate.ps1
-      - name: Restore Cake
-        run: python build.py tools
-      - name: Publish Native AOT x64 application
-        run: python build.py native
-      - name: Check XAML and unpackaged runtime
-        run: python build.py validate
-      - name: Publish portable launcher
-        run: python build.py launcher_files
-      - name: Package and verify both archives with pinned offline resources
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python build.py pack
-      - name: Test updater in Windows PowerShell 5.1
         run: |
-          Push-Location package
-          $result = cmd.exe /c Update-Portable.cmd -CheckOnly -NonInteractive | Out-String
-          if ($LASTEXITCODE -or !$result.Contains('QGhappycc/Snap.Hutao.Remastered-GPTRefrash') -or !$result.Contains('0.2.10.261227')) { throw 'Current version or repository mismatch' }
-          Pop-Location
-      - name: Attach four verified assets to the draft
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python build.py upload
-      - name: Verify launcher, first-run component recovery and isolated profile
-        id: smoke
-        run: ./Test-Startup.ps1
-      - name: Isolate startup failures using clean profiles and different public data
-        if: failure() && steps.smoke.outcome == 'failure'
-        run: |
-          $work = Join-Path $env:RUNNER_TEMP 'Hutao Isolated'
-          $full = Resolve-Path 'release/*-Portable-Full-win-x64.zip'
-          7z.exe x -y "-o$work" $full.Path | Out-Null
-          if ($LASTEXITCODE) { throw 'Diagnostic extraction failed' }
-          foreach ($scenario in 'Disabled','Default','Offline','Live') {
-            powershell.exe -NoProfile -File ./Test-HomeUI.ps1 -InstallRoot $work -Scenario $scenario
-            Write-Output "::notice::Isolated Home $scenario exit $LASTEXITCODE"
+          trap { Write-Output "::error::Inputs line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message)"; exit 1 }
+          Set-Location $env:RUNNER_TEMP
+          $repo = $env:GITHUB_REPOSITORY
+          $d = gh api "repos/$repo/releases/499529434" | ConvertFrom-Json
+          if ($LASTEXITCODE -or !$d.draft -or $d.tag_name -cne 'v0.2.10.261227') { throw 'Not the expected candidate' }
+          $name = 'Snap.Hutao.Remastered-0.2.10.261227-Portable-Full-win-x64.zip'
+          gh release download v0.2.10.261227 -R $repo -p $name
+          if ($LASTEXITCODE -or (Get-FileHash $name).Hash -ne '7ff0cb4234d35e0bc6103aad9eb7ef11799193e209582a95c7d1e33c2ae3027f') { throw 'Unexpected new package' }
+          7z.exe x -y -oNew $name | Out-Null
+          if ($LASTEXITCODE) { throw 'Cannot extract new package' }
+          gh release download v0.2.9.261226 -R $repo -p '*-Update-win-x64.zip' -O Old.zip
+          if ($LASTEXITCODE -or (Get-FileHash Old.zip).Hash -ne '5957dd56a1f38f653d98d271174042eee662eb3c3c1c2972228d868ee40e86eb') { throw 'Unexpected old package' }
+          7z.exe x -y -oOld Old.zip | Out-Null
+          if ($LASTEXITCODE) { throw 'Cannot extract old package' }
+          foreach ($f in 'New','Old') {
+            Write-Output "::notice::$f module $((Get-FileHash $f/App/WinUI3Package.dll).Hash)"
           }
+          foreach ($folder in 'BundledImages','BundledMetadata') {
+            $null = New-Item -ItemType Junction -Path "Old/App/$folder" -Target "$env:RUNNER_TEMP/New/App/$folder"
+          }
+      - name: Compare application startup with and without Home controls
+        shell: pwsh
+        run: |
+          trap { Write-Output "::error::Runtime line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message)"; exit 1 }
+          Set-Location $env:RUNNER_TEMP
+          function Test-Home([string]$Kind, [string]$Case, [string]$Lib = 'Original') {
+            $version = (Get-Content "$Kind/portable-version.txt" -Raw).Trim()
+            $exe = "$env:RUNNER_TEMP\$Kind\App\Snap.Hutao.Remastered.exe"
+            $profile = "$env:RUNNER_TEMP\Profile $Kind $Case $Lib"
+            $env:SNAP_HUTAO_PROFILE_ROOT = $profile
+            $null = New-Item -ItemType Directory -Path $profile
+            $settings = @{
+              'Snap::Hutao::Application::Update::LastVersion' = $version
+              'Snap::Hutao::Application::Elevation::AutoRestartAsAdmin' = $false
+            }
+            if ($Case -ne 'All') {
+              foreach ($item in 'Achievement','DailyNote','GachaStatistics','LaunchGame','SignIn','TravelersDiary','Calendar') {
+                $settings["Snap::Hutao::UI::Home::Card::${item}::Presented"] = $Case -eq $item
+              }
+              $settings['Snap::Hutao::UI::Home::Announcement::ActivityCalendar::Presented'] = ($Case -eq 'Events')
+            }
+            Set-Content -Encoding utf8NoBOM -Path "$profile/settings.json" -Value ($settings | ConvertTo-Json)
+            $start = Get-Date
+            $p = Start-Process $exe -PassThru -WorkingDirectory (Split-Path $exe)
+            $samples = 0
+            for ($i=0; $i -lt 20; $i++) {
+              Start-Sleep -Milliseconds 750
+              if ($p.HasExited) { break }
+              $p.Refresh()
+              if ($p.MainWindowHandle -and $p.Responding -and $p.MainWindowTitle.Contains($version)) { $samples++ }
+              if ($samples -ge 12) { break }
+            }
+            $ok = !$p.HasExited -and $samples -ge 12
+            $db = Test-Path "$profile/Userdata.db"
+            $feeds = @(Get-ChildItem "$profile/Cache/Calendar" -Filter '*.json' -ErrorAction SilentlyContinue).Count
+            Write-Output "::notice::$Kind $Case $Lib responsive=$ok samples=$samples exit=$($p.ExitCode) db=$db feeds=$feeds"
+            if (!$p.HasExited) {
+              $null = $p.CloseMainWindow()
+              if (!$p.WaitForExit(2000)) { $p.Kill(); $null=$p.WaitForExit(5000) }
+            } else {
+              Start-Sleep -Milliseconds 1150
+              $events = Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000;StartTime=$start} -ErrorAction SilentlyContinue
+              foreach ($e in $events) {
+                $v = $e.Properties.Value
+                if ($v[0] -eq 'Snap.Hutao.Remastered.exe') {
+                  Write-Output "::notice::$Kind $Case $Lib module=$($v[3]) error=$($v[6]) offset=$($v[7])"
+                }
+              }
+            }
+          }
+          Test-Home Old All
+          foreach ($case in 'None','Calendar','Events','All') { Test-Home New $case }
+          # A/B test only the published WinUI helper in our disposable test directory.
+          curl.exe -fsSL --retry 2 'https://api.nuget.org/v3-flatcontainer/winuiessential.winui3/1.9.8/winuiessential.winui3.1.9.8.nupkg' -o UI.zip
+          if ($LASTEXITCODE -or (Get-FileHash UI.zip).Hash -ne 'b32c867f1538bb6b4e4fadd141a16f6caf521fda97d9ccaf5ebf5c73db8ff371') { throw 'Unexpected UI dependency' }
+          7z.exe e -y -oTestLib UI.zip 'lib/native/Release/x64/WinUI3Package.dll' | Out-Null
+          if ($LASTEXITCODE -or (Get-FileHash TestLib/WinUI3Package.dll).Hash -ne '3e2afc296234085ffa83281f4823c55718cdbc04cd24099a8377fa6b9734ca29') { throw 'Unexpected UI module' }
+          Copy-Item TestLib/WinUI3Package.dll New/App/WinUI3Package.dll -Force
+          Test-Home New All '1.9.8'
+          Test-Home New Calendar '1.9.8'
