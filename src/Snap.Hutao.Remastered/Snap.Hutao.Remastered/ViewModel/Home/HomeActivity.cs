@@ -8,11 +8,13 @@ using Snap.Hutao.Remastered.Model.Metadata.Converter;
 using Snap.Hutao.Remastered.Model.Metadata.Item;
 using Snap.Hutao.Remastered.Service.Calendar;
 using Snap.Hutao.Remastered.ViewModel.Calendar;
+using System.Collections.Immutable;
 using System.Globalization;
 
 namespace Snap.Hutao.Remastered.ViewModel.Home;
 
-public sealed class HomeActivity : ObservableObject
+[WinRT.GeneratedBindableCustomProperty([nameof(Name), nameof(Status), nameof(Countdown), nameof(Duration)], [])]
+public sealed partial class HomeActivity : ObservableObject
 {
     private readonly PublicActivity activity;
 
@@ -38,7 +40,7 @@ public sealed class HomeActivity : ObservableObject
 
     public string Countdown { get; private set => SetProperty(ref field, value); } = string.Empty;
 
-    public List<HomeActivityItem> Items { get; }
+    public ImmutableArray<HomeActivityItem> Items { get; }
 
     internal bool Refresh(long now)
     {
@@ -64,7 +66,8 @@ public sealed class HomeActivity : ObservableObject
         .ToOffset(TimeSpan.FromHours(8)).ToString("MM/dd HH:mm", CultureInfo.InvariantCulture);
 }
 
-public sealed class HomeActivityItem
+[WinRT.GeneratedBindableCustomProperty]
+public sealed partial class HomeActivityItem
 {
     internal HomeActivityItem(PublicReward reward, CalendarMetadataContext? metadata, bool isWish)
     {

@@ -8,6 +8,7 @@
     xmlns:essential="using:WinUI3Package"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mxi="using:Microsoft.Xaml.Interactivity"
+    xmlns:shux="using:Snap.Hutao.Remastered.UI.Xaml"
     xmlns:shuxb="using:Snap.Hutao.Remastered.UI.Xaml.Behavior"
     xmlns:shuxc="using:Snap.Hutao.Remastered.UI.Xaml.Control"
     xmlns:shuxcc="using:Snap.Hutao.Remastered.UI.Xaml.Control.Card"
@@ -77,8 +78,8 @@
                 <ItemsControl
                     Grid.Row="1"
                     ItemsPanel="{StaticResource WrapPanelSpacing6Template}"
-                    ItemsSource="{x:Bind Items, Mode=OneTime}"
-                    Visibility="{x:Bind Items, Converter={StaticResource EmptyCollectionToVisibilityConverter}, Mode=OneTime}">
+                    ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(Items, Items.IsDefaultOrEmpty), Mode=OneTime}"
+                    Visibility="{x:Bind Items.IsDefaultOrEmpty, Converter={StaticResource BoolToVisibilityRevertConverter}, Mode=OneTime}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="shvh:HomeActivityItem">
                             <Grid
@@ -194,11 +195,11 @@
                     Padding="8"
                     AutomationProperties.AutomationId="HomeActivityCalendar"
                     Style="{ThemeResource AcrylicGridCardStyle}"
-                    Visibility="{x:Bind DataContext.Activities, Converter={StaticResource EmptyCollectionToVisibilityConverter}, Mode=OneWay}">
+                    Visibility="{x:Bind DataContext.Activities.IsDefaultOrEmpty, Converter={StaticResource BoolToVisibilityRevertConverter}, Mode=OneWay}">
                     <ScrollViewer>
                         <ItemsControl
                             ItemTemplate="{StaticResource HomeActivityTemplate}"
-                            ItemsSource="{x:Bind DataContext.Activities, Mode=OneWay}">
+                            ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.Activities, DataContext.Activities.IsDefaultOrEmpty), Mode=OneWay}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
                                     <shuxcp:UniformPanel

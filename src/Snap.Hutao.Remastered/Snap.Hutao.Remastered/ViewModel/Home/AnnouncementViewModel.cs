@@ -55,7 +55,7 @@ public sealed partial class AnnouncementViewModel : Abstraction.ViewModel
     public partial List<CardReference>? Cards { get; set; }
 
     [ObservableProperty]
-    public partial List<HomeActivity> Activities { get; set; } = [];
+    public partial ImmutableArray<HomeActivity> Activities { get; set; } = [];
 
     [GeneratedRegex("act_id=(.*?)&")]
     private static partial Regex ActIdExtractor { get; }
@@ -96,7 +96,7 @@ public sealed partial class AnnouncementViewModel : Abstraction.ViewModel
             : null;
         bool previews = LocalSetting.Get(SettingKeys.HomeAnnouncementActPreviewEnabled, false);
         long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-        List<HomeActivity> cards = [.. schedule.Where(a => a.IsVisible(now, previews)).Select(a => new HomeActivity(a, metadata, now))];
+        ImmutableArray<HomeActivity> cards = [.. schedule.Where(a => a.IsVisible(now, previews)).Select(a => new HomeActivity(a, metadata, now))];
 
         token.ThrowIfCancellationRequested();
         await taskContext.SwitchToMainThreadAsync();
@@ -110,7 +110,7 @@ public sealed partial class AnnouncementViewModel : Abstraction.ViewModel
         // Recalculate locally. Do not poll a provider every minute. The page
         // cancels this token on unload, including when navigating to settings.
         using PeriodicTimer timer = new(TimeSpan.FromMinutes(1));
-        while (Activities.Count > 0 && await timer.WaitForNextTickAsync(token).ConfigureAwait(false))
+        while (!Activities.IsDefaultOrEmpty && await timer.WaitForNextTickAsync(token).ConfigureAwait(false))
         {
             await taskContext.SwitchToMainThreadAsync();
             if (XamlApplicationLifetime.Exiting || IsViewUnloaded.Value || token.IsCancellationRequested)
@@ -119,8 +119,8 @@ public sealed partial class AnnouncementViewModel : Abstraction.ViewModel
             }
 
             now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            List<HomeActivity> active = [.. Activities.Where(card => card.Refresh(now))];
-            if (active.Count != Activities.Count)
+            ImmutableArray<HomeActivity> active = [.. Activities.Where(card => card.Refresh(now))];
+            if (active.Length != Activities.Length)
             {
                 Activities = active;
             }
