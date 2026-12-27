@@ -1,4 +1,4 @@
-name: Compare startup of the archived and candidate dashboards
+name: Diagnose the WinUI startup error in the provisional Home package
 on:
   push:
     branches: [release/0.2.10.261227]
@@ -11,7 +11,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
-      - name: Fetch the two pinned test cases
+      - name: Fetch the unpublished candidate
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -26,73 +26,61 @@ jobs:
           if ($LASTEXITCODE -or (Get-FileHash $name).Hash -ne '7ff0cb4234d35e0bc6103aad9eb7ef11799193e209582a95c7d1e33c2ae3027f') { throw 'Unexpected new package' }
           7z.exe x -y -oNew $name | Out-Null
           if ($LASTEXITCODE) { throw 'Cannot extract new package' }
-          gh release download v0.2.9.261226 -R $repo -p '*-Update-win-x64.zip' -O Old.zip
-          if ($LASTEXITCODE -or (Get-FileHash Old.zip).Hash -ne '5957dd56a1f38f653d98d271174042eee662eb3c3c1c2972228d868ee40e86eb') { throw 'Unexpected old package' }
-          7z.exe x -y -oOld Old.zip | Out-Null
-          if ($LASTEXITCODE) { throw 'Cannot extract old package' }
-          foreach ($f in 'New','Old') {
-            Write-Output "::notice::$f module $((Get-FileHash $f/App/WinUI3Package.dll).Hash)"
-          }
-          foreach ($folder in 'BundledImages','BundledMetadata') {
-            $null = New-Item -ItemType Junction -Path "Old/App/$folder" -Target "$env:RUNNER_TEMP/New/App/$folder"
-          }
-      - name: Compare application startup with and without Home controls
+      - name: Report only public WinUI module locations on a disposable, signed-out launch
         shell: pwsh
         run: |
-          trap { Write-Output "::error::Runtime line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message)"; exit 1 }
+          trap { Write-Output "::error::Launch line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message)"; exit 1 }
           Set-Location $env:RUNNER_TEMP
-          function Test-Home([string]$Kind, [string]$Case, [string]$Lib = 'Original') {
-            $version = (Get-Content "$Kind/portable-version.txt" -Raw).Trim()
-            $exe = "$env:RUNNER_TEMP\$Kind\App\Snap.Hutao.Remastered.exe"
-            $profile = "$env:RUNNER_TEMP\Profile $Kind $Case $Lib"
-            $env:SNAP_HUTAO_PROFILE_ROOT = $profile
-            $null = New-Item -ItemType Directory -Path $profile
-            $settings = @{
-              'Snap::Hutao::Application::Update::LastVersion' = $version
-              'Snap::Hutao::Application::Elevation::AutoRestartAsAdmin' = $false
-            }
-            if ($Case -ne 'All') {
-              foreach ($item in 'Achievement','DailyNote','GachaStatistics','LaunchGame','SignIn','TravelersDiary','Calendar') {
-                $settings["Snap::Hutao::UI::Home::Card::${item}::Presented"] = $Case -eq $item
-              }
-              $settings['Snap::Hutao::UI::Home::Announcement::ActivityCalendar::Presented'] = ($Case -eq 'Events')
-            }
-            Set-Content -Encoding utf8NoBOM -Path "$profile/settings.json" -Value ($settings | ConvertTo-Json)
-            $start = Get-Date
-            $p = Start-Process $exe -PassThru -WorkingDirectory (Split-Path $exe)
-            $samples = 0
-            for ($i=0; $i -lt 20; $i++) {
-              Start-Sleep -Milliseconds 750
-              if ($p.HasExited) { break }
-              $p.Refresh()
-              if ($p.MainWindowHandle -and $p.Responding -and $p.MainWindowTitle.Contains($version)) { $samples++ }
-              if ($samples -ge 12) { break }
-            }
-            $ok = !$p.HasExited -and $samples -ge 12
-            $db = Test-Path "$profile/Userdata.db"
-            $feeds = @(Get-ChildItem "$profile/Cache/Calendar" -Filter '*.json' -ErrorAction SilentlyContinue).Count
-            Write-Output "::notice::$Kind $Case $Lib responsive=$ok samples=$samples exit=$($p.ExitCode) db=$db feeds=$feeds"
-            if (!$p.HasExited) {
-              $null = $p.CloseMainWindow()
-              if (!$p.WaitForExit(2000)) { $p.Kill(); $null=$p.WaitForExit(5000) }
-            } else {
-              Start-Sleep -Milliseconds 1150
-              $events = Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000;StartTime=$start} -ErrorAction SilentlyContinue
-              foreach ($e in $events) {
-                $v = $e.Properties.Value
-                if ($v[0] -eq 'Snap.Hutao.Remastered.exe') {
-                  Write-Output "::notice::$Kind $Case $Lib module=$($v[3]) error=$($v[6]) offset=$($v[7])"
-                }
-              }
-            }
+          $folder = Join-Path $env:RUNNER_TEMP 'LocalCrash'
+          $null = New-Item -ItemType Directory -Path $folder
+          $env:SNAP_HUTAO_PROFILE_ROOT = "$env:RUNNER_TEMP\Profile"
+          $null = New-Item -ItemType Directory -Path $env:SNAP_HUTAO_PROFILE_ROOT
+          Set-Content -Encoding utf8NoBOM -Path "$env:SNAP_HUTAO_PROFILE_ROOT/settings.json" -Value '{"Snap::Hutao::Application::Update::LastVersion":"0.2.10.261227","Snap::Hutao::Application::Elevation::AutoRestartAsAdmin":false}'
+          $key = 'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\Snap.Hutao.Remastered.exe'
+          if (Test-Path $key) { throw 'A crash collection policy already exists' }
+          try {
+            $null = New-Item -Path $key -Force
+            $null = New-ItemProperty -LiteralPath $key -Name DumpFolder -Value $folder -PropertyType ExpandString
+            $null = New-ItemProperty -LiteralPath $key -Name DumpType -Value 1 -PropertyType DWord
+            $p = Start-Process "$env:RUNNER_TEMP\New\App\Snap.Hutao.Remastered.exe" -PassThru -WorkingDirectory "$env:RUNNER_TEMP\New\App"
+            if (!$p.WaitForExit(20000)) { $p.Kill(); throw 'Did not reproduce' }
+            Write-Output "::notice::Application exit code $($p.ExitCode)"
+            Start-Sleep -Seconds 3
+          } finally {
+            Remove-Item -LiteralPath $key -Force -ErrorAction SilentlyContinue
           }
-          Test-Home Old All
-          foreach ($case in 'None','Calendar','Events','All') { Test-Home New $case }
-          # A/B test only the published WinUI helper in our disposable test directory.
-          curl.exe -fsSL --retry 2 'https://api.nuget.org/v3-flatcontainer/winuiessential.winui3/1.9.8/winuiessential.winui3.1.9.8.nupkg' -o UI.zip
-          if ($LASTEXITCODE -or (Get-FileHash UI.zip).Hash -ne 'b32c867f1538bb6b4e4fadd141a16f6caf521fda97d9ccaf5ebf5c73db8ff371') { throw 'Unexpected UI dependency' }
-          7z.exe e -y -oTestLib UI.zip 'lib/native/Release/x64/WinUI3Package.dll' | Out-Null
-          if ($LASTEXITCODE -or (Get-FileHash TestLib/WinUI3Package.dll).Hash -ne '3e2afc296234085ffa83281f4823c55718cdbc04cd24099a8377fa6b9734ca29') { throw 'Unexpected UI module' }
-          Copy-Item TestLib/WinUI3Package.dll New/App/WinUI3Package.dll -Force
-          Test-Home New All '1.9.8'
-          Test-Home New Calendar '1.9.8'
+          try {
+            $dmp = Get-ChildItem -LiteralPath $folder -Filter 'Snap.Hutao.Remastered*.dmp' | Select-Object -First 1
+            if (!$dmp) { throw 'No diagnostic from Windows Error Reporting' }
+            @'
+          # Read the exception thread from our test app. Keep only public UI library
+          # locations. Never export a dump, stack data, private symbols or paths.
+          from pathlib import Path
+          import struct,sys
+          raw=Path(sys.argv[1]).read_bytes()
+          def u32(i):return struct.unpack_from('<I',raw,i)[0]
+          def u64(i):return struct.unpack_from('<Q',raw,i)[0]
+          assert raw[:4]==b'MDMP'
+          entries={u32(p):u32(p+8) for p in range(u32(12),u32(12)+12*u32(8),12)}
+          ex=entries[6]
+          modules=entries[4]
+          dlls={}
+          for index in range(u32(modules)):
+              m=modules+4+108*index
+              name=u32(m+20)
+              file=raw[name+4:name+4+u32(name)].decode('utf-16le').split('\\')[-1].lower()
+              if file in ('winui3package.dll','microsoft.ui.xaml.dll','microsoft.windowsappsdk.dll'):
+                  dlls[file]=(u64(m),u64(m)+u32(m+8))
+          threads=entries[3]
+          for i in range(u32(threads)):
+              t=threads+4+i*48
+              if u32(t)!=u32(ex):continue
+              rva=u32(t+36)
+              for file,(start,end) in dlls.items():
+                  frames=[hex(pc-start) for pc in [u64(ex+24)]+[u64(a) for a in range(rva,rva+u32(t+32)-7,8)] if start<=pc<end]
+                  print('::notice::',file,'symbol locations',','.join(dict.fromkeys(frames))[:320])
+          '@ | python - $dmp.FullName
+            if ($LASTEXITCODE) { throw 'Could not decode the Windows report' }
+          } finally {
+            Remove-Item -LiteralPath $folder -Recurse -Force
+          }
