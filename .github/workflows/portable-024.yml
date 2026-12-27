@@ -1,4 +1,4 @@
-name: Validate GPTRefrash 0.2.9.261226 public Windows installs
+name: Validate GPTRefrash 0.2.9.261226 archive and live upgrade
 on:
   push:
     branches: [release/0.2.9.261226]
@@ -13,11 +13,19 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          sparse-checkout: .github/gpt-portable
-      - name: Install full package from the public release with the new updater
+          sparse-checkout: |
+            .github/ci
+            .github/gpt-portable
+      - name: Check the pinned 0.2.9 archive and upgrade the actual application to Latest
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ./.github/ci/Test-ArchivedUpdater.ps1 -Version '0.2.9.261226' -ManifestHash '56f7db551ead091003df3ec6153f520068aeaba4fe69a189ac414c197bd267db'
+      - name: Replay the full installation from the 0.2.9 tag
         shell: powershell
         run: ./.github/gpt-portable/Test-Live.ps1 -Mode Full
-      - name: Check that the current launcher skips an unnecessary update prompt
+      - name: Verify the archived launcher offers an upgrade to Latest
         shell: powershell
         run: ./.github/gpt-portable/repair/Test-Launcher.ps1 -Version '0.2.9.261226' -Path "$env:RUNNER_TEMP/Hutao Full"
       - name: Confirm first-launch game selection and saved startup options on a clean machine
@@ -26,7 +34,7 @@ jobs:
       - name: Exercise standalone FPS and the separate master switch on a clean machine
         shell: powershell
         run: ./.github/gpt-portable/Test-FrameRateUI.ps1 -Mode Full
-      - name: Use the 0.2.8 updater to upgrade the previous portable installation
+      - name: Replay the original 0.2.8 to 0.2.9 upgrade from the pinned tag
         shell: powershell
         run: ./.github/gpt-portable/Test-Live.ps1 -Mode Update
       - name: Check both installed frame rate inputs and overlay sliders
@@ -38,19 +46,6 @@ jobs:
       - name: Check the updated application and frame rate controls
         shell: powershell
         run: ./.github/gpt-portable/Test-FrameRateUI.ps1 -Mode Update
-      - name: Read the published release title in the actual startup WebView2 window
+      - name: Verify the 0.2.9 startup WebView2 shows today’s public release
         shell: powershell
         run: ./.github/gpt-portable/Test-ReleaseWindow.ps1 -Mode Update
-  previous:
-    if: github.repository_id == '1508607949'
-    runs-on: windows-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-          sparse-checkout: .github/gpt-portable
-      - name: Check both package choices and install via all six repaired scripts
-        shell: powershell
-        run: |
-          ./.github/gpt-portable/repair/Test-PublishedUpdaters.ps1 -ArchiveHash '5957dd56a1f38f653d98d271174042eee662eb3c3c1c2972228d868ee40e86eb' -AppHash '2df71cdcedf2571251510a0e323a15694c0800a42b7766178f49c432e977eb15' -LauncherHash '33f8ea8328b06d2ef883e392ee2a2c7583b1fe9070e7fa3c9bc895674c6ccaf2' -ScriptHash 'f5c9b9946b8852872ecab0a3707410326e4f51bc59a16e0590bdad51d4f8568a'

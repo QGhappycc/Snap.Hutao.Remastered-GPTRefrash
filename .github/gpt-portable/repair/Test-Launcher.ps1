@@ -17,12 +17,14 @@ foreach ($file in 'Snap.Hutao.Portable.exe','portable-version.txt','Update-Porta
 }
 Set-Location $root
 $info = (Get-Item $launcher).VersionInfo
-if ($info.ProductVersion.Split('+')[0] -ne $Version -or $info.FileVersion -ne ($Version.Substring(0,5) + '.0')) {
+if ($info.ProductVersion.Split('+')[0] -ne $Version -or $info.FileVersion -ne (([Version]$Version).ToString(3) + '.0')) {
     throw "Unexpected launcher version $($info.ProductVersion) / $($info.FileVersion)"
 }
 $before = (Get-FileHash $scriptPath).Hash
 $output = cmd.exe /d /c 'Update-Portable.cmd -CheckOnly -NonInteractive -Force' | Out-String
-$url = 'https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.9.261226/Snap.Hutao.Remastered-0.2.9.261226-Portable-Full-win-x64.zip'
+$latest = (Get-Content -LiteralPath "$env:RUNNER_TEMP/Archived updater/portable-version.txt" -Raw).Trim()
+if ($latest -cnotmatch '^0\.2\.[0-9]+\.[0-9]{6}$' -or [version]$latest -le [version]'0.2.9.261226') { throw 'Unexpected stable release' }
+$url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v$latest/Snap.Hutao.Remastered-$latest-Portable-Full-win-x64.zip"
 if ($LASTEXITCODE -or !$output.Contains($url) -or !$output.Contains($Version) -or (Test-Path $marker)) {
     throw "Wrong update choice for $Version. $output"
 }
@@ -69,7 +71,7 @@ function Invoke-Probe([bool]$CheckNetwork) {
         for ($i = 0; $i -lt 250 -and !$p.HasExited; $i++) {
             Start-Sleep -Milliseconds 100
             $p.Refresh()
-            if ([TestDialog]::Decline($p, ($CheckNetwork -and $Version -ne '0.2.9.261226'))) {
+            if ([TestDialog]::Decline($p, ($CheckNetwork -and $Version -ne $latest))) {
                 $offered = $true
                 break
             }
@@ -94,6 +96,6 @@ if ((Get-FileHash $scriptPath).Hash -ne $before) { throw 'Did not restore the ex
 $null = Invoke-Probe $false
 if ((Test-Path $marker) -ne $hasSync) { throw 'Incorrect first-run sync behavior' }
 $offered = Invoke-Probe $true
-if (!$offered -and $Version -ne '0.2.9.261226') { $offered = Invoke-Probe $true }
-if (!$offered -and $Version -ne '0.2.9.261226') { throw 'No update offered for a previous version' }
+if (!$offered -and $Version -ne $latest) { $offered = Invoke-Probe $true }
+if (!$offered -and $Version -ne $latest) { throw 'No update offered for a previous version' }
 Write-Output "::notice::$Version checked the live Full URL, script pin, profile, launch arguments and update prompt (shown=$offered)"

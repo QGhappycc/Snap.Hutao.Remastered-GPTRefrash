@@ -5,7 +5,9 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 trap { Write-Output "::error::$Mode line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message -replace '[\r\n]+',' ')"; exit 1 }
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
-$expected = if ($Mode -eq 'Draft') { '0.2.8.261226' } else { '0.2.9.261226' }
+$latest = (Get-Content -LiteralPath "$env:RUNNER_TEMP/Archived updater/portable-version.txt" -Raw).Trim()
+if ($latest -cnotmatch '^0\.2\.[0-9]+\.[0-9]{6}$' -or [version]$latest -le [version]'0.2.9.261226') { throw 'Unexpected stable release' }
+$expected = $latest
 $base = Join-Path $env:RUNNER_TEMP "Hutao $Mode"
 if ((Get-Content "$base\portable-version.txt" -Raw).Trim() -ne '0.2.9.261226') { throw 'Wrong application version' }
 if (!(Test-Path "$base\Snap.Hutao.Data\marker.txt")) { throw 'Missing test marker' }
