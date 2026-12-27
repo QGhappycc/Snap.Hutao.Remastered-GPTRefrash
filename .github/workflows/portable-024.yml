@@ -58,6 +58,7 @@ jobs:
       - name: Check the compiled Home and frame rate controls
         run: python Check-PackagedUI.py "$env:RUNNER_TEMP/Hutao Draft/App/resources.pri"
       - name: Exercise the signed-out Home page with known events and a new birthday
+        id: signedout
         run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Default
       - name: Include undated previews only when enabled
         if: always() && steps.files.outcome == 'success'
@@ -87,6 +88,6 @@ jobs:
         if: always() && steps.files.outcome == 'success'
         run: ./Test-ReleaseWindow.ps1 -Mode Draft -Offline
       - name: Test seven archived applications with the real candidate ZIP and a local feed
-        if: success()
+        if: always() && steps.files.outcome == 'success' && steps.signedout.outcome == 'success'
         run: |
           ./repair/Test-PublishedUpdaters.ps1 -AppHash '7e519ea3ba40f41bc5c69aac4b1d33ae9a861da842bc1c93390dcf1ce08ee1cb' -ResourceHash '4467a85b7b06997a7667df6ee4a5df605e253f1b9c614b388887668a2cec3bac' -LauncherHash '0c8143593d90306ec1ce8362f6601a1ada42a726432ab7bdedb9c30b5d2cd983' -ScriptHash 'f5c9b9946b8852872ecab0a3707410326e4f51bc59a16e0590bdad51d4f8568a' -ArchiveHash '214d375fd65f20410e9e001f2700f45c3556761a5d45aced3a18894cd72f4361' -FullHash '34fc0dd22ab222917418ef4f3199344fecc575e22b9847114a922d91de1cda53' -DraftDirectory "$env:RUNNER_TEMP/Candidate"

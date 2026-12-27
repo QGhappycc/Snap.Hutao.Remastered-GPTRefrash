@@ -1,5 +1,4 @@
 # Windows PowerShell 5.1. Exercise only a disposable copy of our own portable application.
-using namespace System.Windows.Automation
 param(
     [Parameter(Mandatory)][string]$InstallRoot,
     [ValidateSet('Default','Preview','Disabled','Live','Offline','Cached')][string]$Scenario = 'Default',
@@ -15,7 +14,6 @@ $version = '0.2.10.261227'
 if ((Get-Content "$InstallRoot\portable-version.txt" -Raw).Trim() -ne $version) { throw 'Unexpected portable version' }
 $exe = "$InstallRoot\App\Snap.Hutao.Remastered.exe"
 if ((Get-Item $exe).VersionInfo.ProductVersion -ne $version) { throw 'Unexpected executable version' }
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 
 . "$PSScriptRoot/HomeTestProfile.ps1"
 $upgraded = $Origin -ne 'fresh'
@@ -93,7 +91,9 @@ try {
     }
     $launcher = Start-Process "$root\Snap.Hutao.Portable.exe" -WorkingDirectory $root -ArgumentList '--skip-update-check' -PassThru
     if (!$launcher.WaitForExit(45000) -or $launcher.ExitCode) { throw 'Launcher failed' }
-    for ($i = 0; $i -lt 55; $i++) {
+    $windowReady = $false
+    $started = [Diagnostics.Stopwatch]::StartNew()
+    for ($i = 0; $started.Elapsed.TotalSeconds -lt 65; $i++) {
         Start-Sleep 1
         if (!$proc) {
             $proc = Get-Process -Name 'Snap.Hutao.Remastered' -ErrorAction SilentlyContinue |
@@ -107,24 +107,16 @@ try {
             $lastScreen = "PID=$($proc.Id) handle=$($proc.MainWindowHandle) responsive=$($proc.Responding) db=$dbReady"
             continue
         }
-        try {
-            # The changelog is a separate owned window after an upgrade.
-            $filter = [PropertyCondition]::new([AutomationElement]::ProcessIdProperty, [int]$proc.Id)
-            $windows = [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $filter)
-            $screen = $windows | Where-Object { $_.Current.Name.Contains($version) } | Select-Object -First 1
-            if (!$screen -and $proc.MainWindowTitle.Contains($version)) { $screen = [AutomationElement]::FromHandle($proc.MainWindowHandle) }
-            if (!$screen) {
-                $lastScreen = "PID=$($proc.Id) windows=$($windows.Count) awaiting application title"
-                continue
-            }
-            $elements = $screen.FindAll([TreeScope]::Descendants, [Condition]::TrueCondition)
-            $names = @()
-            $ids = @()
-            foreach ($element in $elements) {
-                $names += $element.Current.Name
-                $ids += $element.Current.AutomationId
-            }
-        } catch [ElementNotAvailableException] { continue }
+        if (!$windowReady) {
+            # Let WinUI attach its XAML provider before the first desktop query.
+            Start-Sleep 5
+            $windowReady = $true
+        }
+        $snapshot = powershell.exe -NonInteractive -NoProfile -File "$PSScriptRoot\Read-HomeWindow.ps1" -ApplicationId $proc.Id -Version $version
+        if ($LASTEXITCODE -or !$snapshot) { throw 'Could not read the test window' }
+        $view = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($snapshot)) | ConvertFrom-Json
+        $names = @($view.Names)
+        $ids = @($view.Ids)
         $joined = $names -join '|'
         if (($ids -contains 'HutaoAnnouncementControl') -or ($ids -contains 'GameAnnouncementPivot') -or ($ids -contains 'HomeRedeemCodes') -or $joined -match 'Forbidden notice|Expired sample|01/01 08:00 .*1970') {
             throw 'Obsolete announcement, empty code button or expired activity is visible'
@@ -132,7 +124,7 @@ try {
         $observedNames = @($names | Where-Object { $_ -match 'sample|Home|Calendar|material|birthday' } | Select-Object -First 14)
         $markers = @($ids | Where-Object { $_ -match '^(Home|Calendar|Guide|Birthday|Exception)' } | Sort-Object -Unique | Select-Object -First 15)
         $faults = @([regex]::Matches($joined,'[A-Za-z.]+Exception\b|0x[0-9A-Fa-f]{8}') | ForEach-Object { $_.Value } | Select-Object -Unique -First 6)
-        $lastScreen = "UIA=$($ids.Count) ids=$($markers -join ',') faults=$($faults -join ',')"
+        $lastScreen = "UIA=$($ids.Count) windows=$($view.Classes -join ',') ids=$($markers -join ',') faults=$($faults -join ',')"
         if ($faults.Count) { throw "Application error on Home. $lastScreen" }
         $eventsVisible = $joined -match 'Event sample' -and $joined -match 'Challenge sample' -and $joined -match 'Wish sample'
         $previewVisible = $joined -match 'Preview sample'
@@ -151,16 +143,18 @@ try {
                 }
             }
         } elseif ($Scenario -eq 'Offline') {
-            if ($i -ge 13 -and $homeVisible -and !(Get-ChildItem $cache -Filter '*.json')) { $ready = $true }
+            if ($started.Elapsed.TotalSeconds -ge 15 -and $homeVisible -and !(Get-ChildItem $cache -Filter '*.json')) { $ready = $true }
         } elseif ($Scenario -eq 'Disabled') {
             if ($eventsVisible -or $previewVisible) { throw 'Disabled activity calendar still displayed' }
-            if ($birthdayVisible -and $i -ge 6) { $ready = $true }
+            if ($birthdayVisible -and $started.Elapsed.TotalSeconds -ge 9) { $ready = $true }
         } elseif ($eventsVisible -and $birthdayVisible -and ($previewVisible -eq ($Scenario -eq 'Preview'))) {
             $ready = $true
         }
-        if ($ready -and $i -ge 5) { break }
+        if ($ready) { break }
     }
     if (!$ready) {
+        $files = @(Get-ChildItem "$cache" -Filter '*.json' | ForEach-Object { $_.Name })
+        Write-Output "::notice::Home $Scenario cache $($files -join ',')"
         throw "Home check failed. Activity=$eventsVisible birthday=$birthdayVisible preview=$previewVisible dashboard=$homeVisible. $lastScreen. Observed $($observedNames -join ' / ')"
     }
     if ($Scenario -eq 'Cached') {
@@ -175,7 +169,7 @@ try {
             throw 'Upgraded Home did not use the existing profile or lost administrator preference'
         }
     }
-    Write-Output "::notice::Home $Origin $Scenario verified on $version with no announcement controls"
+    Write-Output "::notice::Home $Origin $Scenario verified on $version with no announcement controls. $lastScreen"
 } finally {
     if ($proc -and !$proc.HasExited) {
         $null = $proc.CloseMainWindow()
