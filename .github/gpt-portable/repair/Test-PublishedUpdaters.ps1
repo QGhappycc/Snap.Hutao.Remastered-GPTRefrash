@@ -8,7 +8,7 @@ if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hoste
 $catalog = Get-Content -LiteralPath "$PSScriptRoot/published.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $root = Join-Path $env:RUNNER_TEMP 'Update from earlier releases'
 $base = 'https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download'
-$latest = '0.2.9.261226'
+$latest = '0.2.10.261227'
 $output = "Snap.Hutao.Remastered-$latest-Portable-Update-win-x64.zip"
 New-Item -ItemType Directory -Path $root | Out-Null
 function Confirm-Hash([string]$File, [string]$Hash) {

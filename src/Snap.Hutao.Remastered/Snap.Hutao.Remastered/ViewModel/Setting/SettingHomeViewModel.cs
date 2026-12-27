@@ -5,7 +5,6 @@ using Snap.Hutao.Remastered.Core;
 using Snap.Hutao.Remastered.Core.Setting;
 using Snap.Hutao.Remastered.Model;
 using Snap.Hutao.Remastered.Service;
-using Snap.Hutao.Remastered.Web.Hoyolab;
 using System.Collections.ObjectModel;
 
 namespace Snap.Hutao.Remastered.ViewModel.Setting;
@@ -20,19 +19,6 @@ public sealed partial class SettingHomeViewModel : Abstraction.ViewModel
     public partial AppOptions AppOptions { get; }
 
     public partial RuntimeOptions RuntimeOptions { get; }
-
-    // TODO: Replace with IObservableProperty
-    public NameValue<Region>? SelectedRegion
-    {
-        get => field ??= Selection.Initialize(AppOptions.LazyRegions, AppOptions.Region.Value);
-        set
-        {
-            if (SetProperty(ref field, value) && value is not null)
-            {
-                AppOptions.Region.Value = value.Value;
-            }
-        }
-    }
 
     // TODO: Replace with IObservableProperty
     public NameValue<TimeSpan>? SelectedCalendarServerTimeZoneOffset

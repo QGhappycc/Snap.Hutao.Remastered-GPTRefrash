@@ -5,9 +5,9 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 trap { Write-Output "::error::$Mode line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message -replace '[\r\n]+',' ')"; exit 1 }
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
-$expected = if ($Mode -eq 'Draft') { '0.2.8.261226' } else { '0.2.9.261226' }
+$expected = if ($Mode -eq 'Draft') { '0.2.9.261226' } else { '0.2.10.261227' }
 $base = Join-Path $env:RUNNER_TEMP "Hutao $Mode"
-if ((Get-Content "$base\portable-version.txt" -Raw).Trim() -ne '0.2.9.261226') { throw 'Wrong application version' }
+if ((Get-Content "$base\portable-version.txt" -Raw).Trim() -ne '0.2.10.261227') { throw 'Wrong application version' }
 if (!(Test-Path "$base\Snap.Hutao.Data\marker.txt")) { throw 'Missing test marker' }
 $root = Join-Path $env:RUNNER_TEMP ('Release window ' + $Mode + '-' + $Offline.IsPresent)
 if (Test-Path $root) { throw 'Test folder already exists' }
@@ -17,7 +17,7 @@ $null = New-Item -Type Junction -Path "$root\App" -Target "$base\App"
 Copy-Item "$base\Snap.Hutao.Portable.exe","$base\portable-version.txt" $root
 $settings = "$profile\settings.json"
 $lastKey = 'Snap::Hutao::Application::Update::LastVersion'
-$state = @{ $lastKey='0.2.8.261226'; 'Snap::Hutao::Application::Elevation::AutoRestartAsAdmin'=$false }
+$state = @{ $lastKey='0.2.9.261226'; 'Snap::Hutao::Application::Elevation::AutoRestartAsAdmin'=$false }
 [IO.File]::WriteAllText($settings, ($state | ConvertTo-Json), [Text.UTF8Encoding]::new($false))
 function Get-WebViewRuntime {
     foreach ($parent in [Environment]::GetFolderPath('ProgramFilesX86'),$env:ProgramFiles,$env:LOCALAPPDATA) {
@@ -95,11 +95,11 @@ try {
         $web = Test-Path "$profile\WebView2"
         throw "No matching release document. Windows $owned, WebView profile $web, version $saved, labels $($labels -join ' ')"
     }
-    if ($saved -ne '0.2.9.261226') { throw 'Missing first-launch version change' }
+    if ($saved -ne '0.2.10.261227') { throw 'Missing first-launch version change' }
     if ($Offline) {
         Write-Output "::notice::$Mode verified the bilingual retry page after a simulated GitHub connection failure"
     } else {
-        Write-Output "::notice::$Mode verified GitHub release $expected in the real startup WebView2 window after upgrading from 0.2.8"
+        Write-Output "::notice::$Mode verified GitHub release $expected in the real startup WebView2 window after upgrading from 0.2.9"
     }
 } finally {
     if ($process -and !$process.HasExited) {

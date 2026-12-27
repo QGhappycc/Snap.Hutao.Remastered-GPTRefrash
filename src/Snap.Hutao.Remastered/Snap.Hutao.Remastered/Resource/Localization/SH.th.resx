@@ -2876,21 +2876,6 @@
   <data name="ViewPageHardChallengeTime" xml:space="preserve">
     <value>เวลาในการต่อสู้</value>
   </data>
-  <data name="ViewPageHomeGreetingTextCommon1" xml:space="preserve">
-    <value>Snap Hutao ได้เปิดเกมให้คุณ {0} ครั้ง</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextCommon2" xml:space="preserve">
-    <value>คุณได้เปิด Snap Hutao {0} ครั้ง</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
-    <value>นักเดินทาง ยินดีต้อนรับสู่ทวีปเทย์วัต!</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextEasterEgg" xml:space="preserve">
-    <value>คุณพูดถูก แต่ Snap Hutao เป็นโปรแกรมที่พัฒนาขึ้นเองโดย DGP Studio...</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextEpic1" xml:space="preserve">
-    <value>นี่ นักเดินทาง นี่คือวันที่ {0} ของคุณในทวีปเทย์วัตนะ</value>
-  </data>
   <data name="ViewPageHutaoDatabaseOverview" xml:space="preserve">
     <value>รายละเอียด</value>
   </data>
@@ -3475,12 +3460,6 @@
   </data>
   <data name="ViewPageSettingGeetestVerificationHeader" xml:space="preserve">
     <value>การตรวจสอบแบบไร้สัมผัส</value>
-  </data>
-  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
-    <value>เลือกเซิร์ฟเวอร์เกมที่คุณต้องการรับประกาศ</value>
-  </data>
-  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
-    <value>แหล่งเซิร์ฟเวอร์ประกาศเกม</value>
   </data>
   <data name="ViewPageSettingHomeCalendarServerTimeZoneOffsetDescription" xml:space="preserve">
     <value>เลือกโซนเวลาของเซิร์ฟเวอร์เกมที่ใช้เมื่อรับวันที่ในปฏิทินวัสดุ</value>
@@ -4914,10 +4893,10 @@
     <value>{0}/{1}</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActPreviewDescription" xml:space="preserve">
-    <value>默认关闭，不在进行中的事件日期等部分内容将不会正确显示</value>
+    <value>ปิดไว้โดยค่าเริ่มต้น ตัวอย่างจะแสดงชื่อ สถานะ และรางวัลที่ประกาศแล้ว</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActPreviewHeader" xml:space="preserve">
-    <value>是否显示未在进行中的游戏内版本活动事件</value>
+    <value>แสดงกิจกรรมที่ยังไม่กำหนดวัน</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActHeader" xml:space="preserve">
     <value>主页游戏活动区域设置</value>
@@ -4926,7 +4905,7 @@
     <value>是否开启游戏活动日历显示</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActIsEnableDescription" xml:space="preserve">
-    <value>立即生效，关闭后将不再显示</value>
+    <value>ไม่ต้องเข้าสู่ระบบ ปฏิทินสาธารณะอิงเวลาเซิร์ฟเวอร์เอเชีย (UTC+8) เวลาของเซิร์ฟเวอร์อื่นอาจแตกต่างกัน</value>
   </data>
   <data name="ViewPageLaunchGameIslandCombineMenuHotkeyHeader" xml:space="preserve">
     <value>合成台快捷键</value>

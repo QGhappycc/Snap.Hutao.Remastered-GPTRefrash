@@ -2876,21 +2876,6 @@ Verfügbarer Speicherplatz: {2}</value>
   <data name="ViewPageHardChallengeTime" xml:space="preserve">
     <value>Kampfzeit</value>
   </data>
-  <data name="ViewPageHomeGreetingTextCommon1" xml:space="preserve">
-    <value>Snap Hutao hat das Spiel {0} Mal für dich gestartet</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextCommon2" xml:space="preserve">
-    <value>Du hast Snap Hutao {0} Mal gestartet</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
-    <value>Reisender, willkommen in Teyvat!</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextEasterEgg" xml:space="preserve">
-    <value>Du hast recht, aber Snap Hutao wurde von DGP Studio entwickelt...</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextEpic1" xml:space="preserve">
-    <value>Nun, Reisender, dies ist dein {0}. Tag in Teyvat.</value>
-  </data>
   <data name="ViewPageHutaoDatabaseOverview" xml:space="preserve">
     <value>Details</value>
   </data>
@@ -3475,12 +3460,6 @@ Verfügbarer Speicherplatz: {2}</value>
   </data>
   <data name="ViewPageSettingGeetestVerificationHeader" xml:space="preserve">
     <value>Unmerkliche Verifizierung</value>
-  </data>
-  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
-    <value>Wähle den Spielserver aus, für den du Ankündigungen erhalten möchtest</value>
-  </data>
-  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
-    <value>Spielserverquelle für Ankündigungen</value>
   </data>
   <data name="ViewPageSettingHomeCalendarServerTimeZoneOffsetDescription" xml:space="preserve">
     <value>Wähle die Zeitzone des Spielservers aus, die bei der Ermittlung des aktuellen Datums im Materialkalender verwendet wird</value>
@@ -4914,10 +4893,10 @@ Verfügbarer Speicherplatz: {2}</value>
     <value>{0}/{1}</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActPreviewDescription" xml:space="preserve">
-    <value>Standardmäßig deaktiviert, sodass einige Inhalte wie nicht laufende Ereignisdaten nicht korrekt angezeigt werden</value>
+    <value>Standardmäßig aus. Die Vorschau zeigt Name, Status und bekannte Belohnungen.</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActPreviewHeader" xml:space="preserve">
-    <value>Ob nicht laufende In-Game-Versionsaktivitäten angezeigt werden sollen</value>
+    <value>Events ohne Termin anzeigen</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActHeader" xml:space="preserve">
     <value>Einstellungen für den Spielaktivitätenbereich der Startseite</value>
@@ -4926,7 +4905,7 @@ Verfügbarer Speicherplatz: {2}</value>
     <value>Spielaktivitätskalender anzeigen</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActIsEnableDescription" xml:space="preserve">
-    <value>Sofort wirksam; wird nach Deaktivierung nicht mehr angezeigt</value>
+    <value>Keine Anmeldung erforderlich. Der Kalender folgt dem Asien-Server (UTC+8). Zeiten auf anderen Servern können abweichen.</value>
   </data>
   <data name="ViewPageLaunchGameIslandCombineMenuHotkeyHeader" xml:space="preserve">
     <value>Tastenkombination für die Werkbank</value>

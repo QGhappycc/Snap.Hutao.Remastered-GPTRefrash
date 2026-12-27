@@ -2876,21 +2876,6 @@
   <data name="ViewPageHardChallengeTime" xml:space="preserve">
     <value>戦闘時間</value>
   </data>
-  <data name="ViewPageHomeGreetingTextCommon1" xml:space="preserve">
-    <value>胡桃はあなたのためにゲームを {0} 回起動しました</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextCommon2" xml:space="preserve">
-    <value>あなたは胡桃を {0} 回起動しました</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
-    <value>旅人、テイワットへようこそ！</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextEasterEgg" xml:space="preserve">
-    <value>キミの言う通りだが、しかし「胡桃」は DGP Studio が自主開発したの...</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextEpic1" xml:space="preserve">
-    <value>なあ、旅人、今日はテイワットで {0} 日目の冒険だぞ！</value>
-  </data>
   <data name="ViewPageHutaoDatabaseOverview" xml:space="preserve">
     <value>詳細</value>
   </data>
@@ -3475,12 +3460,6 @@
   </data>
   <data name="ViewPageSettingGeetestVerificationHeader" xml:space="preserve">
     <value>シームレス認証</value>
-  </data>
-  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
-    <value>お知らせを受け取りたいサーバーを選択してください</value>
-  </data>
-  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
-    <value>お知らせのサーバー</value>
   </data>
   <data name="ViewPageSettingHomeCalendarServerTimeZoneOffsetDescription" xml:space="preserve">
     <value>素材カレンダーが当日の日付を取得する際に使用するゲームサーバーのタイムゾーンを選択します</value>
@@ -4918,10 +4897,10 @@
     <value>{0}/{1}</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActPreviewDescription" xml:space="preserve">
-    <value>デフォルトではオフです。進行中でないイベントの日付など一部の内容は正しく表示されません</value>
+    <value>初期設定はオフです。日程が未定の場合、名前、状態、公開済みの報酬のみを表示します。</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActPreviewHeader" xml:space="preserve">
-    <value>進行中でないゲーム内バージョンイベントを表示するかどうか</value>
+    <value>日程未定のイベントを表示</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActHeader" xml:space="preserve">
     <value>ホーム画面のゲームイベントエリア設定</value>
@@ -4930,7 +4909,7 @@
     <value>ゲームイベントカレンダー表示を有効にするかどうか</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActIsEnableDescription" xml:space="preserve">
-    <value>即時に有効になります。オフにすると表示されなくなります</value>
+    <value>ログイン不要。公開日程はアジアサーバーの時間（UTC+8）です。他のサーバーとは異なる場合があります。</value>
   </data>
   <data name="ViewPageLaunchGameIslandCombineMenuHotkeyHeader" xml:space="preserve">
     <value>合成台のショートカットキー</value>

@@ -21,6 +21,13 @@ def count_limits(data, high, low):
     return len(re.findall(constant(high) + constant(low), data, re.S))
 
 def verify(pri):
+    for marker in ("HomeActivityCalendar", "HomeDashboard", "HomeBirthdayCalendar", "HomeBirthdayName"):
+        assert marker.encode("utf-16le") in pri, f"Missing Home control {marker}"
+    for marker in ("HutaoAnnouncementControl", "HutaoAnnouncementTemplate", "GameAnnouncementPivot",
+                   "AnnouncementPivotItemContentTemplate", "ViewPageSettingHomeAnnouncementRegionHeader",
+                   "ViewPageSettingHomeAnnouncementRegionDescription"):
+        assert marker.encode("utf-16le") not in pri, f"Obsolete announcement control {marker}"
+    print("::notice::Compiled Home dashboard, public calendar and birthday controls verified. Both old announcement sections are absent.")
     for marker, old, label in (
         ("TargetFpsTeachingTip", 2000, "foreground and background NumberBox inputs"),
         ("FrameRateStringConverter", 160, "both overlay sliders"),

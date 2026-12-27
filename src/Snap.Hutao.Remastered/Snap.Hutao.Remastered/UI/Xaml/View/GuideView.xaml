@@ -532,13 +532,13 @@
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             Orientation="Vertical">
-                            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageSettingHomeAnnouncementRegionHeader}"/>
+                            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageSettingHomeCalendarServerTimeZoneOffsetHeader}"/>
                             <ListView
                                 MinWidth="320"
                                 Margin="0,8,0,0"
                                 ItemTemplate="{StaticResource NameValueItemTemplate}"
-                                ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.AppOptions.LazyRegions.Value, DataContext.AppOptions.LazyRegions.Value.IsDefaultOrEmpty), Mode=OneWay}"
-                                SelectedItem="{x:Bind DataContext.SelectedRegion, Mode=TwoWay}"/>
+                                ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.AppOptions.LazyCalendarServerTimeZoneOffsets.Value, DataContext.AppOptions.LazyCalendarServerTimeZoneOffsets.Value.IsDefaultOrEmpty), Mode=OneWay}"
+                                SelectedItem="{x:Bind DataContext.SelectedCalendarServerTimeZoneOffset, Mode=TwoWay}"/>
                             <!--  TODO: Add more common settings here in the future, such as theme and accent color.  -->
                             <!--  Separator  -->
                             <!--<Border

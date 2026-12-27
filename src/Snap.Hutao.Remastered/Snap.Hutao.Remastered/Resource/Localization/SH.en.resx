@@ -2936,21 +2936,6 @@ Space Available: {2}</value>
   <data name="ViewPageHardChallengeTime" xml:space="preserve">
     <value>Battle time</value>
   </data>
-  <data name="ViewPageHomeGreetingTextCommon1" xml:space="preserve">
-    <value>Snap Hutao has launched the game for you {0} times</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextCommon2" xml:space="preserve">
-    <value>You have launched Snap Hutao {0} times</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
-    <value>Welcome to Teyvat, Traveler!</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextEasterEgg" xml:space="preserve">
-    <value>You're right, but Snap Hutao was developed by DGP Studio...</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextEpic1" xml:space="preserve">
-    <value>Well, Traveler, this is your {0}th day in Teyvat.</value>
-  </data>
   <data name="ViewPageHutaoDatabaseOverview" xml:space="preserve">
     <value>Details</value>
   </data>
@@ -3535,12 +3520,6 @@ Space Available: {2}</value>
   </data>
   <data name="ViewPageSettingGeetestVerificationHeader" xml:space="preserve">
     <value>CAPTCHA</value>
-  </data>
-  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
-    <value>Select the game server for which you want to get announcements</value>
-  </data>
-  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
-    <value>Announcement Game Server Source</value>
   </data>
   <data name="ViewPageSettingHomeCalendarServerTimeZoneOffsetDescription" xml:space="preserve">
     <value>Select the game server time zone used when getting the date on the material calendar</value>
@@ -4987,10 +4966,10 @@ Space Available: {2}</value>
     <value>{0}/{1}</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActPreviewDescription" xml:space="preserve">
-    <value>Disabled by default, some content such as event dates that are not in progress will not be displayed correctly</value>
+    <value>Off by default. Previews show the event name, status and any available rewards.</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActPreviewHeader" xml:space="preserve">
-    <value>Whether to display in-game version event activities that are not currently in progress</value>
+    <value>Show events with no dates yet</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActHeader" xml:space="preserve">
     <value>Homepage Game Event Area Settings</value>
@@ -4999,7 +4978,7 @@ Space Available: {2}</value>
     <value>Enable Game Event Calendar</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActIsEnableDescription" xml:space="preserve">
-    <value>Takes effect immediately. Once disabled, it will no longer be displayed</value>
+    <value>No sign-in required. The public calendar follows the Asia server schedule (UTC+8). Times may differ on other servers.</value>
   </data>
   <data name="ViewPageLaunchGameIslandCombineMenuHotkeyHeader" xml:space="preserve">
     <value>Synthesis Bench shortcut</value>

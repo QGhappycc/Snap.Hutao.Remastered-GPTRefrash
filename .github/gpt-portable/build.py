@@ -2,8 +2,8 @@ import base64, hashlib, json, os, pathlib, shutil, subprocess, sys, time, urllib
 from pathlib import Path
 from portable_tools import current_script, prepare_launcher
 repo = 'QGhappycc/Snap.Hutao.Remastered-GPTRefrash'
-tag = 'v0.2.9.261226'
-api = 'repos/' + repo + '/releases/498417483'
+tag = 'v0.2.10.261227'
+api = 'repos/' + repo + '/releases/499529434'
 cmd = 'Update-Portable.cmd'
 exe = 'Snap.Hutao.Portable.exe'
 def sha(p):
@@ -12,7 +12,7 @@ def sha(p):
 
 def draft():
     obj=json.loads(subprocess.check_output(['gh','api',api]))
-    assert obj['draft'] and obj['tag_name']==tag and obj['target_commitish']=='97fd2c36790a90d47118f4243db5e3db0af83b6d'
+    assert obj['draft'] and obj['tag_name']==tag and obj['target_commitish']=='d7d4d53c96a6b1d4d833a958f5f35903db41754c'
     return obj
 
 def announce(body):
@@ -33,7 +33,7 @@ def receive():
             return
     raise TimeoutError('Waiting for release files')
 
-version = '0.2.9.261226'
+version = '0.2.10.261227'
 prev = '0.1.3.261225'
 base = 'Snap.Hutao.Remastered-{}-Portable-{}-win-x64.zip'
 source = Path(os.environ.get('RUNNER_TEMP', '.')) / 'gpt-src'
@@ -86,7 +86,7 @@ def prepare():
     ticket = Path('input.json')
     url = json.loads(ticket.read_bytes())['url']
     ticket.unlink()
-    assert url.startswith('https://codeload.github.com/')
+    assert url.startswith('https://codeload.github.com/') and '89b2d3ce6f22aa0e49a3cf3824c8ec9941267091' in url
     with urllib.request.urlopen(url, timeout=120) as src, open('source.zip','wb') as f:
         shutil.copyfileobj(src, f, 1024*1024)
     assert sha('source.zip') == 'd12aabe55a8bb9cee8c21f162ecb0a644e4e28e47e6051d67c830df9d5129e9c'
@@ -123,6 +123,8 @@ def prepare():
     replace(app/'Snap.Hutao.Remastered.csproj', b'<OutputType>WinExe</OutputType>', b'<OutputType>WinExe</OutputType>'+attrs.encode())
     replace(app/'Package.appxmanifest', b'Version="2.1.0.0"', f'Version="{short}.0"'.encode())
     apply_startup(app)
+    import home_calendar
+    home_calendar.apply(app)
     import fps_settings
     fps_settings.apply(app)
     import independent_fps
@@ -140,7 +142,7 @@ def run(*args, log='build.log'):
         print('::error::Build step failed: '+str(args[0:2])+' '+str(codes))
         # Only report locations of diagnostics in the release UI, never private logs.
         errors_seen = set()
-        for location in re.finditer(r'(UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
+        for location in re.finditer(r'(AnnouncementPage\.xaml(?:\.cs)?|PublicCalendar(?:Client|Data)\.cs|HomeActivity\.cs|AnnouncementViewModel\.cs|CalendarViewModel\.cs|CalendarDay\.cs|CalendarCard\.xaml|GuideViewModel\.cs|SettingHomeViewModel\.cs|GuideView\.xaml|SettingPage\.xaml|UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
             if location.groups() not in errors_seen and len(errors_seen) < 8:
                 errors_seen.add(location.groups())
                 print(f'::error::{location[4]} in {location[1]} at {location[2]},{location[3]}')
@@ -156,6 +158,9 @@ def tests():
     passed = sum(t.get('outcome')=='Passed' for t in tests)
     skipped = sum(t.get('outcome')=='NotExecuted' for t in tests)
     assert passed and passed+skipped==len(tests)
+    calendar = [t for t in tests if t.get('testName', '').startswith('Public')]
+    assert len(calendar) >= 7 and all(t.get('outcome') == 'Passed' for t in calendar)
+    print(f'::notice::Calendar checks included in Windows tests: {len(calendar)}')
     fps_cases = [t for t in tests if any(key in t.get('testName', '') for key in
         ('MissingPresetMembersMatchFreshProfile', 'ExistingPresetKeepsValidChoices',
          'LegacyPresetIsBoundedBeforeApplicationAndResave', 'FpsOnlyConfigurationDoesNotRequireLegacyIslandInjection',
@@ -189,6 +194,7 @@ def validate():
     assert f'https://github.com/{repo}/releases/latest'.encode('utf-16le') in binary
     assert '/statements/latest.html'.encode('utf-16le') not in binary
     print('::notice::Verified GitHub release URL in Native AOT executable and absence of legacy changelog path')
+    subprocess.run([sys.executable, 'Check-PackagedUI.py', str(app/'resources.pri')], check=True)
     run('pwsh','-NoProfile','-File','scripts/Test-NativePublish.ps1','-PublishDirectory',str(app))
 
 def launcher_files():
@@ -206,10 +212,10 @@ def pack():
     output.mkdir()
     # Copy only the unchanged offline data and MIT component from the public
     # GPTRefrash predecessor, never the updater or a legacy local component.
-    seed_version = '0.2.8.261226'
+    seed_version = '0.2.9.261226'
     name = base.format(seed_version,'Full')
     subprocess.run(['gh','release','download','v'+seed_version,'-R',repo,'-p',name],check=True)
-    assert sha(name) == 'b51b1c3e33ee200dc554ca329cca40c1fd53b6808311d7f4a99c2967e755b3e6'
+    assert sha(name) == '63f5a8bb1e09247c1097fc2b8085b55126a2335cba959c4b0d6f17f15dbcb530'
     with zipfile.ZipFile(name) as seed:
         note = Path('README-PORTABLE.txt').read_text(encoding='utf-8')
         assert version in note and '120 FPS' in note and '10–240 FPS' in note
@@ -243,6 +249,8 @@ def pack():
                 assert ('App/BundledImages/manifest.json' in check.namelist())==(kind=='Full')
                 assert not any('Snap.Hutao.Data/' in s or '.sentry-native/' in s for s in check.namelist())
                 print(f'::notice::{kind}: {len(check.filelist)} entries validated')
+    for file in ('App/Snap.Hutao.Remastered.exe', 'App/resources.pri', exe, cmd):
+        print(f'::notice::Package SHA256 {file} {sha(bundle / file)}')
     sums = ''.join(sha(p)+'  '+p.name+'\r\n' for p in sorted(output.iterdir()))
     (output/'SHA256SUMS.txt').write_bytes(sums.encode())
 

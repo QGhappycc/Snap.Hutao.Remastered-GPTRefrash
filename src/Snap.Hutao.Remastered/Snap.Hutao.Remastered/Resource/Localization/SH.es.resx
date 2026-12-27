@@ -2876,21 +2876,6 @@ Espacio disponible: {2}</value>
   <data name="ViewPageHardChallengeTime" xml:space="preserve">
     <value>Tiempo de combate</value>
   </data>
-  <data name="ViewPageHomeGreetingTextCommon1" xml:space="preserve">
-    <value>Snap Hutao ha iniciado el juego {0} veces por ti</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextCommon2" xml:space="preserve">
-    <value>Has iniciado Snap Hutao {0} veces</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
-    <value>¡Viajero, bienvenido a Teyvat!</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextEasterEgg" xml:space="preserve">
-    <value>Tienes razón, pero Snap Hutao es un producto desarrollado de forma independiente por DGP Studio...</value>
-  </data>
-  <data name="ViewPageHomeGreetingTextEpic1" xml:space="preserve">
-    <value>Oye, Viajero, este es tu día número {0} en Teyvat.</value>
-  </data>
   <data name="ViewPageHutaoDatabaseOverview" xml:space="preserve">
     <value>Detalles</value>
   </data>
@@ -3475,12 +3460,6 @@ Espacio disponible: {2}</value>
   </data>
   <data name="ViewPageSettingGeetestVerificationHeader" xml:space="preserve">
     <value>Verificación CAPTCHA</value>
-  </data>
-  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
-    <value>Selecciona el servidor del juego del que quieres obtener anuncios</value>
-  </data>
-  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
-    <value>Servidor de origen de anuncios del juego</value>
   </data>
   <data name="ViewPageSettingHomeCalendarServerTimeZoneOffsetDescription" xml:space="preserve">
     <value>Selecciona la zona horaria del servidor de juego utilizada al obtener la fecha en el calendario de materiales</value>
@@ -4914,10 +4893,10 @@ Espacio disponible: {2}</value>
     <value>{0}/{1}</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActPreviewDescription" xml:space="preserve">
-    <value>Desactivado por defecto. Algunos contenidos como fechas de eventos no en curso no se mostrarán correctamente</value>
+    <value>Desactivado por defecto. La vista previa muestra el nombre, el estado y las recompensas conocidas.</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActPreviewHeader" xml:space="preserve">
-    <value>Mostrar eventos de versión del juego que no están en curso</value>
+    <value>Mostrar eventos sin fecha</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActHeader" xml:space="preserve">
     <value>Configuración de la zona de eventos del juego en la página principal</value>
@@ -4926,7 +4905,7 @@ Espacio disponible: {2}</value>
     <value>Activar la visualización del calendario de eventos del juego</value>
   </data>
   <data name="ViewPageSettingHomeAnnouncementActIsEnableDescription" xml:space="preserve">
-    <value>Aplicación inmediata. No se mostrará al desactivarlo</value>
+    <value>No es necesario iniciar sesión. El calendario público sigue el horario del servidor de Asia (UTC+8). Los horarios de otros servidores pueden variar.</value>
   </data>
   <data name="ViewPageLaunchGameIslandCombineMenuHotkeyHeader" xml:space="preserve">
     <value>Atajo de teclado para la Mesa de Síntesis</value>
