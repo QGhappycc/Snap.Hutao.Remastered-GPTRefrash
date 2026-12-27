@@ -8,6 +8,22 @@
 
 ---
 
+## [v0.2.10.261227](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.10.261227)
+
+### English
+
+- **Home** opens without the tool notice bar, rotating greeting or in-game announcement tabs. The app no longer fetches those announcements or retries them. The separate GitHub release notes window still appears after an upgrade.
+- **Public calendars** show events, challenges and wishes from Ennead without signing in. Times follow the Asia schedule (UTC+8). The public data does not include personal progress. Yatta supplements local character birthdays, while the weekly material calendar keeps its existing time zone and selection. See the [calendar guide](./docs/PORTABLE.md#home-calendar) for privacy and offline behavior.
+- **Upgrading** from 0.1.3 or 0.2.4 through 0.2.9 preserves local data and resources. Close the app, back up `Snap.Hutao.Data` and run `Update-Portable.cmd`. The [Windows build](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52116631657), [candidate checks](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52122966222) and [public package tests](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52124182623) cover the compiled UI, offline behavior, a fresh installation and all seven upgrade paths.
+
+### 简体中文
+
+- **首页**移除工具提示公告、轮换问候语和游戏公告列表，同时停用对应请求和重试。升级后仍会单独打开 GitHub 版本更新日志。
+- **公开日历**通过 Ennead 获取活动、挑战和祈愿日程，免登录，按亚洲服时间（UTC+8）显示，不包含个人挑战进度。角色生日由 Yatta 补充和校正。每周材料日历沿用原有时区和选中日期。隐私与离线行为见[首页日历说明](./docs/PORTABLE.md#首页日历)。
+- **升级**支持从 0.1.3 或 0.2.4 至 0.2.9 直接安装，保留本地数据和资源。退出程序，备份 `Snap.Hutao.Data` 后运行 `Update-Portable.cmd`。[Windows 构建](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52116631657)、[候选包验证](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52122966222)和[公开下载测试](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52124182623)覆盖编译后的界面、离线状态、全新安装和 7 条旧版升级路径。
+
+---
+
 ## [v0.2.9.261226](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.9.261226)
 
 ### English
