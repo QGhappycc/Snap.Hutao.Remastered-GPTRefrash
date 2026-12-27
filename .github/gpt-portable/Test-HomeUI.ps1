@@ -2,7 +2,7 @@
 using namespace System.Windows.Automation
 param(
     [Parameter(Mandatory)][string]$InstallRoot,
-    [ValidateSet('Default','Preview','Disabled','Live','Offline')][string]$Scenario = 'Default',
+    [ValidateSet('Default','Preview','Disabled','Live','Offline','Cached')][string]$Scenario = 'Default',
     [string]$Origin = 'fresh'
 )
 $ErrorActionPreference = 'Stop'
@@ -71,6 +71,12 @@ if ($Scenario -notin 'Live','Offline') {
     }
 }
 
+if ($Scenario -eq 'Cached') {
+    # Force a refresh attempt while retaining a usable fallback for both services.
+    Get-ChildItem $cache -Filter 'schedule-*.json' | ForEach-Object { $_.LastWriteTimeUtc = [DateTime]::UtcNow.AddHours(-2) }
+    Get-ChildItem $cache -Filter 'birthdays-*.json' | ForEach-Object { $_.LastWriteTimeUtc = [DateTime]::UtcNow.AddDays(-2) }
+}
+
 $proc = $null
 $block = $null
 $ready = $false
@@ -81,7 +87,7 @@ $previewVisible = $false
 $observedNames = @()
 $lastScreen = ''
 try {
-    if ($Scenario -eq 'Offline') {
+    if ($Scenario -in 'Offline','Cached') {
         $ruleName = 'Hutao-Calendar-Test-' + [guid]::NewGuid()
         $block = New-NetFirewallRule -Name $ruleName -DisplayName $ruleName -Direction Outbound -Program $exe -Profile Any -Action Block
     }
@@ -96,13 +102,21 @@ try {
         }
         if ($proc.HasExited) { throw "Application exited before Home became available. Exit $($proc.ExitCode). $lastScreen" }
         $proc.Refresh()
-        if (!$proc.MainWindowHandle -or !$proc.Responding -or !(Test-Path "$profile\Userdata.db")) { continue }
+        $dbReady = Test-Path "$profile\Userdata.db"
+        if (!$proc.MainWindowHandle -or !$proc.Responding -or !$dbReady) {
+            $lastScreen = "PID=$($proc.Id) handle=$($proc.MainWindowHandle) responsive=$($proc.Responding) db=$dbReady"
+            continue
+        }
         try {
             # The changelog is a separate owned window after an upgrade.
             $filter = [PropertyCondition]::new([AutomationElement]::ProcessIdProperty, [int]$proc.Id)
             $windows = [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $filter)
             $screen = $windows | Where-Object { $_.Current.Name.Contains($version) } | Select-Object -First 1
-            if (!$screen) { continue }
+            if (!$screen -and $proc.MainWindowTitle.Contains($version)) { $screen = [AutomationElement]::FromHandle($proc.MainWindowHandle) }
+            if (!$screen) {
+                $lastScreen = "PID=$($proc.Id) windows=$($windows.Count) awaiting application title"
+                continue
+            }
             $elements = $screen.FindAll([TreeScope]::Descendants, [Condition]::TrueCondition)
             $names = @()
             $ids = @()
@@ -148,6 +162,11 @@ try {
     }
     if (!$ready) {
         throw "Home check failed. Activity=$eventsVisible birthday=$birthdayVisible preview=$previewVisible dashboard=$homeVisible. $lastScreen. Observed $($observedNames -join ' / ')"
+    }
+    if ($Scenario -eq 'Cached') {
+        $recent = @(Get-ChildItem $cache -Filter '*.json' | Where-Object { $_.LastWriteTimeUtc -gt [DateTime]::UtcNow.AddMinutes(-30) })
+        if ($recent.Count) { throw 'Expected to use the cache without a successful network refresh' }
+        Write-Output '::notice::Offline Home retained an older event schedule and public birthday corrections'
     }
     if ($upgraded) {
         $saved = Get-Content "$profile\settings.json" -Raw -Encoding UTF8 | ConvertFrom-Json
