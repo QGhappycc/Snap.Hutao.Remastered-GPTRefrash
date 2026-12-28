@@ -1,0 +1,68 @@
+# Capture only the signed-out app window in an isolated hosted test profile.
+using namespace System.Windows.Automation
+param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version)
+$ErrorActionPreference = 'Stop'
+if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
+$proc = Get-Process -Id $ApplicationId
+if ($proc.ProcessName -ne 'Snap.Hutao.Remastered' -or !$proc.Path.StartsWith("$env:RUNNER_TEMP\",[StringComparison]::OrdinalIgnoreCase) -or
+    (Get-Item -LiteralPath $proc.Path).VersionInfo.ProductVersion -ne $Version) { throw 'Unexpected preview process' }
+Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Drawing
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class HomeWindowPreview
+{
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint owner);
+    [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int width, int height, uint flags);
+    [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr hwnd, IntPtr hdc, uint flags);
+}
+'@
+$filter = [PropertyCondition]::new([AutomationElement]::ProcessIdProperty, $ApplicationId)
+$greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'HomeGreeting')
+$preview = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'HomeSignInGuest')
+$window = $null
+foreach ($win in [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $filter)) {
+    try {
+        if (!$win.Current.Name.Contains($Version)) { continue }
+        $item = [AutomationElement]::FromHandle([IntPtr]$win.Current.NativeWindowHandle)
+        if ($item.FindFirst([TreeScope]::Descendants, $greeting) -and $item.FindFirst([TreeScope]::Descendants, $preview)) {
+            $window = $item
+            break
+        }
+    } catch [ElementNotAvailableException] { continue }
+}
+if (!$window) { throw 'No signed-out Home window' }
+$handle = [IntPtr]$window.Current.NativeWindowHandle
+function Confirm-Window {
+    [uint32]$owner = 0
+    if (!$handle -or $proc.HasExited -or ![HomeWindowPreview]::GetWindowThreadProcessId($handle, [ref]$owner) -or $owner -ne $ApplicationId) {
+        throw 'Lost the disposable app window'
+    }
+}
+Confirm-Window
+# A hosted runner may have a small monitor. Lay out an equivalent four-column window.
+$null = [HomeWindowPreview]::SetWindowPos($handle,[IntPtr]::Zero,0,0,1920,1140,20)
+Start-Sleep 6
+Confirm-Window
+$box = $window.Current.BoundingRectangle
+if ($box.Width -lt 640 -or $box.Width -gt 4096 -or $box.Height -lt 400 -or $box.Height -gt 3000) { throw 'Unexpected preview size' }
+$image = [Drawing.Bitmap]::new([int]$box.Width,[int]$box.Height,[Drawing.Imaging.PixelFormat]::Format24bppRgb)
+try {
+    $graphics = [Drawing.Graphics]::FromImage($image)
+    try {
+        $hdc = $graphics.GetHdc()
+        try { $ok = [HomeWindowPreview]::PrintWindow($handle, $hdc, 2) }
+        finally { $graphics.ReleaseHdc($hdc) }
+    } finally { $graphics.Dispose() }
+    if (!$ok) { throw 'No window render available' }
+    $colors = [Collections.Generic.HashSet[int]]::new()
+    for ($x=240; $x -lt ($box.Width-20); $x+=13) {
+        for ($y=60; $y -lt ($box.Height-20); $y+=13) { $null = $colors.Add($image.GetPixel($x,$y).ToArgb()) }
+    }
+    if ($colors.Count -gt 80) {
+        $image.Save("$env:RUNNER_TEMP\Home-zh-CN.png",[Drawing.Imaging.ImageFormat]::Png)
+        Write-Output "::notice::Rendered the signed-out test window at $($box.Width) x $($box.Height)"
+    } else {
+        Write-Output '::notice::No composited window image on this worker. Used the accessibility checks.'
+    }
+} finally { $image.Dispose() }

@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory)][string]$InstallRoot,
     [ValidateSet('Default','Preview','Disabled','Live','Offline','Cached')][string]$Scenario = 'Default',
-    [string]$Origin = 'fresh'
+    [string]$Origin = 'fresh',
+    [switch]$Explore
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -39,6 +40,16 @@ if ($upgraded) {
     $null = New-Item -ItemType Junction -Path "$root\App" -Target "$InstallRoot\App"
     Copy-Item "$InstallRoot\Snap.Hutao.Portable.exe","$InstallRoot\portable-version.txt" $root
     $state = New-HomeTestProfile $version $Scenario
+    if (($Explore -and $Scenario -eq 'Default') -or $Scenario -eq 'Live') {
+        # Leave all dashboard tiles at their factory settings for the layout check.
+        foreach ($key in @($state.Keys)) {
+            if ($key -like 'Snap::Hutao::UI::Home::Card::*::Presented') { $state.Remove($key) }
+        }
+    }
+    if ($Scenario -eq 'Live') { $state['Snap::Hutao::Globalization::PrimaryLanguage'] = 'zh-CN' }
+    if ($Explore -and $Scenario -eq 'Cached') {
+        $state['Snap::Hutao::Globalization::PrimaryLanguage'] = 'en-US'
+    }
     [IO.File]::WriteAllText("$profile\settings.json", ($state | ConvertTo-Json -Depth 6), $utf8)
 }
 
@@ -88,6 +99,26 @@ if ($Scenario -notin 'Live','Offline') {
 }
 
 if ($Scenario -eq 'Cached') {
+    if ($Explore) {
+        # Localized names are deliberately synthetic. Only a successful reference
+        # match to the real bundled set 15007 can display its localized name.
+        $wiki = Join-Path $profile 'Cache\Wiki'
+        New-Item -ItemType Directory -Path $wiki -Force | Out-Null
+        function New-WikiFixture([string]$Path, $Value) {
+            [IO.File]::WriteAllText("$wiki\$Path.json", ($Value | ConvertTo-Json -Depth 12 -Compress), $utf8)
+        }
+        $heroes = @{}
+        foreach ($id in 10000001..10000160) {
+            $alias = "Hero$id"
+            $heroes[[string]$id] = @{ id=$id; name=$alias }
+            $page = @{ns=0; title="$alias/攻略"; revisions=@(@{'*'='|圣遗物1={{图标|圣遗物|测试套装|||4件套}}'})}
+            New-WikiFixture "avatar-$id" @{query=@{pages=@{'1'=$page}}}
+        }
+        New-WikiFixture 'names-avatar' @{data=@{items=$heroes}}
+        New-WikiFixture 'names-reliquary' @{data=@{items=@{'15007'=@{id=15007; name='测试套装'}}}}
+        New-WikiFixture 'names-weapon' @{data=@{items=@{'11401'=@{id=11401; name='测试单手剑'}}}}
+        New-WikiFixture 'teams' @{query=@{results=@{'1'=@{fulltext='Hero10000003/攻略# test'; printouts=@{'主C角色'=@('Hero10000003'); '辅助角色'=@('Hero10000002')}}}}}
+    }
     # Force a refresh while retaining valid cached feeds.
     Get-ChildItem $cache -Filter 'news-*.json' | ForEach-Object { $_.LastWriteTimeUtc = [DateTime]::UtcNow.AddHours(-2) }
     Get-ChildItem $cache -Filter 'rewards-*.json' | ForEach-Object { $_.LastWriteTimeUtc = [DateTime]::UtcNow.AddHours(-13) }
@@ -138,7 +169,7 @@ try {
         $names = @($view.Names)
         $ids = @($view.Ids)
         $joined = $names -join '|'
-        if (($ids -contains 'HutaoAnnouncementControl') -or ($ids -contains 'HomeSignInClaim') -or ($ids -contains 'HomeSignInResign') -or ($ids -contains 'HomeRedeemCodes') -or $joined -match 'Forbidden notice|Expired sample|01/01 08:00 .*1970') {
+        if (($ids -contains 'HutaoAnnouncementControl') -or ($ids -contains 'HomeSignInClaim') -or ($ids -contains 'HomeSignInResign') -or ($ids -contains 'HomeRedeemCodes') -or $joined -match 'homa\.hutaorp\.org|ERR_SECURE_CONNECTION_ERROR|Forbidden notice|Expired sample|01/01 08:00 .*1970') {
             throw 'Unexpected tool notice, claim control, code button or expired activity is visible'
         }
         $observedNames = @($names | Where-Object { $_ -match 'sample|Home|Calendar|material|birthday' } | Select-Object -First 14)
@@ -206,6 +237,18 @@ try {
         if ($recent.Count) { throw 'Expected to use the cache without a successful network refresh' }
         Write-Output '::notice::Offline Home retained an older event schedule and public birthday corrections'
     }
+    if ($Scenario -eq 'Live') {
+        # Some hosted sessions do not expose DirectComposition pixels via PrintWindow.
+        # The UI Automation and feed checks above are required on every worker.
+        try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $proc.Id -Version $version }
+        catch { Write-Output "::notice::No separate Home image. $($_.Exception.Message)" }
+        if ($proc.HasExited -or !$proc.Responding) { throw 'Home became unavailable after layout' }
+    }
+    if ($Explore) {
+        if ($upgraded -or $Scenario -notin 'Default','Offline','Cached') { throw 'Unexpected exploration scenario' }
+        powershell.exe -NonInteractive -NoProfile -File "$PSScriptRoot\Test-ReadingUI.ps1" -ApplicationId $proc.Id -Version $version -Scenario $Scenario
+        if ($LASTEXITCODE) { throw "In-app reading check failed for $Scenario" }
+    }
     if ($upgraded) {
         $saved = Get-Content "$profile\settings.json" -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($saved.'Snap::Hutao::Application::Update::LastVersion' -ne $version -or
@@ -213,7 +256,7 @@ try {
             throw 'Upgraded Home did not use the existing profile or lost administrator preference'
         }
     }
-    Write-Output "::notice::Home $Origin $Scenario verified on $version with a welcome, check-in card, three game tabs and no tool notices. $lastScreen"
+    Write-Output "::notice::Home $Origin $Scenario verified on $version with a welcome and no tool notices. $lastScreen"
 } finally {
     if ($proc -and !$proc.HasExited) {
         $null = $proc.CloseMainWindow()

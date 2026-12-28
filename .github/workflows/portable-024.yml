@@ -1,69 +1,101 @@
-name: Package 0.2.11.261227 for GPTRefrash
+name: Test GPTRefrash 0.2.11.261227 Home, wiki and portable upgrades on Windows
 on:
   push:
     branches: [release/0.2.11.261227]
 permissions:
   contents: write
 jobs:
-  package:
-    if: >-
-      github.repository_id == '1508607949' && github.ref == 'refs/heads/release/0.2.11.261227' && startsWith(github.event.head_commit.message, 'release: build 0.2.11.261227')
+  check:
+    if: github.repository_id == '1508607949' && github.ref == 'refs/heads/release/0.2.11.261227'
     runs-on: windows-latest
-    timeout-minutes: 90
+    timeout-minutes: 35
     defaults:
       run:
-        shell: pwsh
         working-directory: .github/gpt-portable
+        shell: powershell
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: '11'
-      - name: Receive a short-lived source URL on the Windows runner
+          sparse-checkout: .github/gpt-portable
+      - name: Download and pin all candidate assets
+        id: files
+        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python build.py receive
-      - name: Prepare verified source snapshot
-        run: python build.py prepare
-      - name: Release tests and view model bindings
-        run: python build.py tests
-      - name: Verify updater integrity checks and data retention offline
-        run: ./Test-PortableUpdate.ps1
-      - name: Restore Cake
-        run: python build.py tools
-      - name: Publish Native AOT x64 application
-        run: python build.py native
-      - name: Check XAML and unpackaged runtime
-        run: python build.py validate
-      - name: Publish portable launcher
-        run: python build.py launcher_files
-      - name: Package and verify both archives with pinned offline resources
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python build.py pack
-      - name: Test updater in Windows PowerShell 5.1
         run: |
-          Push-Location package
-          $result = cmd.exe /c Update-Portable.cmd -CheckOnly -NonInteractive | Out-String
-          if ($LASTEXITCODE -or !$result.Contains('QGhappycc/Snap.Hutao.Remastered-GPTRefrash') -or !$result.Contains('0.2.11.261227')) { throw 'Current version or repository mismatch' }
-          Pop-Location
-      - name: Attach four verified assets to the draft
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python build.py upload
-      - name: Verify launcher, first-run component recovery and isolated profile
-        id: smoke
-        run: ./Test-Startup.ps1
-      - name: Isolate startup failures using clean profiles and different public data
-        if: failure() && steps.smoke.outcome == 'failure'
-        run: |
-          $work = Join-Path $env:RUNNER_TEMP 'Hutao Isolated'
-          $full = Resolve-Path 'release/*-Portable-Full-win-x64.zip'
-          7z.exe x -y "-o$work" $full.Path | Out-Null
-          if ($LASTEXITCODE) { throw 'Diagnostic extraction failed' }
-          foreach ($scenario in 'Disabled','Default','Offline','Live') {
-            powershell.exe -NoProfile -File ./Test-HomeUI.ps1 -InstallRoot $work -Scenario $scenario
-            Write-Output "::notice::Isolated Home $scenario exit $LASTEXITCODE"
+          $version = '0.2.11.261227'
+          $repo = $env:GITHUB_REPOSITORY
+          $dir = "$env:RUNNER_TEMP/Candidate"
+          $release = gh api "repos/$repo/releases/499690717" | ConvertFrom-Json
+          if ($LASTEXITCODE -or !$release.draft -or $release.tag_name -cne "v$version" -or $release.assets.Count -ne 4) { throw 'Unexpected draft' }
+          gh release download "v$version" -R $repo -p '*' -D $dir
+          if ($LASTEXITCODE) { throw 'Download failed' }
+          function Confirm-File([string]$Path, [string]$Hash) {
+            if ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ne $Hash) { throw "Wrong file $Path" }
           }
+          $full = "Snap.Hutao.Remastered-$version-Portable-Full-win-x64.zip"
+          $update = "Snap.Hutao.Remastered-$version-Portable-Update-win-x64.zip"
+          Confirm-File "$dir/$full" '5b5396fd3c096cbb0359cbd43aadf6a6cff9ef1553321a6a6a230acc10e17556'
+          Confirm-File "$dir/$update" '3d1eb87a844599463adea962d417ce9b7b1233d8f4247efcdcd080b3c7f2a750'
+          Confirm-File "$dir/Update-Portable.cmd" 'f5c9b9946b8852872ecab0a3707410326e4f51bc59a16e0590bdad51d4f8568a'
+          Confirm-File "$dir/SHA256SUMS.txt" '9c505b7dd8df85197912f503ea8f28b08e491489e0ea45e2fcc732603ccaa186'
+          $sums = Get-Content "$dir/SHA256SUMS.txt" -Encoding UTF8
+          foreach ($asset in $full,$update,'Update-Portable.cmd') {
+            $hash = (Get-FileHash "$dir/$asset" -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($sums -cnotcontains "$hash  $asset") { throw "Wrong manifest entry for $asset" }
+          }
+          $work = Join-Path $env:RUNNER_TEMP 'Hutao Draft'
+          7z.exe x -y "-o$work" "$dir/$full" | Out-Null
+          if ($LASTEXITCODE -or (Test-Path "$work/Snap.Hutao.Data")) { throw 'Invalid full archive' }
+          Confirm-File "$work/App/Snap.Hutao.Remastered.exe" '1739d55cc2272c9373ac8ab9ee8f9e4f43e95668ed3cae6694aa1c604a94822a'
+          Confirm-File "$work/App/resources.pri" '8ab430d290ff9d4300cdc6f29bb178574fd09c2dd66673380dbc7338ab8ffd2c'
+          Confirm-File "$work/Snap.Hutao.Portable.exe" '83ee60ab75b25a23e69f1df18b26e342c12ef18ebd86e4e57aa73915e79c0432'
+          Confirm-File "$work/Update-Portable.cmd" 'f5c9b9946b8852872ecab0a3707410326e4f51bc59a16e0590bdad51d4f8568a'
+          New-Item -ItemType Directory -Path "$work/Snap.Hutao.Data" | Out-Null
+          Set-Content -Encoding ascii -LiteralPath "$work/Snap.Hutao.Data/marker.txt" -Value 'disposable'
+          Write-Output '::notice::Verified both candidate archives, manifest, resources, launcher, updater and application hashes'
+      - name: Check the compiled Home and frame rate controls
+        run: python Check-PackagedUI.py "$env:RUNNER_TEMP/Hutao Draft/App/resources.pri"
+      - name: Read three official game tabs, signed-out check-in and calendar samples
+        id: signedout
+        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Default -Explore
+      - name: Include undated previews only when enabled
+        if: always() && steps.files.outcome == 'success'
+        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Preview
+      - name: Disable the schedule while retaining official news and birthdays
+        if: always() && steps.files.outcome == 'success'
+        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Disabled
+      - name: Open Home and both wiki pages offline with no cache
+        if: always() && steps.files.outcome == 'success'
+        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Offline -Explore
+      - name: Resolve cached wiki names against installed game data and read cached Home
+        if: always() && steps.files.outcome == 'success'
+        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Cached -Explore
+      - name: Read live official announcements, check-in rewards and public calendar feeds
+        if: always() && steps.files.outcome == 'success'
+        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Live
+      - name: Keep the signed-out app preview for one day if window rendering is available
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: signed-out-Home
+          path: ${{ runner.temp }}/Home-zh-CN.png
+          retention-days: 1
+          if-no-files-found: ignore
+      - name: Verify administrator preference and first-launch game path
+        if: always() && steps.files.outcome == 'success'
+        run: ./Test-AdministratorUI.ps1 -Mode Draft
+      - name: Verify independent FPS controls
+        if: always() && steps.files.outcome == 'success'
+        run: ./Test-FrameRateUI.ps1 -Mode Draft
+      - name: Open the current release in the separate WebView2 changelog
+        if: always() && steps.files.outcome == 'success'
+        run: ./Test-ReleaseWindow.ps1 -Mode Draft
+      - name: Verify the changelog window recovery links
+        if: always() && steps.files.outcome == 'success'
+        run: ./Test-ReleaseWindow.ps1 -Mode Draft -Offline
+      - name: Test eight archived applications with the real candidate ZIP and a local feed
+        if: always() && steps.files.outcome == 'success' && steps.signedout.outcome == 'success'
+        run: |
+          ./repair/Test-PublishedUpdaters.ps1 -AppHash '1739d55cc2272c9373ac8ab9ee8f9e4f43e95668ed3cae6694aa1c604a94822a' -ResourceHash '8ab430d290ff9d4300cdc6f29bb178574fd09c2dd66673380dbc7338ab8ffd2c' -LauncherHash '83ee60ab75b25a23e69f1df18b26e342c12ef18ebd86e4e57aa73915e79c0432' -ScriptHash 'f5c9b9946b8852872ecab0a3707410326e4f51bc59a16e0590bdad51d4f8568a' -ArchiveHash '3d1eb87a844599463adea962d417ce9b7b1233d8f4247efcdcd080b3c7f2a750' -FullHash '5b5396fd3c096cbb0359cbd43aadf6a6cff9ef1553321a6a6a230acc10e17556' -DraftDirectory "$env:RUNNER_TEMP/Candidate"
