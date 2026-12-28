@@ -20,8 +20,8 @@ Open the [latest release](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 On 26 December 2026 we replaced the updater and launcher in **0.1.3** and **0.2.4 through 0.2.8**. Both check GitHub repository `1508607949` so a change of owner or repository name no longer breaks the download link. The application and its version are unchanged. Copies already on your PC need a one-time repair if they still use the old address.
 
-1. Close Snap Hutao and back up `Snap.Hutao.Data`. Download [Update-Portable.cmd](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.9.261226/Update-Portable.cmd) and [SHA256SUMS.txt](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.9.261226/SHA256SUMS.txt) from the same release. Compare `Get-FileHash .\Update-Portable.cmd -Algorithm SHA256` with the script entry before replacing the file beside `Snap.Hutao.Portable.exe`.
-2. **Upgrade to the latest release.** Run `.\Update-Portable.cmd -CheckOnly` in PowerShell to preview the download, then run `.\Update-Portable.cmd` to install it. All six releases listed above can upgrade directly to 0.2.9. The new package also installs the matching launcher.
+1. Close Snap Hutao and back up `Snap.Hutao.Data`. Download [Update-Portable.cmd](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.12.261228/Update-Portable.cmd) and [SHA256SUMS.txt](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.12.261228/SHA256SUMS.txt) from the same release. Compare `Get-FileHash .\Update-Portable.cmd -Algorithm SHA256` with the script entry before replacing the file beside `Snap.Hutao.Portable.exe`.
+2. **Upgrade to the latest release.** Preview the download with `.\Update-Portable.cmd -CheckOnly`, then run `.\Update-Portable.cmd`. The updater supports direct upgrades to 0.2.12.261228 from 0.1.3 and 0.2.4 through 0.2.11. Install the application update to get the new public statistics.
 3. **Staying on a specific release?** Verify its refreshed ZIP and copy just `Snap.Hutao.Portable.exe` and `Update-Portable.cmd` from the ZIP root into the matching portable folder. Keep the pair together. From 0.2.6 onward, the launcher checks the bundled script's hash before first-run local synchronization. The 0.2.0 archive has a separate layout and is unaffected.
 
 ### Set the game path on first launch
@@ -30,6 +30,33 @@ On 26 December 2026 we replaced the updater and launcher in **0.1.3** and **0.2.
 2. Extract the **entire** ZIP into a writable folder. Open `Snap.Hutao.Portable.exe` at the top level. The launcher keeps your settings and database together in `Snap.Hutao.Data`.
 3. Starting with **0.2.8.261226**, a new profile requests administrator access through Windows. Confirm the prompt after checking the download. If you decline, Snap Hutao continues with standard permissions and some folders may remain inaccessible. You can turn off **Settings → Administrator Mode → Auto Restart as Admin**. Upgrades keep the saved choice. An older profile may already have saved **Off**. To enable administrator startup, turn this option on and restart the app.
 4. In **Game Launcher → Game Path**, select `YuanShen.exe` for the mainland China client or `GenshinImpact.exe` for the international client. Select the game executable inside its installation folder. The HoYoPlay launcher cannot serve as the game path.
+
+### Public statistics
+
+Open **Spiral Abyss → Public statistics** without signing in. [YShelper](https://www.yshelper.com/#/pages/rank/rank) supplies character and team samples. Select a rate to sort, type a name to filter both tables or hover over a row for C0–C6 among appearances. **By floor** opens a separate Hutao Extended report with per-floor team counts. Check the period, sample size and update time on each tab.
+
+**Previous** changes the reporting period. **Refresh statistics** requests a new report. When offline, the app can display a labeled report from that period for up to 48 hours. Personal appearances are counted locally and displayed separately.
+
+**Imaginarium Theater** uses the same controls. **Wish History → Public statistics** appears after a local archive is available. A valid empty result is labeled separately from a network failure. See [data sources, denominators and privacy](SERVICES.md#sources). The old Hutao Passport, cloud wish backups and battle uploads remain unavailable. Back up personal wishes to UIGF.
+
+**Settings → Check for updates** checks stable GitHub releases by repository ID. Run `Update-Portable.cmd` to install an update.
+
+### Home calendar
+
+[0.2.12.261228](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.12.261228) opens with a welcome and your dashboard. On a new PC, choose **Select Game Path** on the Game Launcher card to open setup. Below the cards, select **Event**, **Game** or **Miliastra Wonderland**, then select a banner to read the announcement. Temporary toolbox notices stay off. The GitHub release notes still open in a separate window after an upgrade.
+
+- **Game announcements and check-in.** Choose the announcement server in **Settings → Home**. The app loads official PC news and a monthly reward preview from miHoYo or HoYoverse. If the news service fails, the app tries a second official address for the same region. You can read them while signed out. Select a character after signing in to view personal progress and claim a reward. If a request fails, the card or news section offers a retry.
+- **Birthdays and materials.** The weekly calendar starts with local data and applies [Yatta](https://gi.yatta.moe/api/v2/en/avatar) birthday corrections by character ID. It uses the time zone of your selected cultivation plan or, if none is selected, your calendar server.
+- **Optional schedule.** [Ennead](https://api.ennead.cc/mihoyo/genshin/calendar?lang=en-us) lists events, challenges and wishes in Asia server time (UTC+8) below the official announcements. Other regions may differ. Hiding this extra schedule in **Settings → Home** leaves the weekly card and game announcements visible.
+- **Privacy and offline use.** Public requests omit your personal UID, cookies and access tokens. The announcement service uses a fixed placeholder ID. Offline, the app can reuse announcement text for up to three days, the current month’s reward preview, a schedule for one day and birthday data for 30 days. Expired events are filtered out. Uncached images may require a connection.
+
+Signed-out Windows screenshots of 0.2.11 from the [Chinese PC feed test](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52208241992) show the [dashboard](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/docs/screenshots/0.2.11.261227/dashboard.png), [check-in and Event tab](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/docs/screenshots/0.2.11.261227/events.png), [Game tab](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/docs/screenshots/0.2.11.261227/game-news.png) and [Miliastra Wonderland](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/docs/screenshots/0.2.11.261227/miliastra.png). A narrow window fits two cards per row. Scroll past the dashboard to reach the tabs.
+
+### Character and weapon guides
+
+Open a character or weapon and pause on it. The first list shows equipment or characters compatible by weapon type. If the app finds a matching [Genshin Impact BWIKI](https://wiki.biligame.com/ys/) entry, it displays community suggestions for weapons, artifacts and teammates or characters for the selected weapon. **BWIKI recommendations** describe guide choices. They do not measure how often players use an item. Follow the BWIKI link for the original guide and contributors ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
+
+The app looks up the selected public page and team data. A separate Hutao Extended label identifies pairings observed in a community sample. Languages other than Simplified Chinese use Yatta to match item IDs with Chinese page names. Only entries that match local metadata appear. If a page is missing or offline, the app can use a cached guide for up to 30 days or keep the compatible list. It does not read the game installation for this lookup.
 
 ### Frame rate and compatibility
 
@@ -46,7 +73,7 @@ The standalone tool uses [genshin-fps-unlock v3.6.1](https://github.com/34736384
 - The launcher and updater use [GPTRefrash Releases](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases). Current packages require a valid SHA-256 match. From a PowerShell window in the portable folder, `.\Update-Portable.cmd -CheckOnly` checks the version without installing. From 0.2.6 onward, `.\Update-Portable.cmd -SyncLocalOnly` retries recovery from trusted local installations without downloading anything.
 - The full package includes a 7.3 snapshot of images and metadata. Check **Settings → Storage → Static and offline resources** to manage these files. Sign-in, gameplay and live account information still require internet access.
 - `main` preserves the application source archived on **23 December 2026**. You can fork it for development. Portable changes live on `release/` branches. GitHub’s source archives omit the private archive used for some builds.
-- GPTRefrash uses **`0.2.x.YYMMDD`**. The tag `v0.2.9.261226` identifies revision 9 dated 26 December 2026. [Read the changelog](../CHANGELOG.md) for downloads, migration notes and Windows test results for each build.
+- GPTRefrash uses **`0.2.x.YYMMDD`**. The tag `v0.2.12.261228` identifies revision 12 dated 28 December 2026. [Read the changelog](../CHANGELOG.md) for downloads, migration notes and Windows test results for each build.
 
 ### Troubleshooting
 
@@ -67,8 +94,8 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 ### Help and development
 
 - [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions) · [Report a problem or contribute](../CONTRIBUTING.md#english) · [Security](../SECURITY.md#english) · [Community guidelines](../CODE_OF_CONDUCT.md#english)
-- [Plugin SDK, templates and examples](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/main/src/Snap.Hutao.Plugin.SDK/README.md#english) · [Native AOT database tools](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/main/src/Snap.Hutao.Remastered/AOT.md#english) · [Metadata format](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/main/src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Proto/README.md#english)
-- The [original project](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered), [documentation](https://snaphutaorp.org/) and [translation project](https://translate.snaphutaorp.org/) are historical references. Availability may vary. Thanks to the upstream authors, translators, [HolographicHat](https://github.com/HolographicHat), [UIGF](https://uigf.org/) and [Starward](https://github.com/Scighost/Starward).
+- [Plugin SDK, templates and examples](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/src/Snap.Hutao.Plugin.SDK/README.md#english) · [Native AOT database tools](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/src/Snap.Hutao.Remastered/AOT.md#english) · [Metadata format](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Proto/README.md#english)
+- The [original project](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered) is a historical reference. See [current data sources](SERVICES.md#sources) and use [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions) for this edition.
 
 ---
 
@@ -90,8 +117,8 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 
 2026 年 12 月 26 日，我们修订了 **0.1.3、0.2.4 至 0.2.8** 的更新脚本和便携启动器。两者优先按 GitHub 仓库编号 `1508607949` 查询，账号或仓库改名后仍可获取最新地址。主程序和版本号未变。已下载到电脑的旧文件需要手动替换一次。
 
-1. 退出胡桃，备份 `Snap.Hutao.Data`。从同一次发布下载 [Update-Portable.cmd](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.9.261226/Update-Portable.cmd) 和 [SHA256SUMS.txt](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.9.261226/SHA256SUMS.txt)。在下载目录运行 `Get-FileHash .\Update-Portable.cmd -Algorithm SHA256`，与清单中的脚本校验值核对一致后，替换 `Snap.Hutao.Portable.exe` 旁的同名脚本。
-2. **升级到最新版。** 在便携目录中打开 PowerShell，用 `.\Update-Portable.cmd -CheckOnly` 查看将要下载的版本，再运行 `.\Update-Portable.cmd` 安装。使用上述六个版本的用户都可以直接升级到 0.2.9，更新包会同时安装配套的启动器。
+1. 退出胡桃，备份 `Snap.Hutao.Data`。从同一次发布下载 [Update-Portable.cmd](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.12.261228/Update-Portable.cmd) 和 [SHA256SUMS.txt](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.12.261228/SHA256SUMS.txt)。在下载目录运行 `Get-FileHash .\Update-Portable.cmd -Algorithm SHA256`，与清单中的脚本校验值核对一致后，替换 `Snap.Hutao.Portable.exe` 旁的同名脚本。
+2. **升级到最新版。** 在便携目录中打开 PowerShell，运行 `.\Update-Portable.cmd -CheckOnly` 预览下载，再运行 `.\Update-Portable.cmd` 安装。0.1.3 和 0.2.4 至 0.2.11 共 9 个版本均可直接升级到 0.2.12.261228。公开统计功能需要更新主程序。
 3. **希望保留原版本**时，请下载该版本修订后的 ZIP，核对校验值，仅将包根目录的 `Snap.Hutao.Portable.exe` 和 `Update-Portable.cmd` 成对替换到相同版本的便携目录。自 0.2.6 起，启动器首次同步本机组件前会校验配套脚本。0.2.0 归档版采用另一套目录结构，不受本次修订影响。
 
 ### 第一次打开时设置游戏路径
@@ -100,6 +127,33 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 2. 把压缩包**完整解压**到可写目录，双击根目录的 `Snap.Hutao.Portable.exe`。设置和数据库保存在同级的 `Snap.Hutao.Data` 文件夹内。
 3. 从 **0.2.8.261226** 起，全新配置默认通过 Windows 请求管理员权限。核实文件来源后可选择“是”。选择“否”会以普通权限继续打开，部分受保护目录可能无法访问。可在「设置 → 管理员模式」中关闭「启动时自动以管理员权限重启」。升级时会保留旧版保存的开关状态。如果旧配置已保存为关闭，需要此权限时请手动开启并重启胡桃。
 4. 进入**启动游戏 → 游戏路径**，找到游戏安装目录。国服选择 `YuanShen.exe`，国际服选择 `GenshinImpact.exe`。请勿选择米哈游启动器或 HoYoPlay 本身。
+
+### 公开统计
+
+未登录也能打开「深境螺旋 → 公开统计」。[提瓦特小助手](https://www.yshelper.com/#/pages/rank/rank)提供角色和配队汇总。点击比例列名排序，输入角色名筛选两张表，悬停角色行查看出场角色的 C0–C6 分布。「分层统计」使用独立的 Hutao Extended 样本，按层展示上下半配队次数。请分别核对两页的期数、样本量和更新时间。
+
+点击「上期」可切换期数，点「刷新统计」可重新获取。断网时可读取 48 小时内的同一期缓存，页面会显示缓存标记。本机角色出场次数单独统计、单独显示。
+
+「幻想真境剧诗」的操作方式相同。已有本地祈愿存档时，可打开「祈愿记录 → 公开统计」。返回空样本和网络故障会显示不同提示。统计口径、联网来源和隐私详见[数据来源说明](SERVICES.md#数据来源)。原胡桃通行证、云端祈愿备份和战绩上传仍不可用，建议将个人祈愿记录导出为 UIGF 文件。
+
+「设置 → 检查更新」会按仓库编号查询 GitHub 最新正式版，实际安装请运行 `Update-Portable.cmd`。
+
+### 首页日历
+
+[0.2.12.261228](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.12.261228) 打开后先显示欢迎语和功能卡片。新电脑尚未配置游戏时，点「启动游戏」卡片上的「选择游戏路径」即可进入设置页。下方可切换**活动公告、游戏公告和千星奇域**，点击横幅查看正文。临时工具公告保持关闭，升级后的 GitHub 更新日志仍在独立窗口中打开。
+
+- **游戏公告与签到。** 在「设置 → 首页」选择公告服务器。未登录时也能读取米哈游或 HoYoverse 的官方 PC 公告、预览本月签到奖励。首选公告地址不可用时，程序会尝试同一地区的另一个官方地址。登录并选择角色后，才能查看个人进度和领取奖励。获取失败时，可在卡片或公告区重试。
+- **角色生日与材料。** 周历先显示本地数据，再通过 [Yatta](https://gi.yatta.moe/api/v2/chs/avatar) 按角色编号补充和校正生日。选中养成计划时，周历使用对应的服务器时区。未选中时，使用首页设置中的日历服务器。
+- **可选活动日历。** 官方公告下方的 [Ennead](https://api.ennead.cc/mihoyo/genshin/calendar?lang=zh-cn) 日程按亚洲服时间（UTC+8）显示活动、挑战和祈愿。其他服务器的开放时间可能不同。在「设置 → 首页」关闭活动日历后，周历和三栏游戏公告仍然保留。
+- **隐私与离线。** 公开请求不发送个人游戏 UID、登录 Cookie 或访问令牌。官方公告查询使用固定占位编号。离线时可复用 3 天内的公告文字、当月奖励预览、24 小时内的活动日程和 30 天内的生日缓存。过期活动会被过滤。尚未缓存的图片可能需要联网加载。
+
+[国服实机验证](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52208241992)使用未登录的 0.2.11 Windows 环境。可查看[首页卡片](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/docs/screenshots/0.2.11.261227/dashboard.png)、[签到与活动公告](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/docs/screenshots/0.2.11.261227/events.png)、[游戏公告](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/docs/screenshots/0.2.11.261227/game-news.png)和[千星奇域](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/docs/screenshots/0.2.11.261227/miliastra.png)的截图。窄窗口每行显示两张卡片，向下滚动即可看到三栏公告。
+
+### 角色与武器搭配
+
+选中角色或武器后，资料页先列出武器类型相符的条目。停留片刻，若能匹配到[哔哩哔哩原神 Wiki](https://wiki.biligame.com/ys/) 的公开攻略，角色页会显示推荐武器、圣遗物和队友，武器页会显示推荐角色。**哔哩哔哩 Wiki 搭配推荐**来自社区攻略，不代表玩家使用率。点击 BWIKI 可查看攻略原文和贡献者，内容遵循 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可。
+
+程序查询当前条目的公开攻略和配队数据。来自 Hutao Extended 社区样本的搭配另行标注。非简体中文界面会借助 Yatta 将条目编号对应到中文页面名。只有能与本地元数据匹配的条目才会显示。页面缺失或网络不可用时，可以复用 30 天内的攻略缓存，或保留按武器类型匹配的结果。这项查询无需读取游戏安装目录。
 
 ### 帧率设置与兼容性
 
@@ -116,7 +170,7 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 - 启动器和更新脚本均从 [GPTRefrash 发布页](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases) 获取更新，当前版本要求下载包通过 SHA-256 校验。在便携目录打开 PowerShell，运行 `.\Update-Portable.cmd -CheckOnly` 可仅检查版本。从 0.2.6 起，运行 `.\Update-Portable.cmd -SyncLocalOnly` 可离线重试同步本机已有的可信组件。
 - 完整包内置 7.3 的图片和元数据快照，可在「设置 → 存储空间 → 静态与离线资源」中管理。登录、游戏和实时账号信息仍需联网。
 - `main` 保留 **2026 年 12 月 23 日**归档的程序源码，欢迎 Fork。便携版改动在 `release/` 分支维护。部分构建使用私有归档，GitHub 的源码压缩包不含这部分完整源码。
-- GPTRefrash 沿用 **`0.2.x.年月日`** 编号，日期为六位数字。例如 `v0.2.9.261226` 的修订号是 9，日期是 2026 年 12 月 26 日。各版本的下载入口、迁移说明和 Windows 验证记录见[更新记录](../CHANGELOG.md#简体中文)。
+- GPTRefrash 沿用 **`0.2.x.年月日`** 编号，日期为六位数字。例如 `v0.2.12.261228` 的修订号是 12，日期是 2026 年 12 月 28 日。各版本的下载入口、迁移说明和 Windows 验证记录见[更新记录](../CHANGELOG.md#简体中文)。
 
 ### 常见问题排查
 
@@ -137,7 +191,7 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 ### 求助与开发
 
 - [讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions) · [问题反馈与贡献指南](../CONTRIBUTING.md#简体中文) · [安全政策](../SECURITY.md#简体中文) · [社区行为准则](../CODE_OF_CONDUCT.md#简体中文)
-- [插件 SDK、模板和示例](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/main/src/Snap.Hutao.Plugin.SDK/README.md#简体中文) · [Native AOT 数据库工具](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/main/src/Snap.Hutao.Remastered/AOT.md#简体中文) · [元数据格式](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/main/src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Proto/README.md#简体中文)
-- [原项目](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered)、[原文档站](https://snaphutaorp.org/)和[本地化平台](https://translate.snaphutaorp.org/)为历史参考，部分链接可能已无法访问。感谢上游作者、翻译贡献者以及 [HolographicHat](https://github.com/HolographicHat)、[UIGF](https://uigf.org/) 和 [Starward](https://github.com/Scighost/Starward)。
+- [插件 SDK、模板和示例](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/src/Snap.Hutao.Plugin.SDK/README.md#简体中文) · [Native AOT 数据库工具](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/src/Snap.Hutao.Remastered/AOT.md#简体中文) · [元数据格式](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/4b9d30c6c6780bba8ce40eafba911c58cbbf5e9e/src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Proto/README.md#简体中文)
+- [原项目](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered)保留作历史参考。本版的联网说明见[数据来源](SERVICES.md#数据来源)，问题请发到[本仓库讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)。
 
 [返回英文版](#english)

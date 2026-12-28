@@ -8,19 +8,71 @@
 
 ---
 
+## [v0.2.12.261228](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.12.261228)
+
+### English
+
+- **Spiral Abyss** shows YShelper character and team statistics without a login. Compare the current and previous periods, filter by character and sort by usage, appearance or ownership. Hutao Extended floor reports use a separate sample. Check the sample size and update time. Labeled caches expire after 48 hours.
+- **Public services** now cover Theater, wishes, metadata, images, pairings, guides and wallpapers. Empty samples and network failures have separate messages. The old Passport, cloud wish backups and uploads remain unavailable. [Sources and limits](./docs/SERVICES.md#sources)
+- **Updates** in Settings use GitHub repository ID `1508607949`. Back up `Snap.Hutao.Data`, then run `Update-Portable.cmd`. [Build](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52232875306)
+
+### 简体中文
+
+- **深境螺旋**未登录也能查看提瓦特小助手的角色与配队汇总。可切换本期、上期，按角色筛选，按使用率、出场率或持有率排序。Hutao Extended 分层统计使用另一组样本。请核对样本量与更新时间。缓存有明确标记，最长使用 48 小时。
+- **联网数据**覆盖剧诗、祈愿、元数据、图片、搭配、攻略和壁纸。空样本与网络故障分别提示。旧通行证、祈愿云备份和战绩上传仍不可用。[来源与限制](./docs/SERVICES.md#数据来源)
+- **检查更新**按 GitHub 仓库编号 `1508607949` 获取正式版。备份 `Snap.Hutao.Data` 后运行 `Update-Portable.cmd`。[构建](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52232875306)
+
+---
+
+## [v0.2.11.261227](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.11.261227)
+
+### English
+
+Revision 11 carries the 27 December version number. Windows verification and publication finished on 28 December 2026 (UTC).
+
+- **Home** restores the welcome and the three official game tabs below the dashboard. The launch card links to game path setup when needed. Monthly check-in rewards are visible without signing in. News requests can use a second official host for the same region. Temporary toolbox notices stay off. Hiding the optional Asia schedule leaves game news, birthdays and materials visible.
+- **Character and weapon pages** replace the failing statistics requests with [BWIKI](https://wiki.biligame.com/ys/) suggestions matched to local metadata. The labels distinguish guide recommendations from weapon type compatibility. [Learn about sources and offline behavior](./docs/PORTABLE.md#character-and-weapon-guides).
+- **Upgrading** from 0.1.3 or 0.2.4 through 0.2.10 preserves local data and resources. Back up `Snap.Hutao.Data` and run `Update-Portable.cmd`. See the [Windows build](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52203707016), [package checks](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52207551572) and [public download tests](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52208881292) for the signed-out Home, both wiki pages and all eight upgrade paths.
+
+### 简体中文
+
+本版沿用 12 月 27 日确定的版本号，Windows 验证和正式发布于 2026 年 12 月 28 日（UTC）完成。
+
+- **首页**恢复欢迎语，功能卡片下方可切换活动公告、游戏公告和千星奇域。未配置游戏时，启动卡片会引导选择游戏路径。未登录可预览当月签到奖励，临时工具公告保持关闭。公告请求新增同区官方备用地址。关闭额外的亚洲服日历后，游戏公告、角色生日与材料排期仍然可见。
+- **角色与武器资料**停用反复触发 SSL 报错的旧统计请求，改用 [BWIKI](https://wiki.biligame.com/ys/) 公开攻略并按本地元数据核对。页面明确区分攻略推荐和按武器类型匹配的结果。详见[来源与离线说明](./docs/PORTABLE.md#角色与武器搭配)。
+- **升级**支持从 0.1.3 和 0.2.4 至 0.2.10 直接安装，保留本地数据与资源。请先备份 `Snap.Hutao.Data`，再运行 `Update-Portable.cmd`。[Windows 构建](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52203707016)、[安装包验证](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52207551572)和[正式下载验证](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52208881292)覆盖未登录首页、两类资料页和 8 条升级路径。
+
+---
+
+## [v0.2.10.261227](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.10.261227)
+
+### English
+
+- **Home** opens without the tool notice bar, rotating greeting or in-game announcement tabs. The app no longer fetches those announcements or retries them. The separate GitHub release notes window still appears after an upgrade.
+- **Public calendars** show events, challenges and wishes from Ennead without signing in. Times follow the Asia schedule (UTC+8). The public data does not include personal progress. Yatta supplements local character birthdays, while the weekly material calendar keeps its existing time zone and selection. See the [calendar guide](./docs/PORTABLE.md#home-calendar) for privacy and offline behavior.
+- **Upgrading** from 0.1.3 or 0.2.4 through 0.2.9 preserves local data and resources. Close the app, back up `Snap.Hutao.Data` and run `Update-Portable.cmd`. The [Windows build](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52116631657), [candidate checks](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52122966222) and [public package tests](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52124182623) cover the compiled UI, offline behavior, a fresh installation and all seven upgrade paths.
+
+### 简体中文
+
+- **首页**移除工具提示公告、轮换问候语和游戏公告列表，同时停用对应请求和重试。升级后仍会单独打开 GitHub 版本更新日志。
+- **公开日历**通过 Ennead 获取活动、挑战和祈愿日程，免登录，按亚洲服时间（UTC+8）显示，不包含个人挑战进度。角色生日由 Yatta 补充和校正。每周材料日历沿用原有时区和选中日期。隐私与离线行为见[首页日历说明](./docs/PORTABLE.md#首页日历)。
+- **升级**支持从 0.1.3 或 0.2.4 至 0.2.9 直接安装，保留本地数据和资源。退出程序，备份 `Snap.Hutao.Data` 后运行 `Update-Portable.cmd`。[Windows 构建](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52116631657)、[候选包验证](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52122966222)和[公开下载测试](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52124182623)覆盖编译后的界面、离线状态、全新安装和 7 条旧版升级路径。
+
+---
+
 ## [v0.2.9.261226](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.9.261226)
 
 ### English
 
 - **Release notes at startup.** On the first launch after an upgrade, the existing WebView2 window now opens the [latest GPTRefrash release](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest) on GitHub. The trigger, game settings and account services stay the same.
 - **If GitHub is unreachable**, the window offers a retry and a link to open the page in your browser. You can close it and continue using Snap Hutao.
-- **Upgrading.** Close the app, back up `Snap.Hutao.Data` and run `Update-Portable.cmd`. If an older copy cannot find the repository, [replace the script once](./docs/PORTABLE.md#repair-the-updater). The [Windows build](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/51951501988) checks the release URL inside the compiled application.
+- **Upgrading.** Close the app, back up `Snap.Hutao.Data` and run `Update-Portable.cmd`. If an older copy cannot find the repository, [replace the script once](./docs/PORTABLE.md#repair-the-updater). The [Windows build](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/51951501988) checks the release URL inside the compiled application. [Windows tests](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/51954932664) covered the live page and the connection error page. [Public download tests](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/51955111067) covered a clean install, an upgrade from 0.2.8 and all six repaired scripts.
 
 ### 简体中文
 
 - **启动时查看更新日志。** 升级后首次打开胡桃时，原有 WebView2 弹窗现在直接显示 GitHub 上的 [GPTRefrash 最新发布页](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest)。弹出时机、游戏设置和账号服务保持原样。
 - **GitHub 暂时无法访问时**，窗口会提供「重试」和「在浏览器中打开」两个入口。也可以关闭窗口继续使用胡桃。
-- **升级方式。** 退出胡桃，备份 `Snap.Hutao.Data`，运行 `Update-Portable.cmd`。如旧版无法找到仓库，请按[说明](./docs/PORTABLE.md#修复更新检测)替换一次脚本。[Windows 构建](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/51951501988)会检查编译后的主程序是否包含新地址。
+- **升级方式。** 退出胡桃，备份 `Snap.Hutao.Data`，运行 `Update-Portable.cmd`。如旧版无法找到仓库，请按[说明](./docs/PORTABLE.md#修复更新检测)替换一次脚本。[Windows 构建](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/51951501988)会检查编译后的主程序是否包含新地址。 [Windows 验证](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/51954932664)覆盖正常页面和连接失败提示。[公开下载测试](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/51955111067)覆盖全新安装、从 0.2.8 升级以及六个版本的修复脚本。
 
 ---
 

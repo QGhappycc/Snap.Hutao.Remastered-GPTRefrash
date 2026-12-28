@@ -15,7 +15,11 @@ Open **Spiral Abyss → Public statistics** to see the provider, period, sample 
 | Characters and weapons | Local game metadata, [Genshin Impact BWIKI](https://wiki.biligame.com/ys/), community pairings and guide links. |
 | Backgrounds and portraits | Bing and HoYoPlay provide wallpapers. The daily selection rotates through launcher images. Public showcase lookups use Enka directly. |
 
-We checked the [wangdage12 client](https://github.com/wangdage12/Snap.Hutao) and its server. The image service worked, but a successful image request did not establish coverage of the statistics APIs. Public feeds are selected separately for each feature. Changing a source for data leaves the portable update repository unchanged.
+#### Source checks on 28 December 2026
+
+We tested the public API used by [wangdage12’s client](https://github.com/wangdage12/Snap.Hutao/blob/699623204f830095c9760ebf2158f024ec112a69/src/Snap.Hutao/Snap.Hutao/Core/IO/Http/HutaoHostHandler.cs). Game images loaded. On the same server, `Statistics/Overview`, the character rates, team combinations and Theater statistics returned HTTP 404. Character and weapon pairings returned empty lists. This edition uses that server as an image fallback and checks each statistics provider separately. The portable updater still reads releases from this repository.
+
+YShelper supplied 67,431 valid records for the period starting 16 December and 55,386 for 16 November. Hutao Extended had one record for the December period and none for November. Its Theater reports had no samples for either period. These figures describe the checks on that date. The app shows the provider’s latest available counts.
 
 ### Abyss
 
@@ -43,7 +47,7 @@ The period starts on the 1st at 04:00 UTC+8. The same refresh and cache rules ap
 
 ### Wishes
 
-Import, refresh and export your personal history from Wish History. Keep a private copy in UIGF format. The public statistics tab can be empty even when your own history is complete. Current-event statistics have no reliable banner identifier, so the app does not reuse an older result after reopening the view. The retired cloud service cannot restore a missing local archive.
+Import, refresh and export your personal history from Wish History. Keep a private copy in UIGF format. The public statistics tab can be empty even when your own history is complete. Current-event statistics have no reliable banner identifier, so the app does not reuse an older result after reopening the view. The retired cloud service cannot restore a missing local archive. The old pull predictor needs a compatible distribution of past pulls. All six tested pools on the alternative server reported zero valid pulls. The app leaves that prediction unavailable.
 
 ### Accounts
 
@@ -122,7 +126,11 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 | 角色与武器资料 | 本地元数据、[原神 BWIKI](https://wiki.biligame.com/ys/)、社区搭配样本与攻略链接。 |
 | 背景与头像 | 必应和米哈游启动器提供壁纸，每日图片从启动器图片中轮换。查询公开角色展柜时直连 Enka。 |
 
-本版参考了 [wangdage12 的客户端](https://github.com/wangdage12/Snap.Hutao)和服务端。实测其图片可用，深渊统计接口缺失，因此按功能分别选源。便携版更新继续使用本仓库。
+#### 2026 年 12 月 28 日换源验证
+
+我们按 [wangdage12 客户端的配置](https://github.com/wangdage12/Snap.Hutao/blob/699623204f830095c9760ebf2158f024ec112a69/src/Snap.Hutao/Snap.Hutao/Core/IO/Http/HutaoHostHandler.cs)查询了它使用的公开接口。游戏图片可以下载，同一服务的 `Statistics/Overview`、角色比例、队伍组合和剧诗统计均返回 HTTP 404，角色与武器搭配返回空列表。本版保留它作为图片备用源，统计数据按功能单独选源。便携版仍从本仓库检查更新。
+
+提瓦特小助手在 12 月 16 日和 11 月 16 日两期分别提供了 67,431 和 55,386 份有效样本。Hutao Extended 的深渊分层统计在这两期分别只有 1 份和 0 份，剧诗两期都没有样本。以上是验证当天的结果，实际样本量以页面标注为准。
 
 ### 深境螺旋
 
@@ -150,7 +158,7 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 ### 祈愿记录
 
-在祈愿记录页导入、刷新或导出个人记录，建议单独保存 UIGF 备份。即便个人记录完整，公开统计也可能暂无样本。当期统计缺少可靠的卡池标识，重新进入后不会复用旧卡池的缓存。旧云端无法恢复丢失的本机存档。
+在祈愿记录页导入、刷新或导出个人记录，建议单独保存 UIGF 备份。即便个人记录完整，公开统计也可能暂无样本。当期统计缺少可靠的卡池标识，重新进入后不会复用旧卡池的缓存。旧云端无法恢复丢失的本机存档。原抽卡预测需要兼容的历史抽数分布，本次查到的备用服务六类卡池均为零有效样本，因此暂不提供该预测。
 
 ### 账号与云服务
 
