@@ -1,6 +1,6 @@
 # Capture only the signed-out app window in an isolated hosted test profile.
 using namespace System.Windows.Automation
-param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss,[switch]$Community)
+param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss,[switch]$Community,[switch]$Teams)
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
 $proc = Get-Process -Id $ApplicationId
@@ -30,6 +30,10 @@ if ($Abyss) {
 if ($Community) {
     $greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'CommunityStatisticsSummary')
     $preview = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'CommunityCharacters')
+}
+if ($Teams) {
+    $greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'CommunityStatisticsSummary')
+    $preview = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'CommunityTeams')
 }
 $window = $null
 foreach ($win in [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $filter)) {
@@ -88,6 +92,10 @@ if ($Abyss) {
 }
 if ($Community) {
     Save-AppWindow 'Community'
+    return
+}
+if ($Teams) {
+    Save-AppWindow 'Teams'
     return
 }
 Save-AppWindow 'zh-CN'

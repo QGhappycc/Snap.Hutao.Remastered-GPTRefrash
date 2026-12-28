@@ -14,6 +14,7 @@ if (![WindowsPrincipal]::new([WindowsIdentity]::GetCurrent()).IsInRole([WindowsB
     throw 'This test requires an already elevated Windows runner.'
 }
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+. "$PSScriptRoot/Get-PortableNavigationWindow.ps1"
 Add-Type -TypeDefinition @'
 using System;
 using System.Text;
@@ -261,7 +262,7 @@ function Confirm-GamePath {
 $phase='first window'
 $window = Start-TestApp $false
 try {
-    $screen = [AutomationElement]::FromHandle($window.MainWindowHandle)
+    $screen = Get-PortableNavigationWindow $window $version $exe
     if ($Mode -ne 'Update') {
         $phase='launcher page'
         Open-LauncherPage $screen
@@ -294,7 +295,7 @@ if ($Mode -notin 'Control','Update') {
     if (!$before) { throw 'Missing launch count' }
     $window = Start-TestApp $true
     try {
-        $screen = [AutomationElement]::FromHandle($window.MainWindowHandle)
+        $screen = Get-PortableNavigationWindow $window $version $exe
         $after = (Get-Content $settings -Raw -Encoding UTF8 | ConvertFrom-Json).$countKey
         if ($after -ne ([int]$before + 1)) { throw 'Direct launch did not use the same settings file' }
         Open-LauncherPage $screen

@@ -51,6 +51,7 @@ if ($Mode -eq 'Previous') {
     return
 }
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+. "$PSScriptRoot/Get-PortableNavigationWindow.ps1"
 function Select-OptionsTab($Screen, [bool]$FrameRate) {
     $names = if ($FrameRate) { @('Frame rate','帧率解锁','幀率解鎖') } else { @('Injection Options','注入选项','注入選項') }
     $tab = $null
@@ -137,7 +138,7 @@ foreach ($case in $scenarios) {
     Set-DisposableCase $case
     $window = Start-PortableWindow $true
     try {
-        $screen = [AutomationElement]::FromHandle($window.MainWindowHandle)
+        $screen = Get-PortableNavigationWindow $window $version $mainExe
         $expectedMaster = $case -eq 'legacy-only'
         $expectedFps = $case -in 'saved','again'
         $expectedBackground = $case -in 'saved','again'

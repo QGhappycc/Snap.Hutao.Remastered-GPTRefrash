@@ -72,6 +72,10 @@ jobs:
       - name: Validate all four Abyss panels, previous period, Theater, wishes and cached guides
         if: always() && steps.files.outcome == 'success'
         run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Cached -Explore
+      - name: Identify the availability of community and image sources on this Windows runner
+        if: always() && steps.files.outcome == 'success'
+        shell: pwsh
+        run: ./Test-PublicServices.ps1
       - name: Read actual CN game feeds and public statistics in Simplified Chinese
         if: always() && steps.files.outcome == 'success'
         run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Live -Region cn_gf01
@@ -88,7 +92,20 @@ jobs:
           if-no-files-found: ignore
       - name: Verify administrator preference and first-launch game path
         if: always() && steps.files.outcome == 'success'
-        run: ./Test-AdministratorUI.ps1 -Mode Draft
+        run: |
+          # A failed picker test must leave the independent FPS fixture clean.
+          # Run the first-launch test in its own verified installation.
+          $archive = Join-Path $env:RUNNER_TEMP 'Candidate/Snap.Hutao.Remastered-0.2.12.261228-Portable-Full-win-x64.zip'
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne 'ae47b9bdf9938448e2c9743312aa7ede009b1e81c390c6aed8d8345207d5544b') { throw 'Unexpected Full package' }
+          $isolated = Join-Path $env:RUNNER_TEMP 'Administrator test'
+          $install = Join-Path $isolated 'Hutao Draft'
+          New-Item -ItemType Directory -Path $install | Out-Null
+          7z.exe x -y "-o$install" "$archive" | Out-Null
+          if ($LASTEXITCODE -or (Test-Path "$install\Snap.Hutao.Data")) { throw 'Invalid clean administrator fixture' }
+          New-Item -ItemType Directory -Path "$install\Snap.Hutao.Data" | Out-Null
+          Set-Content -Encoding ascii -LiteralPath "$install\Snap.Hutao.Data\marker.txt" -Value 'disposable'
+          $env:RUNNER_TEMP = $isolated
+          ./Test-AdministratorUI.ps1 -Mode Draft
       - name: Verify independent FPS controls
         if: always() && steps.files.outcome == 'success'
         run: ./Test-FrameRateUI.ps1 -Mode Draft

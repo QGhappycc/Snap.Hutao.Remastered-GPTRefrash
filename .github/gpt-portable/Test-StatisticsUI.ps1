@@ -117,6 +117,17 @@ foreach ($page in 'Abyss','Theater') {
         if ($Scenario -eq 'Live' -and $Region -eq 'cn_gf01' -and (@(Get-ApplicationPeers).Id -contains 'CommunityCharacters')) {
             try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $ApplicationId -Version $Version -Community }
             catch { Write-Output '::notice::No separate community preview on this worker' }
+            $phase = 'Inspect the signed-out team table on the live feed'
+            Select-ReadingControl @('Teams','队伍出场','隊伍出場') 'CommunityTeamsTab' $true
+            Confirm-ReadingState 'CommunityTeams' 'YShelper|提瓦特小助手'
+            $teamTable = @(Get-ApplicationPeers)
+            if (($teamTable.Name -match '^([^·%#]{1,72} · ){2,3}[^·%#]{1,72}$') -and ($teamTable.Name -match '\d+[.,]\d\s*[%％]')) {
+                Write-Output '::notice::Live team table shows a party and its rate'
+                try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $ApplicationId -Version $Version -Teams }
+                catch { Write-Output '::notice::No separate team preview on this worker' }
+            }
+            Select-ReadingControl @('Characters','角色') 'CommunityCharactersTab' $true
+            Confirm-ReadingState 'CommunityCharacters' 'YShelper|提瓦特小助手'
         }
         $phase = 'Previous community statistics'
         Invoke-ReadingButton 'CommunitySwitchPeriod'
