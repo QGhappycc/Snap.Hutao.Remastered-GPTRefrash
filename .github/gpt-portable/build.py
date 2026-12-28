@@ -142,7 +142,7 @@ def run(*args, log='build.log'):
         print('::error::Build step failed: '+str(args[0:2])+' '+str(codes))
         # Only report locations of diagnostics in the release UI, never private logs.
         errors_seen = set()
-        for location in re.finditer(r'(AnnouncementPage\.xaml(?:\.cs)?|Public(?:FeedClient(?:\.Wiki|\.Home)?|CalendarData|GameData|WikiData)\.cs|SignInCard\.xaml|SignInViewModel\.cs|Wiki(?:Avatar|Weapon)Page\.xaml|Wiki(?:EquipmentGuide|AvatarStrategyComponent|AvatarViewModel|WeaponViewModel)\.cs|AnnouncementWebView2ContentProvider\.cs|Announcement\.cs|HomeActivity\.cs|AnnouncementViewModel\.cs|CalendarViewModel\.cs|CalendarDay\.cs|CalendarCard\.xaml|GuideViewModel\.cs|SettingHomeViewModel\.cs|GuideView\.xaml|SettingPage\.xaml|UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
+        for location in re.finditer(r'(AnnouncementPage\.xaml(?:\.cs)?|Public(?:FeedClient(?:\.Wiki|\.Home)?|CalendarData|GameData|WikiData)\.cs|LaunchGameCard\.xaml|LaunchGameViewModelSlim\.cs|SignInCard\.xaml|SignInViewModel\.cs|Wiki(?:Avatar|Weapon)Page\.xaml|Wiki(?:EquipmentGuide|AvatarStrategyComponent|AvatarViewModel|WeaponViewModel)\.cs|AnnouncementWebView2ContentProvider\.cs|Announcement\.cs|HomeActivity\.cs|AnnouncementViewModel\.cs|CalendarViewModel\.cs|CalendarDay\.cs|CalendarCard\.xaml|GuideViewModel\.cs|SettingHomeViewModel\.cs|GuideView\.xaml|SettingPage\.xaml|UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
             if location.groups() not in errors_seen and len(errors_seen) < 8:
                 errors_seen.add(location.groups())
                 print(f'::error::{location[4]} in {location[1]} at {location[2]},{location[3]}')
@@ -159,7 +159,7 @@ def tests():
     skipped = sum(t.get('outcome')=='NotExecuted' for t in tests)
     assert passed and passed+skipped==len(tests)
     calendar = [t for t in tests if t.get('testName', '').startswith('Public')]
-    assert len(calendar) >= 14 and all(t.get('outcome') == 'Passed' for t in calendar)
+    assert len(calendar) >= 16 and all(t.get('outcome') == 'Passed' for t in calendar)
     print(f'::notice::Home and wiki checks included in Windows tests: {len(calendar)}')
     fps_cases = [t for t in tests if any(key in t.get('testName', '') for key in
         ('MissingPresetMembersMatchFreshProfile', 'ExistingPresetKeepsValidChoices',

@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 namespace Snap.Hutao.Remastered.Service.Calendar;
 
 // Deliberately isolated from all account-aware HTTP clients and message handlers.
-// No credentials, cookies, UI notification handler, automatic redirects or background retries.
+// No credentials, cookies, UI notification handler, automatic redirects or background polling.
 internal sealed partial class PublicFeedClient : IDisposable
 {
     private const int MaximumBytes = 512 * 1024;
@@ -68,7 +68,7 @@ internal sealed partial class PublicFeedClient : IDisposable
     };
 
     private async Task<List<T>> ReadAsync<T>(string url, string path, TimeSpan fresh, TimeSpan maxAge,
-        Func<JsonElement, long, List<T>> parse, CancellationToken token, bool signGame = false)
+        Func<JsonElement, long, List<T>> parse, CancellationToken token, bool signGame = false, string? alternateUrl = null)
     {
         token.ThrowIfCancellationRequested();
         List<T> cached = [];
@@ -96,27 +96,34 @@ internal sealed partial class PublicFeedClient : IDisposable
             // A partial or unreadable cache must not prevent a live request.
         }
 
-        try
-        {
-            using HttpRequestMessage request = new(HttpMethod.Get, url);
-            if (signGame)
-            {
-                request.Headers.Add("x-rpc-signgame", "hk4e");
-            }
-
-            using HttpResponseMessage response = await client.SendAsync(request, token).ConfigureAwait(false);
-            response.EnsureSuccessStatusCode();
-            byte[] bytes = await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
-            List<T> result = Parse(bytes);
-            if (result.Count > 0)
-            {
-                await SaveAsync(path, bytes, token).ConfigureAwait(false);
-                return result;
-            }
-        }
-        catch (Exception error) when (error is HttpRequestException or IOException or JsonException or OperationCanceledException)
+        // Only the official news API has a second host. Both addresses use the
+        // same region and share a validated cache. Never follow a response URL.
+        string[] endpoints = alternateUrl is null ? [url] : [url, alternateUrl];
+        foreach (string endpoint in endpoints)
         {
             token.ThrowIfCancellationRequested();
+            try
+            {
+                using HttpRequestMessage request = new(HttpMethod.Get, endpoint);
+                if (signGame)
+                {
+                    request.Headers.Add("x-rpc-signgame", "hk4e");
+                }
+
+                using HttpResponseMessage response = await client.SendAsync(request, token).ConfigureAwait(false);
+                response.EnsureSuccessStatusCode();
+                byte[] bytes = await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
+                List<T> result = Parse(bytes);
+                if (result.Count > 0)
+                {
+                    await SaveAsync(path, bytes, token).ConfigureAwait(false);
+                    return result;
+                }
+            }
+            catch (Exception error) when (error is HttpRequestException or IOException or JsonException or OperationCanceledException)
+            {
+                token.ThrowIfCancellationRequested();
+            }
         }
 
         return cached;

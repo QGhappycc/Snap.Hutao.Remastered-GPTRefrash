@@ -15,6 +15,7 @@ FILES = (
     'ViewModel/Calendar/CalendarDay.cs', 'ViewModel/Calendar/CalendarViewModel.cs',
     'UI/Xaml/View/Card/CalendarCard.xaml', 'UI/Xaml/View/GuideView.xaml',
     'ViewModel/Guide/GuideViewModel.cs', 'ViewModel/Setting/SettingHomeViewModel.cs',
+    'UI/Xaml/View/Card/LaunchGameCard.xaml', 'ViewModel/Game/LaunchGameViewModelSlim.cs',
     'UI/Xaml/View/Card/SignInCard.xaml', 'ViewModel/Sign/SignInViewModel.cs',
     'Web/Hoyolab/Hk4e/Common/Announcement/Announcement.cs',
     'UI/Xaml/View/Window/WebView2/AnnouncementWebView2ContentProvider.cs',
@@ -37,7 +38,7 @@ def verify(app):
     home = '\n'.join((app / name).read_text(encoding='utf-8') for name in FILES)
     for name in FORBIDDEN:
         assert name not in home, name
-    for name in ('HomeDashboard', 'HomeActivityCalendar', 'HomeBirthdayCalendar', 'HomeBirthdayName',
+    for name in ('HomeGamePathPrompt', 'HomeDashboard', 'HomeActivityCalendar', 'HomeBirthdayCalendar', 'HomeBirthdayName',
                  'HomeGreeting', 'HomeEventsTab', 'HomeGameNewsTab', 'HomeMiliastraTab', 'GameAnnouncementCard',
                  'HomeSignInSummary', 'HomeSignInGuest', 'HomeSignInStatus', 'GetRewardPreviewAsync',
                  'WikiAvatarPairings', 'WikiWeaponPairings', 'wiki.biligame.com/ys/api.php', 'GetNoticesAsync',

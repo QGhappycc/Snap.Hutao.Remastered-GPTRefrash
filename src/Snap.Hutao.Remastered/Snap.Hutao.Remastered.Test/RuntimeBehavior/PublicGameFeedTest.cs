@@ -89,6 +89,55 @@ public sealed class PublicGameFeedTest
     }
 
     [TestMethod]
+    public async Task PublicNoticesUseSameRegionAlternateOnceAndReuseItsCache()
+    {
+        Stub handler = new() { Body = Notices, FailHost = "hk4e-ann-api.mihoyo.com" };
+        using PublicFeedClient client = new(handler, new Clock());
+        Assert.AreEqual(3, (await client.GetNoticesAsync("en-us", "cn_qd01", cache, default)).Count);
+        Assert.AreEqual(2, handler.Requests.Count);
+        Assert.AreEqual("hk4e-ann-api.mihoyo.com", handler.Requests[0].Host);
+        Assert.AreEqual("hk4e-api.mihoyo.com", handler.Requests[1].Host);
+        Assert.AreEqual(handler.Requests[0].PathAndQuery, handler.Requests[1].PathAndQuery);
+        StringAssert.Contains(handler.Requests[1].Query, "region=cn_qd01");
+        // This test uses a fixed clock, while the OS timestamps writes with real time.
+        File.SetLastWriteTimeUtc(Path.Combine(cache, "Calendar", "news-List-cn_qd01-zh-cn.json"), Clock.Utc);
+        Assert.AreEqual(3, (await client.GetNoticesAsync("zh-cn", "cn_qd01", cache, default)).Count);
+        Assert.AreEqual(2, handler.Requests.Count);
+
+        handler.Requests.Clear();
+        handler.FailHost = "sg-hk4e-api.hoyoverse.com";
+        handler.Body = Content;
+        Assert.AreEqual(810, (await client.GetContentsAsync("ja-jp", "os_asia", cache, default)).Single().Id);
+        Assert.AreEqual(2, handler.Requests.Count);
+        Assert.AreEqual("sg-hk4e-api.hoyolab.com", handler.Requests[1].Host);
+        Assert.AreEqual(handler.Requests[0].PathAndQuery, handler.Requests[1].PathAndQuery);
+        StringAssert.Contains(handler.Requests[1].Query, "lang=ja-jp");
+        StringAssert.Contains(handler.Requests[1].Query, "region=os_asia");
+    }
+
+    [TestMethod]
+    public async Task PublicNewsRejectsInvalidMirrorsAndPrefersFreshDataToStaleCache()
+    {
+        Stub handler = new() { Body = Notices };
+        using PublicFeedClient client = new(handler, new Clock());
+        Assert.AreEqual(3, (await client.GetNoticesAsync("zh-cn", "cn_gf01", cache, default)).Count);
+        Assert.AreEqual(1, handler.Requests.Count);
+        string file = Path.Combine(cache, "Calendar", "news-List-cn_gf01-zh-cn.json");
+        File.SetLastWriteTimeUtc(file, Clock.Utc.AddDays(-1));
+        handler.Body = "<html>offline</html>";
+        Assert.AreEqual(3, (await client.GetNoticesAsync("zh-cn", "cn_gf01", cache, default)).Count);
+        Assert.AreEqual(3, handler.Requests.Count);
+        Assert.AreEqual(Notices, await File.ReadAllTextAsync(file));
+
+        handler.FailHost = "hk4e-ann-api.mihoyo.com";
+        handler.Body = Notices.Replace("Activity", "Fresh banner", StringComparison.Ordinal);
+        List<GameNotice> updated = await client.GetNoticesAsync("zh-cn", "cn_gf01", cache, default);
+        Assert.AreEqual("Fresh banner", updated.Single(row => row.Id == 810).Title);
+        Assert.AreEqual(5, handler.Requests.Count);
+        Assert.AreEqual(handler.Body, await File.ReadAllTextAsync(file));
+    }
+
+    [TestMethod]
     public async Task PublicRewardPreviewIsAnonymousRegionSpecificAndNeverRenumbersMissingDays()
     {
         const string good = """{"name":"Mora","icon":"https://webstatic.mihoyo.com/mora.png","cnt":3000}""";
@@ -210,6 +259,10 @@ public sealed class PublicGameFeedTest
 
         public bool TlsFailure { get; set; }
 
+        public string? FailHost { get; set; }
+
+        public List<Uri> Requests { get; } = [];
+
         public bool SignGame { get; private set; }
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
@@ -221,7 +274,8 @@ public sealed class PublicGameFeedTest
             Assert.IsFalse(request.Headers.Contains("Cookie"));
             SignGame = request.Headers.TryGetValues("x-rpc-signgame", out IEnumerable<string>? values) && values.Single() == "hk4e";
             Assert.AreEqual(SignGame ? 1 : 0, request.Headers.Count());
-            if (TlsFailure)
+            Requests.Add(request.RequestUri!);
+            if (TlsFailure || request.RequestUri!.Host == FailHost)
             {
                 throw new HttpRequestException(HttpRequestError.SecureConnectionError, "Test TLS failure");
             }

@@ -1,43 +1,69 @@
-name: Verify official PC announcement feeds on Windows
+name: Package 0.2.11.261227 for GPTRefrash
 on:
   push:
     branches: [release/0.2.11.261227]
-permissions: {}
+permissions:
+  contents: write
 jobs:
-  public:
-    if: github.repository_id == '1508607949' && github.ref == 'refs/heads/release/0.2.11.261227'
+  package:
+    if: >-
+      github.repository_id == '1508607949' && github.ref == 'refs/heads/release/0.2.11.261227' && startsWith(github.event.head_commit.message, 'release: build 0.2.11.261227')
     runs-on: windows-latest
-    timeout-minutes: 5
-    steps:
-      - name: Read anonymous game news and report status and content counts
+    timeout-minutes: 90
+    defaults:
+      run:
         shell: pwsh
+        working-directory: .github/gpt-portable
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11'
+      - name: Receive a short-lived source URL on the Windows runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python build.py receive
+      - name: Prepare verified source snapshot
+        run: python build.py prepare
+      - name: Release tests and view model bindings
+        run: python build.py tests
+      - name: Verify updater integrity checks and data retention offline
+        run: ./Test-PortableUpdate.ps1
+      - name: Restore Cake
+        run: python build.py tools
+      - name: Publish Native AOT x64 application
+        run: python build.py native
+      - name: Check XAML and unpackaged runtime
+        run: python build.py validate
+      - name: Publish portable launcher
+        run: python build.py launcher_files
+      - name: Package and verify both archives with pinned offline resources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python build.py pack
+      - name: Test updater in Windows PowerShell 5.1
         run: |
-          $handler = [Net.Http.SocketsHttpHandler]::new()
-          $handler.AllowAutoRedirect = $false
-          $handler.UseCookies = $false
-          $handler.AutomaticDecompression = [Net.DecompressionMethods]::All
-          $handler.ConnectTimeout = [TimeSpan]::FromSeconds(8)
-          $client = [Net.Http.HttpClient]::new($handler)
-          $client.Timeout = [TimeSpan]::FromSeconds(14)
-          $client.MaxResponseContentBufferSize = 524288
-          $requests = foreach ($server in 'hk4e-ann-api.mihoyo.com','hk4e-api.mihoyo.com','sg-hk4e-api.hoyoverse.com') {
-            $biz,$lang,$region = if ($server -like '*.mihoyo.com') { 'hk4e_cn','zh-cn','cn_gf01' } else { 'hk4e_global','en-us','os_usa' }
-            foreach ($type in 'List','Content') {
-              $url = "https://$server/common/$biz/announcement/api/getAnn${type}?game=hk4e&game_biz=$biz&lang=$lang&bundle_id=$biz&platform=pc&region=$region&level=55&uid=100000000"
-              [pscustomobject]@{Server=$server; Type=$type; Response=$client.GetAsync($url)}
-            }
+          Push-Location package
+          $result = cmd.exe /c Update-Portable.cmd -CheckOnly -NonInteractive | Out-String
+          if ($LASTEXITCODE -or !$result.Contains('QGhappycc/Snap.Hutao.Remastered-GPTRefrash') -or !$result.Contains('0.2.11.261227')) { throw 'Current version or repository mismatch' }
+          Pop-Location
+      - name: Attach four verified assets to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python build.py upload
+      - name: Verify launcher, first-run component recovery and isolated profile
+        id: smoke
+        run: ./Test-Startup.ps1
+      - name: Isolate startup failures using clean profiles and different public data
+        if: failure() && steps.smoke.outcome == 'failure'
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'Hutao Isolated'
+          $full = Resolve-Path 'release/*-Portable-Full-win-x64.zip'
+          7z.exe x -y "-o$work" $full.Path | Out-Null
+          if ($LASTEXITCODE) { throw 'Diagnostic extraction failed' }
+          foreach ($scenario in 'Disabled','Default','Offline','Live') {
+            powershell.exe -NoProfile -File ./Test-HomeUI.ps1 -InstallRoot $work -Scenario $scenario
+            Write-Output "::notice::Isolated Home $scenario exit $LASTEXITCODE"
           }
-          $ok=0
-          foreach ($item in $requests) {
-            try {
-              $resp=$item.Response.GetAwaiter().GetResult()
-              $data=$resp.Content.ReadAsStringAsync().GetAwaiter().GetResult() | ConvertFrom-Json -Depth 16
-              if ($resp.IsSuccessStatusCode -and $data.retcode -eq 0 -and $data.data.list.Count -gt 0) { $ok++ }
-              Write-Output "::notice::$($item.Server) $($item.Type) HTTP $([int]$resp.StatusCode) code $($data.retcode) size $($data.data.list.Count)"
-            } catch {
-              $errorType=$_.Exception.GetBaseException()
-              Write-Output "::notice::$($item.Server) $($item.Type) $($errorType.GetType().Name) $($errorType.Message.Substring(0,[math]::Min(100,$errorType.Message.Length)))"
-            }
-          }
-          $client.Dispose()
-          if ($ok -eq 0) { throw 'All announcement APIs were unavailable' }
