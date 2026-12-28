@@ -101,6 +101,8 @@ if ($Scenario -notin 'Live','Offline') {
 
 if ($Scenario -eq 'Cached') {
     if ($Explore) {
+        python "$PSScriptRoot\Prepare-Statistics.py" $profile
+        if ($LASTEXITCODE) { throw 'Unable to prepare statistics fixtures' }
         # Localized names are deliberately synthetic. Only a successful reference
         # match to the real bundled set 15007 can display its localized name.
         $wiki = Join-Path $profile 'Cache\Wiki'
@@ -264,9 +266,9 @@ try {
         catch { Write-Output "::notice::No separate Home image. $($_.Exception.Message)" }
         if ($proc.HasExited -or !$proc.Responding) { throw 'Home became unavailable after layout' }
     }
-    if ($Explore) {
-        if ($upgraded -or $Scenario -notin 'Default','Offline','Cached') { throw 'Unexpected exploration scenario' }
-        powershell.exe -NonInteractive -NoProfile -File "$PSScriptRoot\Test-ReadingUI.ps1" -ApplicationId $proc.Id -Version $version -Scenario $Scenario
+    if ($Explore -or $Scenario -eq 'Live') {
+        if ($upgraded -or $Scenario -notin 'Default','Offline','Cached','Live') { throw 'Unexpected exploration scenario' }
+        powershell.exe -NonInteractive -NoProfile -File "$PSScriptRoot\Test-ReadingUI.ps1" -ApplicationId $proc.Id -Version $version -Scenario $Scenario -Region $Region
         if ($LASTEXITCODE) { throw "In-app reading check failed for $Scenario" }
     }
     if ($upgraded) {

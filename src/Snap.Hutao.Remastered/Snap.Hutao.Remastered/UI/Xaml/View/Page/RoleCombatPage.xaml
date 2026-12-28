@@ -613,23 +613,26 @@
 
                     <Grid.Resources>
                         <DataTemplate x:Key="RatedAvatarTemplate" x:DataType="shvcom:AvatarView">
-                            <shuxcc:HorizontalCard>
-                                <shuxcc:HorizontalCard.Left>
-                                    <shuxc:ItemIcon
-                                        Width="56"
-                                        Height="56"
-                                        Icon="{x:Bind Icon, Mode=OneTime}"
-                                        Quality="{x:Bind Quality, Mode=OneTime}"/>
-                                </shuxcc:HorizontalCard.Left>
-                                <shuxcc:HorizontalCard.Right>
-                                    <TextBlock
-                                        Width="64"
-                                        Margin="8"
-                                        HorizontalAlignment="Center"
-                                        HorizontalTextAlignment="Center"
-                                        Text="{x:Bind Rate, Mode=OneTime}"/>
-                                </shuxcc:HorizontalCard.Right>
-                            </shuxcc:HorizontalCard>
+                            <!-- A framework root keeps the Native AOT binding connector on a XAML type. -->
+                            <Grid>
+                                <shuxcc:HorizontalCard>
+                                    <shuxcc:HorizontalCard.Left>
+                                        <shuxc:ItemIcon
+                                            Width="56"
+                                            Height="56"
+                                            Icon="{x:Bind Icon, Mode=OneTime}"
+                                            Quality="{x:Bind Quality, Mode=OneTime}"/>
+                                    </shuxcc:HorizontalCard.Left>
+                                    <shuxcc:HorizontalCard.Right>
+                                        <TextBlock
+                                            Width="64"
+                                            Margin="8"
+                                            HorizontalAlignment="Center"
+                                            HorizontalTextAlignment="Center"
+                                            Text="{x:Bind Rate, Mode=OneTime}"/>
+                                    </shuxcc:HorizontalCard.Right>
+                                </shuxcc:HorizontalCard>
+                            </Grid>
                         </DataTemplate>
                     </Grid.Resources>
 

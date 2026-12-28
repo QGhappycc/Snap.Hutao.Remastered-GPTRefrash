@@ -9,6 +9,7 @@ from home_calendar import PUBLIC
 FILES = (
     'Core/Caching/ImageCacheDownloadOperation.cs',
     'Core/IO/Http/ServerDomainRedirectHandler.cs',
+    'Service/BackgroundMediaPlayer/BackgroundMediaPlayerService.cs',
     'Service/Calendar/PublicFeedClient.Resources.cs',
     'Service/Calendar/PublicFeedClient.Statistics.cs',
     'Service/DailyNote/DailyNoteTileImageCache.cs',
@@ -84,7 +85,7 @@ def verify(app):
     for path in ('SpiralAbyssRecord', 'RoleCombat', 'GachaLog', 'HutaoPassport', 'Setting', 'Feedback', 'WikiAvatar', 'WikiWeapon'):
         ET.parse(pages / (path + 'Page.xaml'))
     code = '\n'.join(path.read_text(encoding='utf-8') for path in app.rglob('*.cs') if 'obj' not in path.parts)
-    for removed in ('SentryIpAddressEnricher', 'GetForwardPlayerInfoAsync', 'GetForwardDataAsync',
+    for removed in ('SentryIpAddressEnricher', 'videoUriMapper', 'GetForwardPlayerInfoAsync', 'GetForwardDataAsync',
                     'GetCurrentEventStatisticsAsync', 'HutaoStrategyClient', 'IHutaoSpiralAbyssStatisticsCache',
                     'StatisticsAvatarAttendanceRate(', 'StatisticsTeamCombination(', 'GetAvatarCollocationsAsync(',
                     'GetWeaponCollocationsAsync(', 'GetGitRepositoryAsync('):
@@ -99,8 +100,11 @@ def verify(app):
     for filename in ('SpiralAbyssRecord', 'RoleCombat', 'GachaLog'):
         text = (pages / (filename + 'Page.xaml')).read_text(encoding='utf-8')
         assert 'StatisticsSummary' in text and 'RefreshStatisticsCommand' in text
-    assert 'PublicServiceRoutes.Static' in (app / 'Web/Endpoint/Hutao/StaticResourcesEndpoints.cs').read_text()
-    assert 'GetPlayerInfoAsync' in (app / 'Service/User/ProfilePictureService.cs').read_text()
+    assert 'PublicServiceRoutes.Static' in (app / 'Web/Endpoint/Hutao/StaticResourcesEndpoints.cs').read_text(encoding='utf-8')
+    assert 'GetPlayerInfoAsync' in (app / 'Service/User/ProfilePictureService.cs').read_text(encoding='utf-8')
+    assert 'GetPortableVersionAsync' in (app / 'ViewModel/Setting/SettingViewModel.cs').read_text(encoding='utf-8')
+    assert 'repositories/1508607949/releases/latest' in public
+    assert 'UseCookies = false' in (app / 'Core/IO/Http/ServerDomainRedirectHandler.cs').read_text(encoding='utf-8')
 
 
 def apply(app):
@@ -125,6 +129,12 @@ def apply(app):
     window(app, 'UI/Xaml/View/Page/GachaLogPage.xaml', '        <Flyout', '        </Flyout>')
     window(app, 'UI/Xaml/View/Page/GachaLogPage.xaml', '            <PivotItem x:Name="PivotStatistics"', '            </PivotItem>')
     path = 'UI/Xaml/View/Page/SettingPage.xaml'
+    target = app / path
+    check = '                                    Command="{x:Bind DataContext.CheckUpdateCommand, Mode=OneWay}"'
+    assert target.read_bytes().count(check.encode()) == 2
+    newline = b'\r\n' if b'\r\n' in target.read_bytes() else b'\n'
+    target.write_bytes(target.read_bytes().replace(check.encode(),
+        b'                                    AutomationProperties.AutomationId="PortableCheckUpdate"' + newline + check.encode()))
     src = (PUBLIC / path).read_text(encoding='utf-8')
     i = src.rindex('<cwc:SettingsCard', 0, src.index('Name=ViewStatsServiceDescription}'))
     replacement = src[i:src.index('</cwc:SettingsCard>', i) + len('</cwc:SettingsCard>')]

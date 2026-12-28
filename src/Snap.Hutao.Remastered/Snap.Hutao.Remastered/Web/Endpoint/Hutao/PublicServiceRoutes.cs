@@ -26,7 +26,24 @@ internal static class PublicServiceRoutes
     }
 
     internal static bool IsPublicOrigin(Uri? uri) =>
-        uri is { IsAbsoluteUri: true } && uri.GetLeftPart(UriPartial.Authority) is Api or Static or ImageMirror;
+        uri is { IsAbsoluteUri: true } && uri.IdnHost.TrimEnd('.') is
+            "hutao.dakang233.com" or "static-hutao.dakang233.com" or "htserver.wdg12.work";
+
+    internal static bool IsPublicAsset(Uri uri)
+    {
+        if (!uri.IsAbsoluteUri || uri.UserInfo.Length != 0 || uri.Fragment.Length != 0)
+        {
+            return false;
+        }
+
+        return uri.GetLeftPart(UriPartial.Authority) switch
+        {
+            Api => uri.AbsolutePath == "/static/size",
+            Static => uri.AbsolutePath.StartsWith("/static/", StringComparison.Ordinal),
+            ImageMirror => uri.AbsolutePath.StartsWith("/static/raw/", StringComparison.Ordinal),
+            _ => false,
+        };
+    }
 
     internal static bool TryGetImageMirror(Uri uri, out Uri mirror)
     {

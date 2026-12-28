@@ -3,7 +3,8 @@ using namespace System.Windows.Automation
 param(
     [Parameter(Mandatory)][int]$ApplicationId,
     [Parameter(Mandatory)][string]$Version,
-    [Parameter(Mandatory)][ValidateSet('Default','Offline','Cached','RetryNews','RetryRewards')][string]$Scenario
+    [Parameter(Mandatory)][ValidateSet('Default','Offline','Cached','RetryNews','RetryRewards','Live')][string]$Scenario,
+    [ValidateSet('cn_gf01','os_usa')][string]$Region = 'cn_gf01'
 )
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
@@ -32,7 +33,7 @@ function Get-ApplicationPeers {
         try {
             $name = $peer.Current.Name
             $id = $peer.Current.AutomationId
-            if ($id -eq 'HutaoAnnouncementControl' -or $name -match 'homa\.hutaorp\.org|ERR_SECURE_CONNECTION_ERROR|SSL connection|AvatarCollocation|WeaponCollocation|[a-zA-Z]+Exception\b') {
+            if ($id -eq 'HutaoAnnouncementControl' -or $name -match '\b(?:snap)?hutaorp\.org|ERR_SECURE_CONNECTION_ERROR|SSL connection|AvatarCollocation|WeaponCollocation|[a-zA-Z]+Exception\b') {
                 throw 'A retired endpoint, error or temporary tool notification appeared'
             }
             [pscustomobject]@{ Peer=$peer; Name=$name; Id=$id; Class=$peer.Current.ClassName }
@@ -74,7 +75,7 @@ function Confirm-ReadingState([string]$Id, [string]$NamePattern) {
     for ($attempt=0; $attempt -lt 16; $attempt++) {
         Start-Sleep -Milliseconds 650
         $rows = @(Get-ApplicationPeers)
-        $markers = @($rows.Id | Where-Object { $_ -match '^(Wiki|Home|GameAnnouncement|Exception|AvatarSuggest|WeaponSuggest)' } | Sort-Object -Unique)
+        $markers = @($rows.Id | Where-Object { $_ -match '^(Abyss|Theater|LegacyCloud|Wish|Wiki|Home|GameAnnouncement|Exception|AvatarSuggest|WeaponSuggest)' } | Sort-Object -Unique)
         $diagnostic = "elements=$($rows.Count) markers=$($markers -join ',')"
         if ((!$Id -or $rows.Id -contains $Id) -and ($rows.Name -match $NamePattern).Count -gt 0) { return }
     }
@@ -140,7 +141,7 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
     Invoke-ReadingButton 'HomeGamePathPrompt'
     Confirm-ReadingState 'GamePathPicker' 'Select Game Path|选择游戏路径|選擇遊戲路徑'
     Write-Output '::notice::Selected the Home setup card and reached the path picker without opening a file or starting a game'
-} else {
+} elseif ($Scenario -in 'Cached','Offline') {
     $phase = 'Character wiki'
     Select-ReadingControl @('Character WIKI','角色资料','角色資料') '' $false
     if ($Scenario -eq 'Cached') {
@@ -157,4 +158,8 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
     $last = @(Get-ApplicationPeers)
     if ($last.Id -notcontains 'WikiWeaponPairings') { throw 'Weapon page lost its equipment matches' }
     Write-Output "::notice::Weapon wiki rendered $Scenario character matches without retired statistics errors"
+}
+
+if ($Scenario -in 'Cached','Offline','Live') {
+    . "$PSScriptRoot\Test-StatisticsUI.ps1"
 }

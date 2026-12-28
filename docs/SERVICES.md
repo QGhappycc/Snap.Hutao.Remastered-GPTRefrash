@@ -67,7 +67,7 @@ The equipment list starts with local compatibility. BWIKI guides and observed co
 
 ### Settings
 
-Use Settings to check language, data location and administrator preferences. The data source link opens this guide. If a service fails, record the page, period, region, time and whether a cache label appeared. Leave TLS verification enabled.
+Use Settings to check language, data location and administrator preferences. **Check for updates** requests the latest stable release from GitHub using repository ID `1508607949`. It checks for an uploaded Full ZIP and displays the result without installing it. The data source link opens this guide. If a service fails, record the page, period, region, time and whether a cache label appeared. Leave TLS verification enabled.
 
 ### Updates
 
@@ -154,7 +154,7 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 ### 设置与更新
 
-在设置中检查语言、数据目录和管理员启动偏好。联网异常时请记录页面、期数、区服、时间和缓存提示，保持 TLS 校验开启。关闭程序并备份 `Snap.Hutao.Data` 后，在便携版目录运行 `Update-Portable.cmd`。首次安装请用 Full 包，对照[发布页](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases)的 `SHA256SUMS.txt` 校验下载文件。程序未签名，请只给可信副本授予管理员权限。
+在设置中检查语言、数据目录和管理员启动偏好。点击「检查更新」会使用仓库编号 `1508607949` 查询 GitHub 最新正式版，并确认完整包已上传。此按钮只显示检查结果，不会自动安装。联网异常时请记录页面、期数、区服、时间和缓存提示，保持 TLS 校验开启。关闭程序并备份 `Snap.Hutao.Data` 后，在便携版目录运行 `Update-Portable.cmd`。首次安装请用 Full 包，对照[发布页](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases)的 `SHA256SUMS.txt` 校验下载文件。程序未签名，请只给可信副本授予管理员权限。
 
 ### 本机回环与登录
 

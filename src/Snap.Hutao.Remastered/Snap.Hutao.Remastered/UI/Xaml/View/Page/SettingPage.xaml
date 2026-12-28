@@ -114,6 +114,7 @@
                                 <TextBlock Style="{StaticResource SettingsCardHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageSettingAppBehaviorHeader}"/>
 
                                 <cwc:SettingsCard
+                                    AutomationProperties.AutomationId="PortableCheckUpdate"
                                     Command="{x:Bind DataContext.CheckUpdateCommand, Mode=OneWay}"
                                     Description="{x:Bind DataContext.UpdateInfo, Mode=OneWay}"
                                     Header="{shuxm:ResourceString Name=ViewPageSettingCheckUpdateHeader}"
@@ -266,6 +267,7 @@
                                 <TextBlock Style="{StaticResource SettingsCardHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageSettingAppBehaviorHeader}"/>
 
                                 <cwc:SettingsCard
+                                    AutomationProperties.AutomationId="PortableCheckUpdate"
                                     Command="{x:Bind DataContext.CheckUpdateCommand, Mode=OneWay}"
                                     Description="{x:Bind DataContext.UpdateInfo, Mode=OneWay}"
                                     Header="{shuxm:ResourceString Name=ViewPageSettingCheckUpdateHeader}"

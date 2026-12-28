@@ -296,6 +296,18 @@ public sealed partial class SettingViewModel : Abstraction.ViewModel, INavigatio
 
         await taskContext.SwitchToBackgroundAsync();
 
+        if (RuntimeEnvironment.IsUnpackaged)
+        {
+            Version? latest = await Service.Calendar.PublicFeedClient.Shared
+                .GetPortableVersionAsync(CancellationToken).ConfigureAwait(false);
+            await taskContext.InvokeOnMainThreadAsync(() => UpdateInfo = latest is null
+                ? SH.ViewModelSettingCheckUpdateFailed
+                : latest > HutaoRuntime.Version
+                    ? $"{SH.FormatViewModelSettingUpdateAvailable(latest.ToString())} · Update-Portable.cmd"
+                    : SH.ViewModelSettingAlreadyUpdated).ConfigureAwait(false);
+            return;
+        }
+
         CheckUpdateResult result = await updateService.CheckUpdateAsync().ConfigureAwait(false);
         await taskContext.InvokeOnMainThreadAsync(() => UpdateInfo = result.Kind switch
         {

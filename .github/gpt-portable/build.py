@@ -65,6 +65,10 @@ def apply_startup(app):
          '        // Loading the manual launch preference must not modify an existing Windows startup task.\n'
          '        if (!IsStartupEnabled && AutoRestartAsAdminEnabled && !IsStartupAsAdminEnabled)'),
     ])
+    settings = (public / vm).read_text(encoding='utf-8')
+    anchor = '        CheckUpdateResult result = await updateService.CheckUpdateAsync().ConfigureAwait(false);'
+    first = settings.rindex('        if (RuntimeEnvironment.IsUnpackaged)', 0, settings.index(anchor))
+    edit(app / vm, [(anchor, settings[first:settings.index(anchor)] + anchor)])
     assert (app / vm).read_text(encoding='utf-8').replace('        Storage.RefreshStaticResourceStatus();\n', '') == (public / vm).read_text(encoding='utf-8')
     picker = 'Command="{x:Bind DataContext.PickGamePathCommand, Mode=OneWay}"'
     edit(app / 'UI/Xaml/View/Page/LaunchGamePage.xaml', [
@@ -87,9 +91,29 @@ def prepare():
     url = json.loads(ticket.read_bytes())['url']
     ticket.unlink()
     assert url.startswith('https://codeload.github.com/') and '89b2d3ce6f22aa0e49a3cf3824c8ec9941267091' in url
-    with urllib.request.urlopen(url, timeout=120) as src, open('source.zip','wb') as f:
-        shutil.copyfileobj(src, f, 1024*1024)
-    assert sha('source.zip') == 'd12aabe55a8bb9cee8c21f162ecb0a644e4e28e47e6051d67c830df9d5129e9c'
+    # A slow streaming response can keep every socket read under its timeout.
+    # Bound the overall transfer as well. Never put the signed URL into a log.
+    started = time.monotonic()
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as src, open('source.zip','wb') as f:
+                progress = time.monotonic()
+                while block := src.read1(1024 * 1024):
+                    f.write(block)
+                    now = time.monotonic()
+                    if f.tell() > 179085880 or now - started > 720:
+                        raise TimeoutError()
+                    if now - progress > 30:
+                        print(f'::notice::Receiving source snapshot ({100*f.tell()//179085880}%)', flush=True)
+                        progress = now
+            if sha('source.zip') != 'd12aabe55a8bb9cee8c21f162ecb0a644e4e28e47e6051d67c830df9d5129e9c':
+                raise ValueError('Source digest mismatch')
+            break
+        except Exception:
+            Path('source.zip').unlink(missing_ok=True)
+            if attempt or time.monotonic() - started > 180:
+                raise RuntimeError('Snapshot transfer or integrity check failed') from None
+            print('::notice::Retrying interrupted snapshot transfer', flush=True)
     with zipfile.ZipFile('source.zip') as z:
         assert z.comment == b'89b2d3ce6f22aa0e49a3cf3824c8ec9941267091'
         temp = source.parent / 'snapshot'
@@ -144,7 +168,7 @@ def run(*args, log='build.log'):
         print('::error::Build step failed: '+str(args[0:2])+' '+str(codes))
         # Only report locations of diagnostics in the release UI, never private logs.
         errors_seen = set()
-        for location in re.finditer(r'((?:PublicStatistics|PublicServiceRoutes|PublicFeedClient\.(?:Statistics|Resources)|ServerDomainRedirectHandler|GachaLogHutaoCloudService|Hutao(?:WallpaperClient|InfrastructureClient|UserOptions|SpiralAbyssDatabaseViewModel|RoleCombatDatabaseViewModel|CloudStatisticsViewModel)|FeedbackViewModel|StatisticsText|Team|TeamAppearanceView|ImageCacheDownloadOperation|AvatarStrategyService|SpiralAbyssViewModel|RoleCombatViewModel|Overview)\.cs|(?:GachaLog|SpiralAbyssRecord|RoleCombat|HutaoPassport|Feedback)Page\.xaml|AnnouncementPage\.xaml(?:\.cs)?|Public(?:FeedClient(?:\.Wiki|\.Home)?|CalendarData|GameData|WikiData)\.cs|LaunchGameCard\.xaml|LaunchGameViewModelSlim\.cs|SignInCard\.xaml|SignInViewModel\.cs|Wiki(?:Avatar|Weapon)Page\.xaml|Wiki(?:EquipmentGuide|AvatarStrategyComponent|AvatarViewModel|WeaponViewModel)\.cs|AnnouncementWebView2ContentProvider\.cs|Announcement\.cs|HomeActivity\.cs|AnnouncementViewModel\.cs|CalendarViewModel\.cs|CalendarDay\.cs|CalendarCard\.xaml|GuideViewModel\.cs|SettingHomeViewModel\.cs|GuideView\.xaml|SettingPage\.xaml|UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
+        for location in re.finditer(r'((?:PublicStatistics|PublicServiceRoutes|PublicFeedClient\.(?:Statistics|Resources)|ServerDomainRedirectHandler|GachaLogHutaoCloudService|Hutao(?:WallpaperClient|InfrastructureClient|UserOptions|SpiralAbyssDatabaseViewModel|RoleCombatDatabaseViewModel|CloudStatisticsViewModel)|FeedbackViewModel|SettingViewModel|BackgroundMediaPlayerService|StatisticsText|Team|TeamAppearanceView|ImageCacheDownloadOperation|AvatarStrategyService|SpiralAbyssViewModel|RoleCombatViewModel|Overview)\.cs|(?:GachaLog|SpiralAbyssRecord|RoleCombat|HutaoPassport|Feedback)Page\.xaml|AnnouncementPage\.xaml(?:\.cs)?|Public(?:FeedClient(?:\.Wiki|\.Home)?|CalendarData|GameData|WikiData)\.cs|LaunchGameCard\.xaml|LaunchGameViewModelSlim\.cs|SignInCard\.xaml|SignInViewModel\.cs|Wiki(?:Avatar|Weapon)Page\.xaml|Wiki(?:EquipmentGuide|AvatarStrategyComponent|AvatarViewModel|WeaponViewModel)\.cs|AnnouncementWebView2ContentProvider\.cs|Announcement\.cs|HomeActivity\.cs|AnnouncementViewModel\.cs|CalendarViewModel\.cs|CalendarDay\.cs|CalendarCard\.xaml|GuideViewModel\.cs|SettingHomeViewModel\.cs|GuideView\.xaml|SettingPage\.xaml|UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
             if location.groups() not in errors_seen and len(errors_seen) < 8:
                 errors_seen.add(location.groups())
                 print(f'::error::{location[4]} in {location[1]} at {location[2]},{location[3]}')
@@ -163,7 +187,7 @@ def tests():
     calendar = [t for t in tests if t.get('testName', '').startswith('Public')]
     assert len(calendar) >= 16 and all(t.get('outcome') == 'Passed' for t in calendar)
     services = [t for t in calendar if t.get('testName', '').startswith(('PublicStatistics', 'PublicServices'))]
-    assert len(services) >= 10 and len(calendar) - len(services) >= 16
+    assert len(services) >= 12 and len(calendar) - len(services) >= 16
     print(f'::notice::Public statistics and service checks: {len(services)}. Home and wiki checks: {len(calendar) - len(services)}')
     fps_cases = [t for t in tests if any(key in t.get('testName', '') for key in
         ('MissingPresetMembersMatchFreshProfile', 'ExistingPresetKeepsValidChoices',

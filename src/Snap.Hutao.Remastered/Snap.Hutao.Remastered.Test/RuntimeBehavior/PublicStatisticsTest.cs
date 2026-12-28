@@ -208,6 +208,22 @@ public sealed class PublicStatisticsTest
         Assert.AreEqual(0.5, PublicFeedClient.ReadPairings(Json("""{"retcode":0,"data":[{"WeaponId":15401,"Avatars":[{"Item":10000003,"Rate":0.5}]}]}"""), false).Single().Avatars[10000003]);
     }
 
+    [TestMethod]
+    public void PublicServicesCheckOnlyTheStablePortableReleaseWithAnUploadedFullArchive()
+    {
+        const string release = """
+            {"tag_name":"v0.2.12.261228","draft":false,"prerelease":false,"assets":[
+             {"name":"Snap.Hutao.Remastered-0.2.12.261228-Portable-Full-win-x64.zip","state":"uploaded","size":123}]}
+            """;
+        Assert.AreEqual(new Version(0, 2, 12, 261228), PublicFeedClient.ReadPortableVersion(Json(release)));
+        foreach (string invalid in new[] { "{}", "null", release.Replace("false", "true"), release.Replace("261228", "261232"),
+            release.Replace("v0.2.", "v0.1."), release.Replace("uploaded", "processing"), release.Replace("Full", "Update"),
+            release.Replace("123}", "0}"), release.Replace("261228", "26122") })
+        {
+            Assert.IsNull(PublicFeedClient.ReadPortableVersion(Json(invalid)));
+        }
+    }
+
     private static JsonElement Json(string value)
     {
         using JsonDocument document = JsonDocument.Parse(value);

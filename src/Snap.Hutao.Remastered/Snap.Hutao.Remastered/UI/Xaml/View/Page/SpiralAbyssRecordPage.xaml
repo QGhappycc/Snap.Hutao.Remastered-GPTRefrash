@@ -547,12 +547,15 @@
 
                     <Grid.Resources>
                         <DataTemplate x:Key="AvatarViewInTeamTemplate" x:DataType="shvcom:AvatarView">
-                            <shuxc:ItemIcon
-                                Width="40"
-                                Height="40"
-                                Icon="{x:Bind Icon, Mode=OneTime}"
-                                Opacity="{x:Bind Icon, Converter={StaticResource EmptyObjectToOpacityConverter}, Mode=OneTime}"
-                                Quality="{x:Bind Quality, Mode=OneTime}"/>
+                            <!-- A framework root keeps the Native AOT binding connector on a XAML type. -->
+                            <Grid>
+                                <shuxc:ItemIcon
+                                    Width="40"
+                                    Height="40"
+                                    Icon="{x:Bind Icon, Mode=OneTime}"
+                                    Opacity="{x:Bind Icon, Converter={StaticResource EmptyObjectToOpacityConverter}, Mode=OneTime}"
+                                    Quality="{x:Bind Quality, Mode=OneTime}"/>
+                            </Grid>
                         </DataTemplate>
 
                         <DataTemplate x:Key="TeamItemTemplate" x:DataType="shvcom:Team">
@@ -602,28 +605,31 @@
                         </DataTemplate>
 
                         <DataTemplate x:Key="RatedAvatarTemplate" x:DataType="shvcom:AvatarView">
-                            <shuxcc:HorizontalCard>
-                                <shuxcc:HorizontalCard.Left>
-                                    <shuxc:ItemIcon
-                                        Width="56"
-                                        Height="56"
-                                        Icon="{x:Bind Icon, Mode=OneTime}"
-                                        Quality="{x:Bind Quality, Mode=OneTime}"/>
-                                </shuxcc:HorizontalCard.Left>
-                                <shuxcc:HorizontalCard.Right>
-                                    <StackPanel
-                                        Width="64"
-                                        Margin="8,8,8,8"
-                                        HorizontalAlignment="Center"
-                                        Spacing="2">
-                                        <TextBlock HorizontalAlignment="Center" Text="{x:Bind Rate, Mode=OneTime}"/>
-                                        <shuxct:RateDeltaTextBlock
+                            <!-- A framework root keeps the Native AOT binding connector on a XAML type. -->
+                            <Grid>
+                                <shuxcc:HorizontalCard>
+                                    <shuxcc:HorizontalCard.Left>
+                                        <shuxc:ItemIcon
+                                            Width="56"
+                                            Height="56"
+                                            Icon="{x:Bind Icon, Mode=OneTime}"
+                                            Quality="{x:Bind Quality, Mode=OneTime}"/>
+                                    </shuxcc:HorizontalCard.Left>
+                                    <shuxcc:HorizontalCard.Right>
+                                        <StackPanel
+                                            Width="64"
+                                            Margin="8,8,8,8"
                                             HorizontalAlignment="Center"
-                                            Text="{x:Bind RateDelta, Mode=OneTime}"
-                                            TextStyle="{StaticResource CaptionTextBlockStyle}"/>
-                                    </StackPanel>
-                                </shuxcc:HorizontalCard.Right>
-                            </shuxcc:HorizontalCard>
+                                            Spacing="2">
+                                            <TextBlock HorizontalAlignment="Center" Text="{x:Bind Rate, Mode=OneTime}"/>
+                                            <shuxct:RateDeltaTextBlock
+                                                HorizontalAlignment="Center"
+                                                Text="{x:Bind RateDelta, Mode=OneTime}"
+                                                TextStyle="{StaticResource CaptionTextBlockStyle}"/>
+                                        </StackPanel>
+                                    </shuxcc:HorizontalCard.Right>
+                                </shuxcc:HorizontalCard>
+                            </Grid>
                         </DataTemplate>
                     </Grid.Resources>
 

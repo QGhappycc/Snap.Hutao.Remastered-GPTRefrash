@@ -1,6 +1,6 @@
 # Capture only the signed-out app window in an isolated hosted test profile.
 using namespace System.Windows.Automation
-param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version)
+param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss)
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
 $proc = Get-Process -Id $ApplicationId
@@ -21,6 +21,10 @@ public static class HomeWindowPreview
 $filter = [PropertyCondition]::new([AutomationElement]::ProcessIdProperty, $ApplicationId)
 $greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'HomeGreeting')
 $preview = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'HomeSignInGuest')
+if ($Abyss) {
+    $greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'AbyssStatisticsSummary')
+    $preview = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'AbyssOverview')
+}
 $window = $null
 foreach ($win in [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $filter)) {
     try {
@@ -72,6 +76,10 @@ Start-Sleep 1
 Confirm-Window
 $null = [HomeWindowPreview]::SetWindowPos($handle,[IntPtr]::Zero,0,0,1920,1140,20)
 Start-Sleep 6
+if ($Abyss) {
+    Save-AppWindow 'Abyss'
+    return
+}
 Save-AppWindow 'zh-CN'
 
 function Find-InHome([string]$Id) {

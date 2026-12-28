@@ -1,0 +1,62 @@
+"""Write synthetic samples only in the hosted, network-blocked cache test."""
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import json
+import os
+import re
+import sqlite3
+import sys
+
+assert os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'
+temp = Path(os.environ['RUNNER_TEMP']).resolve()
+profile = Path(sys.argv[1]).resolve()
+assert profile.name == 'Snap.Hutao.Data' and profile.parent.parent == temp
+assert re.fullmatch(r'Home [0-9a-f-]{36}', profile.parent.name)
+assert (profile / 'settings.json').is_file()
+db = profile / 'Userdata.db'
+assert not db.exists()
+baseline = temp / 'SignedOutHome.db'
+assert baseline.is_file() and not baseline.is_symlink()
+with sqlite3.connect(baseline.as_uri() + '?mode=ro', uri=True) as original:
+    assert original.execute('SELECT COUNT(*) FROM users').fetchone()[0] == 0
+    assert original.execute('SELECT COUNT(*) FROM gacha_archives').fetchone()[0] == 0
+    with sqlite3.connect(db) as copy:
+        original.backup(copy)
+        # The Wish History pivot is only visible after creating a local archive.
+        copy.execute('INSERT INTO gacha_archives (InnerId, Uid, IsSelected) VALUES (?, ?, 1)',
+                     ('00000000-0000-4000-8000-000000000001', '100000000'))
+
+# Use the provider's 04:00 UTC+8 rollovers. Deliberately different counts and
+# ratios let UI Automation distinguish tabs, periods, and empty reports.
+now = datetime.now(timezone.utc)
+current = now + timedelta(hours=4)
+month = (current.year - 2024) * 12 + current.month - 7
+abyss = 97 + month - int(current.day < 16)
+theater = 3 + month
+stamp = int(now.timestamp() * 1000)
+cache = profile / 'Cache' / 'PublicStatistics'
+cache.mkdir()
+def save(name, sample):
+    dest = cache / (name + '.json')
+    dest.write_text(json.dumps(sample, separators=(',', ':')), encoding='utf-8')
+    stale = now.timestamp() - 7200
+    os.utime(dest, (stale, stale))
+
+def floor(rate):
+    return [dict(Floor=11, Ranks=[dict(Item=10000003, Rate=rate)]), dict(Floor=12, Ranks=[])]
+
+def summary(period, count):
+    return dict(ScheduleId=period, RecordTotal=count, SpiralAbyssTotal=count, SpiralAbyssPassed=count,
+                SpiralAbyssFullStar=0, SpiralAbyssStarTotal=34 * count, SpiralAbyssBattleTotal=25 * count,
+                Timestamp=stamp if count else 0)
+
+save(f'abyss-{abyss}', dict(
+    summary=summary(abyss, 8), usage=floor(.5), appearance=floor(.25),
+    holding=[dict(AvatarId=10000003, HoldingRate=.75,
+                  Constellations=[dict(Item=i, Rate=float(i == 0)) for i in range(7)])],
+    teams=[dict(Floor=11, Up=[dict(Item='10000003,10000014,10000015,10000016', Rate=3)],
+                Down=[dict(Item='10000006,10000020,10000023,10000024', Rate=2)])]))
+save(f'abyss-{abyss-1}', dict(summary=summary(abyss-1, 0)))
+save(f'theater-{theater}', dict(ScheduleId=theater, RecordTotal=4, Timestamp=stamp,
+                               BackupAvatarRates=[dict(Item=10000003, Rate=.5)]))
+save(f'theater-{theater-1}', dict(ScheduleId=theater-1, RecordTotal=0, Timestamp=0, BackupAvatarRates=[]))

@@ -27,7 +27,7 @@ def verify(pri):
                    "WikiAvatarPairings", "WikiWeaponPairings", "ViewPageSettingHomeAnnouncementRegionHeader",
                    "AbyssStatisticsSummary", "AbyssSwitchPeriod", "AbyssRefreshStatistics", "AbyssOverview",
                    "AbyssUsage", "AbyssAppearance", "AbyssTeams", "AbyssOwnership", "TheaterStatisticsSummary",
-                   "WishStatisticsSummary", "LegacyCloudStatus", "WikiAvatarAbyss", "WikiWeaponAbyss"):
+                   "WishStatisticsSummary", "LegacyCloudStatus", "PortableCheckUpdate", "WikiAvatarAbyss", "WikiWeaponAbyss"):
         assert marker.encode("utf-16le") in pri, f"Missing installed control {marker}"
     for marker in ("HutaoAnnouncementControl", "HutaoAnnouncementTemplate"):
         assert marker.encode("utf-16le") not in pri, f"Obsolete tool notice {marker}"

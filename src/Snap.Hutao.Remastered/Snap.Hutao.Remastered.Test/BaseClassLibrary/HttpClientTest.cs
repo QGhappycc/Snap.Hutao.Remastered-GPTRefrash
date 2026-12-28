@@ -16,7 +16,8 @@ namespace Snap.Hutao.Remastered.Test.BaseClassLibrary
         public async Task PublicServicesBlockOldHostsAndCredentialForwarding()
         {
             Sink sink = new();
-            using HttpClient client = new(new ServerDomainRedirectHandler(new Domains()) { InnerHandler = sink });
+            using HttpMessageInvoker assets = new(sink, disposeHandler: false);
+            using HttpClient client = new(new ServerDomainRedirectHandler(new Domains(), assets) { InnerHandler = sink });
             using HttpResponseMessage old = await client.GetAsync("https://homa.snaphutaorp.org/Passport/v2/UserInfo");
             Assert.AreEqual(HttpStatusCode.Gone, old.StatusCode);
             using HttpResponseMessage backup = await client.GetAsync("https://api.hutaorp.org/ip");
@@ -42,7 +43,8 @@ namespace Snap.Hutao.Remastered.Test.BaseClassLibrary
         public async Task PublicServicesConstrainRedirectsWithoutChangingOtherTraffic()
         {
             Sink sink = new() { Redirect = new("https://homa.hutaorp.org/Passport/v2/Verify") };
-            using HttpClient client = new(new ServerDomainRedirectHandler(new Domains()) { InnerHandler = sink });
+            using HttpMessageInvoker assets = new(sink, disposeHandler: false);
+            using HttpClient client = new(new ServerDomainRedirectHandler(new Domains(), assets) { InnerHandler = sink });
             using HttpResponseMessage old = await client.GetAsync("https://example.org/first");
             Assert.AreEqual(HttpStatusCode.Gone, old.StatusCode);
             Assert.AreEqual(1, sink.Count);
@@ -59,15 +61,50 @@ namespace Snap.Hutao.Remastered.Test.BaseClassLibrary
             Assert.AreEqual(5, sink.Count);
         }
 
+        [TestMethod]
+        public async Task PublicServicesIsolateStaticDownloadsAndKeepOnlyValidators()
+        {
+            Sink sink = new();
+            Sink downloads = new();
+            using HttpMessageInvoker assets = new(downloads);
+            using HttpClient client = new(new ServerDomainRedirectHandler(new Domains(), assets) { InnerHandler = sink });
+            client.DefaultRequestHeaders.Add("x-hutao-device-id", "test");
+            client.DefaultRequestHeaders.Add("x-hutao-device-name", "test");
+            client.DefaultRequestHeaders.Add("x-rpc-device_id", "test");
+            client.DefaultRequestHeaders.Add("sentry-trace", "test");
+            client.DefaultRequestHeaders.IfNoneMatch.Add(new EntityTagHeaderValue("\"sample\""));
+            using HttpResponseMessage ok = await client.GetAsync(PublicServiceRoutes.Static + "/static/metadata/GenshinMetadata.EN.hutaobin");
+            Assert.AreEqual(HttpStatusCode.OK, ok.StatusCode);
+            Assert.AreEqual(0, sink.Count);
+            Assert.AreEqual(1, downloads.Count);
+            CollectionAssert.AreEquivalent(new[] { "If-None-Match" }, downloads.Headers);
+            foreach (string address in new[] { "http://hutao.dakang233.com/static/size",
+                "https://user@hutao.dakang233.com/static/size", PublicServiceRoutes.Api + "/Passport",
+                PublicServiceRoutes.Static + ":1234/static/metadata/test" })
+            {
+                using HttpResponseMessage rejected = await client.GetAsync(address);
+                Assert.AreEqual(HttpStatusCode.Gone, rejected.StatusCode);
+            }
+
+            Assert.AreEqual(0, sink.Count);
+            Assert.AreEqual(1, downloads.Count);
+            using HttpResponseMessage normal = await client.GetAsync("https://example.org/test");
+            Assert.AreEqual(1, sink.Count);
+            Assert.IsTrue(sink.Headers.Contains("x-hutao-device-id"));
+        }
+
         private sealed class Sink : HttpMessageHandler
         {
             public int Count { get; private set; }
+
+            public string[] Headers { get; private set; } = [];
 
             public Uri? Redirect { get; set; }
 
             protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
             {
                 Count++;
+                Headers = [.. request.Headers.Select(pair => pair.Key)];
                 if (Redirect is not null && request.RequestUri != Redirect)
                 {
                     HttpResponseMessage result = new(HttpStatusCode.Redirect);
