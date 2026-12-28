@@ -116,7 +116,7 @@ public sealed class PublicCalendarTest
     public async Task PublicCalendarIsAnonymousBoundedAndCachedByLocale()
     {
         StubHandler handler = new();
-        using PublicCalendarClient client = new(handler, new Clock());
+        using PublicFeedClient client = new(handler, new Clock());
         Assert.AreEqual(6, (await client.GetScheduleAsync("zh-cn", cache, default)).Count);
         File.SetLastWriteTimeUtc(Path.Combine(cache, "Calendar", "schedule-zh-cn.json"), Clock.Utc);
         Assert.AreEqual(6, (await client.GetScheduleAsync("zh-cn", cache, default)).Count);
@@ -139,7 +139,7 @@ public sealed class PublicCalendarTest
     public async Task PublicCalendarRecoversFromCorruptionAndFallsBackOnlyWhileUsable()
     {
         StubHandler handler = new();
-        using PublicCalendarClient client = new(handler, new Clock());
+        using PublicFeedClient client = new(handler, new Clock());
         string file = Path.Combine(cache, "Calendar", "schedule-zh-cn.json");
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         await File.WriteAllTextAsync(file, "{");
@@ -163,7 +163,7 @@ public sealed class PublicCalendarTest
     public async Task PublicCalendarPropagatesNavigationCancellation()
     {
         StubHandler handler = new();
-        using PublicCalendarClient client = new(handler, new Clock());
+        using PublicFeedClient client = new(handler, new Clock());
         await Assert.ThrowsAsync<OperationCanceledException>(() => client.GetScheduleAsync("zh-cn", cache, new CancellationToken(true)));
         Assert.AreEqual(0, handler.Requests.Count);
     }

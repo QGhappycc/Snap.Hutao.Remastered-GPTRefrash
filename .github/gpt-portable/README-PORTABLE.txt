@@ -1,4 +1,4 @@
-Snap Hutao Remastered · GPTRefrash 0.2.10.261227
+Snap Hutao Remastered · GPTRefrash 0.2.11.261227
 Windows x64 portable edition
 English / 简体中文
 
@@ -14,10 +14,12 @@ Settings and personal data
 The administrator preference is under Settings → Administrator Mode → Auto Restart as Admin. This option leaves Windows sign-in startup disabled on a fresh profile. When upgrading, existing choices take priority. If you previously saved Off, turn the switch on and restart Snap Hutao to request elevation.
 Snap.Hutao.Data holds personal data. Close the app and back up this folder before an upgrade, move or rollback. Keep the original GPT 0.2.0 archive separate and extract the new Full package into another directory.
 
-Home calendar
-Home no longer shows tool notices or in-game announcements. The GitHub release notes still open separately after an upgrade.
+Home and reference pages
+The welcome banner and dashboard come first. Event, Game and Miliastra Wonderland news come from the official miHoYo or HoYoverse PC feed for the server in Home settings. Select a banner to read it. Temporary toolbox notices remain off. The GitHub release notes still open separately after an upgrade.
+Without a selected character, Daily Check-in previews the official monthly rewards. Sign in and choose a character to see personal progress or claim a reward. The preview cannot perform a check-in.
+Character and weapon pages show locally compatible items first. After a short pause, the app reads the selected public guide and team links from the Genshin Impact BWIKI community (https://wiki.biligame.com/ys/). The names are matched to local metadata and grouped by category. Follow BWIKI on the card for the original guide and its contributors (CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/). Suggestions are not player usage rates. If the wiki is unavailable, the local list or recent cached data remains available.
 The calendar uses Ennead (api.ennead.cc) for events, challenges and wishes. Times follow the Asia schedule (UTC+8) and can differ on other servers. This public feed has no personal progress. Turn on previews in Home settings to include events without dates.
-The weekly card shows local birthdays and materials first. Yatta (gi.yatta.moe) supplies birthday corrections and new names. Neither public request sends a game UID or login cookies. When offline, recent cached schedules can be used for up to a day. Expired events stay hidden.
+The weekly card shows local birthdays and materials first. Yatta (gi.yatta.moe) supplies birthday corrections and new names. Yatta also maps game IDs to Chinese wiki names in other locales. Public requests omit your UID and cookies. The official news query uses a fixed placeholder. When offline, recent cached schedules can be used for up to a day. Expired events stay hidden.
 
 Frame rate
 Open Game Launcher → Frame rate and enable Unlock frame rate before starting the game. Injection Options can remain off. Both switches start off on a fresh profile. Existing profiles and presets keep the previously effective FPS setting. Changing one switch leaves the other alone.
@@ -51,10 +53,12 @@ https://github.com/34736384/genshin-fps-unlock/releases/tag/v3.6.1
 在设置的管理员模式中可以关闭「启动时自动以管理员权限重启」。这一选项不会开启开机自启动。升级沿用已保存的选择。如果旧配置保存了关闭状态，想使用管理员权限时请打开该开关并重启胡桃。
 个人数据位于 Snap.Hutao.Data。升级、迁移或回退前请先退出程序并备份此目录。从 GPT 归档版 0.2.0 迁移时，请保留原目录并在新目录解压完整包。
 
-首页日历
-首页已移除工具公告和游戏公告。升级后的 GitHub 更新日志仍在独立窗口中打开。
+首页和资料页
+首页先显示欢迎语和功能卡片，下方的活动公告、游戏公告和千星奇域由米哈游或 HoYoverse 官方提供。可在首页设置中选择服务器，点击横幅查看详情。临时工具公告保持关闭。升级后的 GitHub 更新日志仍在独立窗口中打开。
+未选角色时，签到卡会预览官方本月奖励。登录并选择角色后，才能查看个人进度、签到或补签。预览不会自动签到。
+角色和武器资料页先按本地武器类型显示可装备组合。停留片刻后，程序从哔哩哔哩原神 Wiki 社区（https://wiki.biligame.com/ys/）读取当前攻略的搭配与队友信息，匹配本地名称和图标后分类展示。点击卡片中的 BWIKI 可查原文和作者。攻略采用 CC BY-NC-SA 4.0 许可（https://creativecommons.org/licenses/by-nc-sa/4.0/）。搭配推荐不代表玩家使用率。网络不可用时会保留本地匹配结果或近期缓存。
 活动、挑战和祈愿日程来自 Ennead（api.ennead.cc），按亚洲服时间（UTC+8）显示。其他服务器的开放时间可能不同。公开日历不包含个人挑战进度。需要查看未公布日期的活动时，可在首页设置中打开预告。
-每周日历先显示本地生日和材料，再通过 Yatta（gi.yatta.moe）补充、校正角色生日。两项公开请求均不发送游戏 UID 或登录 Cookie。离线时最多使用一天内的日程缓存，已过期的活动自动隐藏。
+每周日历先显示本地生日和材料，再通过 Yatta（gi.yatta.moe）补充、校正角色生日。其他语言还会通过 Yatta 把游戏条目 ID 对应到中文 Wiki 名称。以上公开请求不发送个人游戏 UID 或登录 Cookie，官方公告查询使用固定占位值。离线时最多使用一天内的日程缓存，已过期的活动自动隐藏。
 
 独立帧率解锁
 在「启动游戏 → 帧率解锁」开启独立帧率解锁，再启动游戏。无需打开「注入」总开关。全新配置默认关闭两个开关。升级后，旧配置和预设沿用原先实际生效的帧率状态。此后两个开关各自保存，互不影响。

@@ -6213,4 +6213,43 @@
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>ไม่สามารถเชื่อมต่อบริการตรวจสอบบัญชี Island ได้ในขณะนี้ การตรวจสอบครั้งนี้จึงไม่เสร็จสมบูรณ์ เกมจะทำงานต่อไป กรุณาลองใหม่เมื่อเครือข่ายกลับมาปกติ</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>นักเดินทาง ยินดีต้อนรับสู่ทวีปเทย์วัต!</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>แหล่งเซิร์ฟเวอร์ประกาศเกม</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>กิจกรรม</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>เกม</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>Miliastra Wonderland</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>ยังไม่มีประกาศในขณะนี้</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>ลองอีกครั้ง</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>เช็กอินรายวัน · ตัวอย่างรางวัล</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>เข้าสู่ระบบและเลือกตัวละครเพื่อดูความคืบหน้า</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>ไม่สามารถดูสถานะเช็กอินได้</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>คำแนะนำจาก BWIKI</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>เข้ากันได้ตามประเภทอาวุธ</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>เลือกเซิร์ฟเวอร์สำหรับประกาศเกมและตัวอย่างรางวัลก่อนเข้าสู่ระบบ</value>
+  </data>
 </root>

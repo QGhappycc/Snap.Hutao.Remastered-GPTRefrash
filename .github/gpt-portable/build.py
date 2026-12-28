@@ -2,8 +2,8 @@ import base64, hashlib, json, os, pathlib, shutil, subprocess, sys, time, urllib
 from pathlib import Path
 from portable_tools import current_script, prepare_launcher
 repo = 'QGhappycc/Snap.Hutao.Remastered-GPTRefrash'
-tag = 'v0.2.10.261227'
-api = 'repos/' + repo + '/releases/499529434'
+tag = 'v0.2.11.261227'
+api = 'repos/' + repo + '/releases/499690717'
 cmd = 'Update-Portable.cmd'
 exe = 'Snap.Hutao.Portable.exe'
 def sha(p):
@@ -12,7 +12,7 @@ def sha(p):
 
 def draft():
     obj=json.loads(subprocess.check_output(['gh','api',api]))
-    assert obj['draft'] and obj['tag_name']==tag and obj['target_commitish']=='d7d4d53c96a6b1d4d833a958f5f35903db41754c'
+    assert obj['draft'] and obj['tag_name']==tag and obj['target_commitish']=='4aca2b5496a039cb091220a8d3b64b6f69c4fbaf'
     return obj
 
 def announce(body):
@@ -33,7 +33,7 @@ def receive():
             return
     raise TimeoutError('Waiting for release files')
 
-version = '0.2.10.261227'
+version = '0.2.11.261227'
 prev = '0.1.3.261225'
 base = 'Snap.Hutao.Remastered-{}-Portable-{}-win-x64.zip'
 source = Path(os.environ.get('RUNNER_TEMP', '.')) / 'gpt-src'
@@ -142,7 +142,7 @@ def run(*args, log='build.log'):
         print('::error::Build step failed: '+str(args[0:2])+' '+str(codes))
         # Only report locations of diagnostics in the release UI, never private logs.
         errors_seen = set()
-        for location in re.finditer(r'(AnnouncementPage\.xaml(?:\.cs)?|PublicCalendar(?:Client|Data)\.cs|HomeActivity\.cs|AnnouncementViewModel\.cs|CalendarViewModel\.cs|CalendarDay\.cs|CalendarCard\.xaml|GuideViewModel\.cs|SettingHomeViewModel\.cs|GuideView\.xaml|SettingPage\.xaml|UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
+        for location in re.finditer(r'(AnnouncementPage\.xaml(?:\.cs)?|Public(?:FeedClient(?:\.Wiki|\.Home)?|CalendarData|GameData|WikiData)\.cs|SignInCard\.xaml|SignInViewModel\.cs|Wiki(?:Avatar|Weapon)Page\.xaml|Wiki(?:EquipmentGuide|AvatarStrategyComponent|AvatarViewModel|WeaponViewModel)\.cs|AnnouncementWebView2ContentProvider\.cs|Announcement\.cs|HomeActivity\.cs|AnnouncementViewModel\.cs|CalendarViewModel\.cs|CalendarDay\.cs|CalendarCard\.xaml|GuideViewModel\.cs|SettingHomeViewModel\.cs|GuideView\.xaml|SettingPage\.xaml|UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
             if location.groups() not in errors_seen and len(errors_seen) < 8:
                 errors_seen.add(location.groups())
                 print(f'::error::{location[4]} in {location[1]} at {location[2]},{location[3]}')
@@ -159,8 +159,8 @@ def tests():
     skipped = sum(t.get('outcome')=='NotExecuted' for t in tests)
     assert passed and passed+skipped==len(tests)
     calendar = [t for t in tests if t.get('testName', '').startswith('Public')]
-    assert len(calendar) >= 7 and all(t.get('outcome') == 'Passed' for t in calendar)
-    print(f'::notice::Calendar checks included in Windows tests: {len(calendar)}')
+    assert len(calendar) >= 14 and all(t.get('outcome') == 'Passed' for t in calendar)
+    print(f'::notice::Home and wiki checks included in Windows tests: {len(calendar)}')
     fps_cases = [t for t in tests if any(key in t.get('testName', '') for key in
         ('MissingPresetMembersMatchFreshProfile', 'ExistingPresetKeepsValidChoices',
          'LegacyPresetIsBoundedBeforeApplicationAndResave', 'FpsOnlyConfigurationDoesNotRequireLegacyIslandInjection',
@@ -212,10 +212,10 @@ def pack():
     output.mkdir()
     # Copy only the unchanged offline data and MIT component from the public
     # GPTRefrash predecessor, never the updater or a legacy local component.
-    seed_version = '0.2.9.261226'
+    seed_version = '0.2.10.261227'
     name = base.format(seed_version,'Full')
     subprocess.run(['gh','release','download','v'+seed_version,'-R',repo,'-p',name],check=True)
-    assert sha(name) == '63f5a8bb1e09247c1097fc2b8085b55126a2335cba959c4b0d6f17f15dbcb530'
+    assert sha(name) == '34fc0dd22ab222917418ef4f3199344fecc575e22b9847114a922d91de1cda53'
     with zipfile.ZipFile(name) as seed:
         note = Path('README-PORTABLE.txt').read_text(encoding='utf-8')
         assert version in note and '120 FPS' in note and '10–240 FPS' in note

@@ -6213,4 +6213,43 @@ A inicialização normal não é limitada pelo suporte de versão do Island; a c
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>No momento, não é possível conectar ao serviço de verificação de conta do Island. Esta verificação não foi concluída e o jogo continuará em execução. Tente novamente quando a rede for restaurada.</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>Boas-vindas a Teyvat, Viajante!</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>Servidor de anúncios</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>Eventos</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>Jogo</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>Paraíso Miliastra</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>Nenhum aviso disponível no momento.</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>Tentar novamente</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>Check-in diário · Prévia das recompensas</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>Entre e escolha um personagem para ver seu progresso.</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>Status do check-in indisponível.</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>Recomendações da BWIKI</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>Compatibilidade por tipo de arma</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>Escolha o servidor dos avisos e da prévia das recompensas antes de entrar.</value>
+  </data>
 </root>

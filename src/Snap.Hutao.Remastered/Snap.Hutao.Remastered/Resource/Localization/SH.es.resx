@@ -6213,4 +6213,43 @@ El inicio normal no está limitado por la compatibilidad de versión de Island; 
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>No se pudo conectar temporalmente con el servicio de comprobación de cuentas de Island, por lo que esta comprobación no se completó; el juego seguirá ejecutándose. Vuelve a intentarlo cuando se restablezca la red.</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>¡Viajero, bienvenido a Teyvat!</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>Servidor de origen de anuncios del juego</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>Eventos</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>Juego</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>Paraíso Miliastra</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>No hay avisos disponibles en este momento.</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>Registro diario · Vista previa de recompensas</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>Inicia sesión y elige un personaje para ver tu progreso.</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>Estado del registro no disponible.</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>Recomendaciones de BWIKI</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>Compatibilidad por tipo de arma</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>Elige el servidor de los avisos y de la vista previa de recompensas sin iniciar sesión.</value>
+  </data>
 </root>

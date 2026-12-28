@@ -6217,4 +6217,43 @@ Peluncuran biasa tidak dibatasi oleh dukungan versi Island; kompatibilitas akan 
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Tidak dapat terhubung ke layanan pemeriksaan akun Island untuk sementara. Pemeriksaan ini tidak selesai dan game akan terus berjalan. Silakan coba lagi setelah jaringan pulih.</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>Selamat datang di Teyvat, Traveler!</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>Pemberitahuan Server</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>Miliastra Wonderland</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>Belum ada pengumuman yang tersedia.</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>Coba lagi</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>Check-in harian · Pratinjau hadiah</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>Masuk dan pilih karakter untuk melihat progresmu.</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>Status check-in tidak tersedia.</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>Rekomendasi BWIKI</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>Cocok berdasarkan jenis senjata</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>Pilih server untuk pengumuman dan pratinjau hadiah saat belum masuk.</value>
+  </data>
 </root>

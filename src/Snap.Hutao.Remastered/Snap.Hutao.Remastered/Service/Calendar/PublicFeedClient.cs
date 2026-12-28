@@ -12,14 +12,14 @@ using System.Threading.Tasks;
 namespace Snap.Hutao.Remastered.Service.Calendar;
 
 // Deliberately isolated from all account-aware HTTP clients and message handlers.
-// A locale is the only input to either URL. These optional feeds never own a UI retry.
-internal sealed class PublicCalendarClient : IDisposable
+// No credentials, cookies, UI notification handler, automatic redirects or background retries.
+internal sealed partial class PublicFeedClient : IDisposable
 {
     private const int MaximumBytes = 512 * 1024;
     private readonly HttpClient client;
     private readonly TimeProvider clock;
 
-    internal PublicCalendarClient(HttpMessageHandler handler, TimeProvider? clock = null)
+    internal PublicFeedClient(HttpMessageHandler handler, TimeProvider? clock = null)
     {
         this.clock = clock ?? TimeProvider.System;
         client = new HttpClient(handler)
@@ -29,7 +29,7 @@ internal sealed class PublicCalendarClient : IDisposable
         };
     }
 
-    public static PublicCalendarClient Shared { get; } = new(new SocketsHttpHandler
+    public static PublicFeedClient Shared { get; } = new(new SocketsHttpHandler
     {
         AllowAutoRedirect = false,
         UseCookies = false,
@@ -68,7 +68,7 @@ internal sealed class PublicCalendarClient : IDisposable
     };
 
     private async Task<List<T>> ReadAsync<T>(string url, string path, TimeSpan fresh, TimeSpan maxAge,
-        Func<JsonElement, long, List<T>> parse, CancellationToken token)
+        Func<JsonElement, long, List<T>> parse, CancellationToken token, bool signGame = false)
     {
         token.ThrowIfCancellationRequested();
         List<T> cached = [];
@@ -98,7 +98,15 @@ internal sealed class PublicCalendarClient : IDisposable
 
         try
         {
-            byte[] bytes = await client.GetByteArrayAsync(url, token).ConfigureAwait(false);
+            using HttpRequestMessage request = new(HttpMethod.Get, url);
+            if (signGame)
+            {
+                request.Headers.Add("x-rpc-signgame", "hk4e");
+            }
+
+            using HttpResponseMessage response = await client.SendAsync(request, token).ConfigureAwait(false);
+            response.EnsureSuccessStatusCode();
+            byte[] bytes = await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
             List<T> result = Parse(bytes);
             if (result.Count > 0)
             {

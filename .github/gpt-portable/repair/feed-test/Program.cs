@@ -1,12 +1,12 @@
 using System.Net;
 
-const string page = "https://github.com/Moved/Repo/releases/tag/v0.2.10.261227";
+const string page = "https://github.com/Moved/Repo/releases/tag/v0.2.11.261227";
 const string latest = "https://github.com/Moved/Repo/releases/latest";
 const string meta = "<head><meta name=\"octolytics-dimension-repository_id\" content=\"1508607949\" /></head>";
-const string release = """{"draft":false,"prerelease":false,"tag_name":"v0.2.10.261227","html_url":"https://github.com/Moved/Repo/releases/tag/v0.2.10.261227"}""";
-var expected = new Version(0, 2, 10, 261227);
+const string release = """{"draft":false,"prerelease":false,"tag_name":"v0.2.11.261227","html_url":"https://github.com/Moved/Repo/releases/tag/v0.2.11.261227"}""";
+var expected = new Version(0, 2, 11, 261227);
 
-if (expected <= new Version(0, 2, 9, 261226)) throw new Exception("Two-digit version did not compare numerically");
+if (expected <= new Version(0, 2, 10, 261227)) throw new Exception("Wrong ordering for same-day releases");
 
 static HttpResponseMessage Body(string text) => new() { Content = new StringContent(text) };
 static HttpResponseMessage Redirect(string url) => new(HttpStatusCode.Found)
@@ -25,7 +25,7 @@ await Check(expected, Body(release));
 await Check(null, Body(release.Replace("github.com", "github.com.example")));
 await Check(null, Body(release.Replace("false", "true")));
 await Check(null, Body(release.Replace("/tag/v0.2.", "/tag/v0.3.")));
-await Check(expected, Throttled(), Redirect(latest), Redirect("tag/v0.2.10.261227"), Body(meta));
+await Check(expected, Throttled(), Redirect(latest), Redirect("tag/v0.2.11.261227"), Body(meta));
 await Check(expected, Throttled(), Redirect(page), Body(meta));
 await Check(null, Throttled(), Redirect(page), Body(meta.Replace("1508607949","1")));
 await Check(null, Throttled(), Redirect(latest), Redirect(latest));
@@ -35,7 +35,7 @@ await Check(null, Throttled(), Redirect(latest), Redirect(latest.Replace("Moved"
     Redirect(latest.Replace("Moved", "Next2")), Redirect(latest.Replace("Moved", "Next3")), Redirect(latest.Replace("Moved", "Next4")));
 foreach (var url in new[] { page.Replace("https:", "http:"), page.Replace("github.com", "github.com:8443"),
     page.Replace("github.com", "github.com.example"), page.Replace("github.com", "name@github.com"),
-    page + "-rc", page + "?test", page.Replace("/tag/v0.2.10.261227", "/tag/latest") })
+    page + "-rc", page + "?test", page.Replace("/tag/v0.2.11.261227", "/tag/latest") })
 {
     await Check(null, Throttled(), Redirect(url));
 }
@@ -44,7 +44,7 @@ if (args.Contains("--live"))
 {
     var current = ReleaseFeed.LatestVersion();
     Console.WriteLine($"::notice::Launcher sees {current}");
-    if (current != new Version(0, 2, 10, 261227)) throw new Exception("Unexpected live version");
+    if (current != new Version(0, 2, 11, 261227)) throw new Exception("Unexpected live version");
 }
 
 sealed class Fixture(Queue<HttpResponseMessage> replies) : HttpMessageHandler

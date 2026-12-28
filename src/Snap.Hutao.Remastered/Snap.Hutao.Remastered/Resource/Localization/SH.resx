@@ -6680,4 +6680,43 @@
   <data name="ViewPagePluginSettingInvalidInteger" xml:space="preserve">
     <value>请输入有效的 32 位整数。</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>旅行者，欢迎来到提瓦特大陆！</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>游戏公告所属服务器</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>活动公告</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>游戏公告</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>千星奇域</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>暂无可显示的游戏公告</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>每日签到 · 本月奖励预览</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>登录并选择角色后，可查看签到进度</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>暂时无法获取签到状态</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>哔哩哔哩 Wiki 搭配推荐</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>按武器类型匹配，可装备</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>选择游戏公告和未登录时签到奖励预览所属的服务器。</value>
+  </data>
 </root>

@@ -6295,4 +6295,43 @@ Ordinary launch does not require Island support. Compatibility is checked separa
   <data name="ViewShortcutEditorWarningToolTip" xml:space="preserve">
     <value>It's recommended to use a modifier key (like Ctrl, Alt, or Win) along with it.</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>Welcome to Teyvat, Traveler!</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>Announcement Game Server Source</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>Miliastra Wonderland</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>No announcements available right now.</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>Daily check-in · Reward preview</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>Sign in and select a character to see your progress.</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>Check-in status is unavailable.</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>BWIKI recommendations</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>Compatible by weapon type</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>Choose the server for game notices and the signed-out check-in preview.</value>
+  </data>
 </root>

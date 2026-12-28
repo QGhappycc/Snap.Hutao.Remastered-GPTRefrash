@@ -6213,4 +6213,43 @@ L'avvio normale non è soggetto ai limiti di supporto della versione di Island; 
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Al momento non è possibile connettersi al servizio di verifica dell'account Island, quindi questa verifica non è stata completata e il gioco continuerà a essere eseguito. Riprova quando la rete sarà di nuovo disponibile.</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>Viaggiatore, benvenuto nel continente di Teyvat!</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>Server di origine annunci di gioco</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>Eventi</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>Gioco</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>Miliastra Wonderland</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>Al momento non ci sono annunci disponibili.</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>Riprova</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>Accesso giornaliero · Anteprima ricompense</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>Accedi e scegli un personaggio per vedere i progressi.</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>Stato di accesso non disponibile.</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>Consigli di BWIKI</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>Compatibilità per tipo di arma</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>Scegli il server per gli annunci e l’anteprima delle ricompense senza accesso.</value>
+  </data>
 </root>

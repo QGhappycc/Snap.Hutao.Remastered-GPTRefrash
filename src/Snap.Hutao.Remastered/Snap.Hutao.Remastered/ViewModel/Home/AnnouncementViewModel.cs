@@ -21,6 +21,7 @@ using Snap.Hutao.Remastered.UI.Xaml.View.Card;
 using Snap.Hutao.Remastered.ViewModel.Calendar;
 using Snap.Hutao.Remastered.Web;
 using Snap.Hutao.Remastered.Web.Hoyolab.Bbs.Home;
+using Snap.Hutao.Remastered.Web.Hoyolab.Hk4e.Common.Announcement;
 using Snap.Hutao.Remastered.Web.Hoyolab.Takumi.Event.Miyolive;
 using Snap.Hutao.Remastered.Web.Request.Builder;
 using Snap.Hutao.Remastered.Web.Response;
@@ -36,6 +37,7 @@ namespace Snap.Hutao.Remastered.ViewModel.Home;
 public sealed partial class AnnouncementViewModel : Abstraction.ViewModel
 {
     private readonly IServiceProvider serviceProvider;
+    private readonly AppOptions appOptions;
     private readonly CultureOptions cultureOptions;
     private readonly ITaskContext taskContext;
     private readonly IMetadataService metadataService;
@@ -60,6 +62,18 @@ public sealed partial class AnnouncementViewModel : Abstraction.ViewModel
     [ObservableProperty]
     public partial ImmutableArray<HomeActivity> Activities { get; set; } = [];
 
+    [ObservableProperty]
+    public partial AnnouncementListWrapper Events { get; set; } = new() { TypeId = 1, TypeLabel = SH.ViewPageHomeEvents, List = [] };
+
+    [ObservableProperty]
+    public partial AnnouncementListWrapper GameNews { get; set; } = new() { TypeId = 2, TypeLabel = SH.ViewPageHomeGameNews, List = [] };
+
+    [ObservableProperty]
+    public partial AnnouncementListWrapper Miliastra { get; set; } = new() { TypeId = 26, TypeLabel = SH.ViewPageHomeMiliastra, List = [] };
+
+    [ObservableProperty]
+    public partial bool NewsUnavailable { get; set; }
+
     [GeneratedRegex("act_id=(.*?)&")]
     private static partial Regex ActIdExtractor { get; }
 
@@ -68,6 +82,7 @@ public sealed partial class AnnouncementViewModel : Abstraction.ViewModel
         await taskContext.SwitchToMainThreadAsync();
         token.ThrowIfCancellationRequested();
         InitializeDashboard();
+        LoadGameNewsAsync(token).SafeForget();
 
         bool hasMetadata = await metadataService.InitializeAsync().AsTask().WaitAsync(token).ConfigureAwait(false);
         token.ThrowIfCancellationRequested();
@@ -75,6 +90,78 @@ public sealed partial class AnnouncementViewModel : Abstraction.ViewModel
         // Optional content never holds the navigation lock or shows an offline banner.
         LoadOptionalContentAsync(hasMetadata, token).SafeForget();
         return true;
+    }
+
+    [Command("ReloadNewsCommand")]
+    private Task ReloadNewsAsync() => LoadGameNewsAsync(CancellationToken);
+
+    private async Task LoadGameNewsAsync(CancellationToken token)
+    {
+        await taskContext.SwitchToBackgroundAsync();
+        token.ThrowIfCancellationRequested();
+        string region = appOptions.Region.Value.Value;
+        string language = cultureOptions.LanguageCode;
+        string cache = HutaoRuntime.LocalCacheDirectory;
+        PublicFeedClient client = PublicFeedClient.Shared;
+        Task<List<GameNoticeContent>> details = client.GetContentsAsync(language, region, cache, token);
+        List<GameNotice> notices = await client.GetNoticesAsync(language, region, cache, token).ConfigureAwait(false);
+        if (token.IsCancellationRequested || XamlApplicationLifetime.Exiting || IsViewUnloaded.Value)
+        {
+            return;
+        }
+
+        // The service can reorder or omit sections. Join by type_id and ann_id, never by position.
+        // A failed detail fetch must not hide banners, times or the other tabs.
+        AnnouncementListWrapper events = Category(1, SH.ViewPageHomeEvents);
+        AnnouncementListWrapper game = Category(2, SH.ViewPageHomeGameNews);
+        AnnouncementListWrapper miliastra = Category(26, SH.ViewPageHomeMiliastra);
+        await taskContext.SwitchToMainThreadAsync();
+        if (token.IsCancellationRequested || XamlApplicationLifetime.Exiting || IsViewUnloaded.Value)
+        {
+            return;
+        }
+
+        Events = events;
+        GameNews = game;
+        Miliastra = miliastra;
+        NewsUnavailable = notices.Count == 0;
+
+        Dictionary<int, GameNoticeContent> content = (await details.ConfigureAwait(false))
+            .DistinctBy(item => item.Id).ToDictionary(item => item.Id);
+        await taskContext.SwitchToMainThreadAsync();
+        if (token.IsCancellationRequested || XamlApplicationLifetime.Exiting || IsViewUnloaded.Value)
+        {
+            return;
+        }
+
+        foreach (Announcement item in events.List.Concat(game.List).Concat(miliastra.List))
+        {
+            if (content.TryGetValue(item.AnnId, out GameNoticeContent? detail))
+            {
+                item.Content = detail.Html;
+            }
+        }
+
+        AnnouncementListWrapper Category(int type, string fallback)
+        {
+            GameNotice[] rows = notices.Where(item => item.Category == type).ToArray();
+            return new()
+            {
+                TypeId = type,
+                TypeLabel = rows.FirstOrDefault()?.Label is { Length: > 0 } label ? label : fallback,
+                List = [.. rows.Select(item => new Announcement
+                {
+                    AnnId = item.Id,
+                    Type = type,
+                    Title = item.Title,
+                    Subtitle = item.Subtitle,
+                    Banner = item.Banner,
+                    StartTime = item.Start,
+                    EndTime = item.End,
+                    Content = string.Empty,
+                })],
+            };
+        }
     }
 
     private async Task LoadOptionalContentAsync(bool hasMetadata, CancellationToken token)
@@ -87,7 +174,7 @@ public sealed partial class AnnouncementViewModel : Abstraction.ViewModel
             return;
         }
 
-        List<PublicActivity> schedule = await PublicCalendarClient.Shared
+        List<PublicActivity> schedule = await PublicFeedClient.Shared
             .GetScheduleAsync(cultureOptions.LanguageCode, HutaoRuntime.LocalCacheDirectory, token).ConfigureAwait(false);
         if (schedule.Count == 0 || XamlApplicationLifetime.Exiting || IsViewUnloaded.Value)
         {

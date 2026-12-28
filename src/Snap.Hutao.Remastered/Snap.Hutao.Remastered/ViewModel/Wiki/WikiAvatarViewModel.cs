@@ -10,6 +10,7 @@ using Snap.Hutao.Remastered.Model.Entity.Primitive;
 using Snap.Hutao.Remastered.Model.Metadata;
 using Snap.Hutao.Remastered.Model.Metadata.Avatar;
 using Snap.Hutao.Remastered.Model.Metadata.Item;
+using Snap.Hutao.Remastered.Service;
 using Snap.Hutao.Remastered.Service.Cultivation;
 using Snap.Hutao.Remastered.Service.Cultivation.Consumption;
 using Snap.Hutao.Remastered.Service.Cultivation.Offline;
@@ -29,7 +30,7 @@ namespace Snap.Hutao.Remastered.ViewModel.Wiki;
 [Service(ServiceLifetime.Scoped)]
 public sealed partial class WikiAvatarViewModel : Abstraction.ViewModel
 {
-    private readonly IHutaoSpiralAbyssStatisticsCache hutaoCache;
+    private readonly CultureOptions cultureOptions;
     private readonly IContentDialogFactory contentDialogFactory;
     private readonly IServiceScopeFactory serviceScopeFactory;
     private readonly ICultivationService cultivationService;
@@ -38,11 +39,14 @@ public sealed partial class WikiAvatarViewModel : Abstraction.ViewModel
     private readonly IMessenger messenger;
 
     private WikiAvatarMetadataContext? metadataContext;
+    private HutaoSpiralAbyssStatisticsMetadataContext? equipmentContext;
 
     [GeneratedConstructor]
     public partial WikiAvatarViewModel(IServiceProvider serviceProvider);
 
     public partial WikiAvatarStrategyComponent StrategyComponent { get; }
+
+    public WikiEquipmentGuide EquipmentGuide { get; } = new();
 
     public IAdvancedCollectionView<Avatar>? Avatars
     {
@@ -74,7 +78,8 @@ public sealed partial class WikiAvatarViewModel : Abstraction.ViewModel
         metadataContext = await metadataService.GetContextAsync<WikiAvatarMetadataContext>(token).ConfigureAwait(false);
         ImmutableArray<Avatar> avatars = [.. metadataContext.Avatars.OrderByDescending(avatar => avatar.BeginTime).ThenByDescending(avatar => avatar.Sort)];
         SearchData searchData = SearchData.CreateForWikiAvatar(avatars);
-        await CombineComplexDataAsync(avatars, metadataContext).ConfigureAwait(false);
+        equipmentContext = await metadataService.GetContextAsync<HutaoSpiralAbyssStatisticsMetadataContext>(token).ConfigureAwait(false);
+        InitializeLocalData(avatars, metadataContext);
 
         using (await EnterCriticalSectionAsync().ConfigureAwait(false))
         {
@@ -94,19 +99,22 @@ public sealed partial class WikiAvatarViewModel : Abstraction.ViewModel
     private void OnCurrentAvatarChanged(object? sender, object? e)
     {
         UpdateBaseValueInfo(Avatars?.CurrentItem);
+        EquipmentGuide.Show(equipmentContext, Avatars?.CurrentItem, null,
+            cultureOptions.LanguageCode == "zh-cn", taskContext, CancellationToken);
         UpdateLinkContext(Avatars?.CurrentItem);
         Avatars?.CurrentItem?.CostumesView?.MoveCurrentToFirst();
     }
 
-    private async ValueTask CombineComplexDataAsync(ImmutableArray<Avatar> avatars, WikiAvatarMetadataContext context)
+    protected override void UninitializeOverride()
     {
-        HutaoSpiralAbyssStatisticsMetadataContext context2 = await metadataService.GetContextAsync<HutaoSpiralAbyssStatisticsMetadataContext>().ConfigureAwait(false);
-        await hutaoCache.InitializeForWikiAvatarViewAsync(context2).ConfigureAwait(false);
-        ArgumentNullException.ThrowIfNull(hutaoCache.AvatarCollocations);
+        EquipmentGuide.Cancel();
+        base.UninitializeOverride();
+    }
 
+    private static void InitializeLocalData(ImmutableArray<Avatar> avatars, WikiAvatarMetadataContext context)
+    {
         foreach (Avatar avatar in avatars)
         {
-            avatar.CollocationView = hutaoCache.AvatarCollocations.GetValueOrDefault(avatar.Id);
             avatar.CookBonusView ??= CookBonusView.Create(avatar.FetterInfo.CookBonus, context.IdMaterialMap);
             avatar.CultivationItemsView ??= [.. avatar.CultivationItems.Select(i => context.IdMaterialMap.GetValueOrDefault(i, Material.Default))];
             avatar.CostumesView ??= avatar.Costumes.OrderByDescending(c => c.IsDefault).AsAdvancedCollectionView();

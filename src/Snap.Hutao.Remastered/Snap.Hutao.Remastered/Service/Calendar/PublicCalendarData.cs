@@ -133,18 +133,18 @@ internal static class PublicCalendarData
         return rank is >= 1 and <= 5 ? (int)rank : 0;
     }
 
-    private static JsonElement Property(JsonElement entry, string key)
+    internal static JsonElement Property(JsonElement entry, string key)
     {
         return entry.ValueKind == JsonValueKind.Object && entry.TryGetProperty(key, out JsonElement value) ? value : default;
     }
 
-    private static IEnumerable<JsonElement> Array(JsonElement entry, string key)
+    internal static IEnumerable<JsonElement> Array(JsonElement entry, string key)
     {
         JsonElement elements = Property(entry, key);
         return elements.ValueKind == JsonValueKind.Array ? elements.EnumerateArray() : [];
     }
 
-    private static long Number(JsonElement entry, string key)
+    internal static long Number(JsonElement entry, string key)
     {
         JsonElement value = Property(entry, key);
         return value.ValueKind switch
@@ -155,7 +155,7 @@ internal static class PublicCalendarData
         };
     }
 
-    private static string Text(JsonElement entry, string key, int limit = 96)
+    internal static string Text(JsonElement entry, string key, int limit = 96)
     {
         JsonElement value = Property(entry, key);
         string? text = value.ValueKind == JsonValueKind.String ? value.GetString()?.Trim() : null;

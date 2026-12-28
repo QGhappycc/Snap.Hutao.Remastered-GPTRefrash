@@ -6218,4 +6218,43 @@
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>暫時無法連線 Island 帳戶檢查服務，本次檢查未完成，遊戲將繼續執行。請在網路恢復後重試。</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>旅行者，歡迎來到提瓦特大陸！</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>公告所屬伺服器</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>活動公告</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>遊戲公告</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>千星奇域</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>目前沒有可顯示的遊戲公告</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>每日簽到 · 本月獎勵預覽</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>登入並選擇角色後，即可查看簽到進度</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>暫時無法取得簽到狀態</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>嗶哩嗶哩 Wiki 搭配推薦</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>依武器類型配對，可裝備</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>選擇遊戲公告及未登入時簽到獎勵預覽所屬的伺服器。</value>
+  </data>
 </root>

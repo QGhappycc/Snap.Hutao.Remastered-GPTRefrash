@@ -6213,4 +6213,43 @@ Le lancement normal n'est pas limité par la prise en charge des versions d'Isla
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Impossible de se connecter temporairement au service de vérification du compte Island ; cette vérification n'a pas abouti et le jeu continuera de s'exécuter. Veuillez réessayer une fois le réseau rétabli.</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>Voyageur, bienvenue sur le continent de Teyvat !</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>公告所属服务器</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>Événements</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>Jeu</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>Miliastra Wonderland</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>Aucune annonce disponible pour le moment.</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>Pointage quotidien · Aperçu des récompenses</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>Connectez-vous et sélectionnez un personnage pour voir votre progression.</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>Statut de pointage indisponible.</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>Recommandations de BWIKI</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>Compatibilité par type d’arme</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>Sélectionnez le serveur des annonces et de l’aperçu des récompenses hors connexion.</value>
+  </data>
 </root>

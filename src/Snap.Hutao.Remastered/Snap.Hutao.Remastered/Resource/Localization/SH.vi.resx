@@ -6217,4 +6217,43 @@ Khởi động thông thường không bị giới hạn bởi khả năng hỗ 
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Tạm thời không thể kết nối dịch vụ kiểm tra tài khoản Island, lần kiểm tra này chưa hoàn thành, game sẽ tiếp tục chạy. Vui lòng thử lại sau khi mạng được khôi phục.</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>Nhà lữ hành, chào mừng đến với lục địa Teyvat!</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>公告所属服务器</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>Sự kiện</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>Trò chơi</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>Xứ Sở Thần Tiên Miliastra</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>Hiện chưa có thông báo.</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>Thử lại</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>Điểm danh hằng ngày · Xem trước thưởng</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>Đăng nhập và chọn nhân vật để xem tiến độ.</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>Không thể tải trạng thái điểm danh.</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>Gợi ý từ BWIKI</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>Phù hợp theo loại vũ khí</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>Chọn máy chủ cho thông báo trò chơi và xem trước thưởng khi chưa đăng nhập.</value>
+  </data>
 </root>

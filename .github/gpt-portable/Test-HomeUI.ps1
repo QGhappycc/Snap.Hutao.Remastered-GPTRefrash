@@ -10,7 +10,7 @@ trap { Write-Output "::error::Home $Origin $Scenario line $($_.InvocationInfo.Sc
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
 $InstallRoot = (Resolve-Path -LiteralPath $InstallRoot).Path
 if (!$InstallRoot.StartsWith("$env:RUNNER_TEMP\", [StringComparison]::OrdinalIgnoreCase)) { throw 'Outside disposable work area' }
-$version = '0.2.10.261227'
+$version = '0.2.11.261227'
 if ((Get-Content "$InstallRoot\portable-version.txt" -Raw).Trim() -ne $version) { throw 'Unexpected portable version' }
 $exe = "$InstallRoot\App\Snap.Hutao.Remastered.exe"
 if ((Get-Item $exe).VersionInfo.ProductVersion -ne $version) { throw 'Unexpected executable version' }
@@ -18,7 +18,7 @@ if ((Get-Item $exe).VersionInfo.ProductVersion -ne $version) { throw 'Unexpected
 . "$PSScriptRoot/HomeTestProfile.ps1"
 $upgraded = $Origin -ne 'fresh'
 if ($upgraded) {
-    if ($Scenario -ne 'Default' -or $Origin -notmatch '^0\.(1\.3\.261225|2\.[4-9]\.261226)$' -or
+    if ($Scenario -ne 'Default' -or $Origin -notmatch '^0\.(1\.3\.261225|2\.[4-9]\.261226|2\.10\.261227)$' -or
         (Split-Path $InstallRoot -Leaf) -ne $Origin -or !(Test-Path "$InstallRoot\Snap.Hutao.Data\marker.txt")) {
         throw 'Not an isolated archived installation'
     }
@@ -54,6 +54,24 @@ if ($Scenario -notin 'Live','Offline') {
         banners = @(@{id=84; name='Wish sample'; version='7.3'; start_time=($now-60); end_time=($now+7200); characters=@(@{id=10000002; name='Ayaka'; rarity=5})})
         announcements = @(@{title='Forbidden notice'})
     } | ConvertTo-Json -Depth 9
+    # Exercise a shuffled official response with three categories and an ignored login alert.
+    $start = [DateTime]::UtcNow.AddDays(-1).ToString('yyyy-MM-dd HH:mm:ss')
+    $end = [DateTime]::UtcNow.AddDays(2).ToString('yyyy-MM-dd HH:mm:ss')
+    $rows = foreach ($pair in '26:Miliastra','2:Game','1:Event') {
+        $key, $label = $pair.Split(':')
+        @{ type_id=[int]$key; type_label=$label; list=@(@{ann_id=[int]$key; title="Official $label title"; subtitle="Official $label banner"; start_time=$start; end_time=$end; login_alert=1; banner='https://sdk-webstatic.mihoyo.com/upload/ann/2025/10/23/d030bb81196ef3fff410d9f9c4d6120d_5245917935282258365_transformed.jpg'}) }
+    }
+    $news = @{retcode=0; data=@{timezone=8; list=@($rows)}} | ConvertTo-Json -Depth 8
+    $body = @{retcode=0; data=@{list=@(@{ann_id=1; content='<p>Event details</p>'},@{ann_id=2; content='<p>Game details</p>'},@{ann_id=26; content='<p>Miliastra details</p>'})}} | ConvertTo-Json -Depth 8
+    [IO.File]::WriteAllText("$cache\news-List-cn_gf01-zh-cn.json", $news, $utf8)
+    [IO.File]::WriteAllText("$cache\news-Content-cn_gf01-zh-cn.json", $body, $utf8)
+    $today = [DateTime]::UtcNow.AddHours(8)
+    $month = $today.ToString('yyyyMM')
+    $awards = foreach ($i in 1..([DateTime]::DaysInMonth($today.Year, $today.Month))) {
+        @{ name="Public reward $i"; cnt=$i; icon='https://webstatic.mihoyo.com/upload/event/2020/09/29/01ba12730bd86c8858c1e2d86c7d150d_1448304511922419521.png' }
+    }
+    $preview = @{retcode=0; data=@{month=$today.Month; awards=@($awards)}} | ConvertTo-Json -Depth 6
+    [IO.File]::WriteAllText("$cache\rewards-cn-zh-cn-$month.json",$preview,$utf8)
     $items = @{}
     foreach ($n in -1,0,1) {
         $id = 10999010 + $n
@@ -70,7 +88,9 @@ if ($Scenario -notin 'Live','Offline') {
 }
 
 if ($Scenario -eq 'Cached') {
-    # Force a refresh attempt while retaining a usable fallback for both services.
+    # Force a refresh while retaining valid cached feeds.
+    Get-ChildItem $cache -Filter 'news-*.json' | ForEach-Object { $_.LastWriteTimeUtc = [DateTime]::UtcNow.AddHours(-2) }
+    Get-ChildItem $cache -Filter 'rewards-*.json' | ForEach-Object { $_.LastWriteTimeUtc = [DateTime]::UtcNow.AddHours(-13) }
     Get-ChildItem $cache -Filter 'schedule-*.json' | ForEach-Object { $_.LastWriteTimeUtc = [DateTime]::UtcNow.AddHours(-2) }
     Get-ChildItem $cache -Filter 'birthdays-*.json' | ForEach-Object { $_.LastWriteTimeUtc = [DateTime]::UtcNow.AddDays(-2) }
 }
@@ -118,8 +138,8 @@ try {
         $names = @($view.Names)
         $ids = @($view.Ids)
         $joined = $names -join '|'
-        if (($ids -contains 'HutaoAnnouncementControl') -or ($ids -contains 'GameAnnouncementPivot') -or ($ids -contains 'HomeRedeemCodes') -or $joined -match 'Forbidden notice|Expired sample|01/01 08:00 .*1970') {
-            throw 'Obsolete announcement, empty code button or expired activity is visible'
+        if (($ids -contains 'HutaoAnnouncementControl') -or ($ids -contains 'HomeSignInClaim') -or ($ids -contains 'HomeSignInResign') -or ($ids -contains 'HomeRedeemCodes') -or $joined -match 'Forbidden notice|Expired sample|01/01 08:00 .*1970') {
+            throw 'Unexpected tool notice, claim control, code button or expired activity is visible'
         }
         $observedNames = @($names | Where-Object { $_ -match 'sample|Home|Calendar|material|birthday' } | Select-Object -First 14)
         $markers = @($ids | Where-Object { $_ -match '^(Home|Calendar|Guide|Birthday|Exception)' } | Sort-Object -Unique | Select-Object -First 15)
@@ -135,16 +155,34 @@ try {
         $emptyDay = ($names -contains 'That day is not the birthday of any character') -or
             ($names -contains '当天没有角色过生日') -or ($names -contains '當天沒有角色過生日')
         $homeVisible = $days -eq 7 -and ($emptyDay -or ($ids -contains 'HomeBirthdayName'))
-        $lastScreen += " calendarDays=$days emptyDay=$emptyDay"
+        $welcome = ($ids -contains 'HomeGreeting') -or ($joined -match 'Welcome to Teyvat|欢迎来到提瓦特大陆|歡迎來到提瓦特大陸')
+        $guest = ($ids -contains 'HomeSignInGuest') -or ($ids -contains 'HomeSignInSummary') -or ($joined -match 'Reward preview|本月奖励预览|本月獎勵預覽')
+        $tabs = (($ids -contains 'HomeEventsTab') -and ($ids -contains 'HomeGameNewsTab') -and ($ids -contains 'HomeMiliastraTab')) -or
+            (($names -contains 'Event') -and ($names -contains 'Game') -and ($names -contains 'Miliastra')) -or
+            (($names -contains '活动公告') -and ($names -contains '游戏公告') -and ($names -contains '千星奇域'))
+        $banner = $joined -match 'Official Event (title|banner)'
+        if ($Scenario -eq 'Offline') {
+            $guest = ($ids -contains 'HomeSignInStatus') -and ($ids -contains 'HomeSignInRetry')
+            $tabs = $ids -contains 'HomeNewsRetry'
+        }
+        $lastScreen += " calendarDays=$days emptyDay=$emptyDay welcome=$welcome guest=$guest tabs=$tabs eventBanner=$banner"
+        $homeVisible = $homeVisible -and $welcome -and $guest -and $tabs -and ($banner -or $Scenario -in 'Live','Offline')
         if ($Scenario -eq 'Live') {
             $scheduleFile = Get-ChildItem -Path "$cache\schedule-*.json" | Select-Object -First 1
             $birthdayFile = Get-ChildItem -Path "$cache\birthdays-*.json" | Select-Object -First 1
-            if ($scheduleFile -and $birthdayFile) {
+            $newsFile = Get-ChildItem -Path "$cache\news-List-*.json" | Select-Object -First 1
+            $rewardFile = Get-ChildItem -Path "$cache\rewards-*.json" | Select-Object -First 1
+            if ($scheduleFile -and $birthdayFile -and $newsFile -and $rewardFile) {
+                $actual = Get-Content $newsFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+                $eventRows = @($actual.data.list | Where-Object { $_.type_id -eq 1 } | ForEach-Object { $_.list })
+                $matches = @($eventRows | Where-Object { $_.subtitle -and $joined.Contains($_.subtitle) })
+                $month = Get-Content $rewardFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+                $homeVisible = $homeVisible -and $matches.Count -gt 0 -and $month.data.awards.Count -ge 28
                 $response = Get-Content $scheduleFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
                 $records = Get-Content $birthdayFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
                 $visible = @(@($response.events) + @($response.banners) + @($response.challenges) | Where-Object { $_.name -and $joined.Contains($_.name) })
                 if ($visible.Count -gt 0 -and @($records.data.items.PSObject.Properties).Count -gt 0 -and $homeVisible) {
-                    Write-Output "::notice::Windows fetched both public feeds without a user and displayed $($visible.Count) matching names"
+                    Write-Output "::notice::Windows signed-out Home matched $($visible.Count) calendar entries and $($matches.Count) official event cards with $($month.data.awards.Count) public check-in days"
                     $ready = $true
                 }
             }
@@ -175,7 +213,7 @@ try {
             throw 'Upgraded Home did not use the existing profile or lost administrator preference'
         }
     }
-    Write-Output "::notice::Home $Origin $Scenario verified on $version with no announcement controls. $lastScreen"
+    Write-Output "::notice::Home $Origin $Scenario verified on $version with a welcome, check-in card, three game tabs and no tool notices. $lastScreen"
 } finally {
     if ($proc -and !$proc.HasExited) {
         $null = $proc.CloseMainWindow()

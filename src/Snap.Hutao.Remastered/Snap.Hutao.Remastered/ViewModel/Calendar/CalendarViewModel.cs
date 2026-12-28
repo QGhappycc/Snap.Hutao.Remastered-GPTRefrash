@@ -77,7 +77,7 @@ public sealed partial class CalendarViewModel : Abstraction.ViewModelSlim<Cultiv
         // Show the local week before starting any network I/O. Do not reset the
         // selection or rebuild the material lists when the public roster arrives.
         await taskContext.SwitchToBackgroundAsync();
-        List<PublicBirthday> online = await PublicCalendarClient.Shared
+        List<PublicBirthday> online = await PublicFeedClient.Shared
             .GetBirthdaysAsync(cultureOptions.LanguageCode, HutaoRuntime.LocalCacheDirectory, XamlApplicationLifetime.ShutdownToken)
             .ConfigureAwait(false);
         if (online.Count == 0 || XamlApplicationLifetime.Exiting)

@@ -6219,4 +6219,43 @@
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Временно не удаётся подключиться к службе проверки учётной записи Island, проверка не завершена, игра продолжит работу. Повторите попытку после восстановления сети.</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>Добро пожаловать в Тейват, Путешественник!</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>公告所属服务器</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>События</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>Игра</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>Астральный предел</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>Сейчас нет доступных объявлений.</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>Ежедневные отметки · Награды месяца</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>Войдите и выберите персонажа, чтобы увидеть свой прогресс.</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>Статус отметок недоступен.</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>Рекомендации BWIKI</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>Совместимость по типу оружия</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>Выберите сервер для объявлений и просмотра наград до входа в аккаунт.</value>
+  </data>
 </root>

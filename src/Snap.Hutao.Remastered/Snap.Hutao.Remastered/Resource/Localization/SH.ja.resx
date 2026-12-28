@@ -6217,4 +6217,43 @@
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>一時的に Island アカウント確認サービスに接続できないため、今回のチェックは完了しませんでした。ゲームは引き続き実行されます。ネットワークが復旧してから再試行してください。</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>旅人、テイワットへようこそ！</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>お知らせのサーバー</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>イベント情報</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>ゲーム情報</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>星々の幻境</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>現在表示できるお知らせはありません。</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>毎日チェックイン · 今月の報酬一覧</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>ログインしてキャラクターを選ぶと進捗を確認できます。</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>チェックイン状況を取得できません。</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>BWIKI のおすすめ</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>武器種に基づく装備候補</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>お知らせと未ログイン時のチェックイン報酬を表示するサーバーを選択します。</value>
+  </data>
 </root>

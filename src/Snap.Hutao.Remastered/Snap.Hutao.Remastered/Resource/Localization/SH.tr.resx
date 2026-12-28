@@ -6217,4 +6217,43 @@ Normal başlatma Island sürüm desteğiyle sınırlı değildir; Island gelişt
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Island hesap denetim hizmetine geçici olarak bağlanılamıyor, bu denetim tamamlanmadı; oyun çalışmaya devam edecek. Lütfen ağ bağlantısı geri geldiğinde tekrar deneyin.</value>
   </data>
+  <data name="ViewPageHomeGreetingTextDefault" xml:space="preserve">
+    <value>Gezgin, Teyvat kıtasına hoş geldin!</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionHeader" xml:space="preserve">
+    <value>Duyuru Oyun Sunucusu Kaynağı</value>
+  </data>
+  <data name="ViewPageHomeEvents" xml:space="preserve">
+    <value>Etkinlikler</value>
+  </data>
+  <data name="ViewPageHomeGameNews" xml:space="preserve">
+    <value>Oyun</value>
+  </data>
+  <data name="ViewPageHomeMiliastra" xml:space="preserve">
+    <value>Miliastra Harikalar Diyarı</value>
+  </data>
+  <data name="ViewPageHomeNewsUnavailable" xml:space="preserve">
+    <value>Şu anda duyuru yok.</value>
+  </data>
+  <data name="ViewPageHomeReload" xml:space="preserve">
+    <value>Tekrar dene</value>
+  </data>
+  <data name="ViewCardSignInPreview" xml:space="preserve">
+    <value>Günlük giriş · Ödül ön izlemesi</value>
+  </data>
+  <data name="ViewCardSignInGuest" xml:space="preserve">
+    <value>İlerlemeni görmek için oturum aç ve bir karakter seç.</value>
+  </data>
+  <data name="ViewCardSignInUnavailable" xml:space="preserve">
+    <value>Giriş durumu alınamadı.</value>
+  </data>
+  <data name="ViewWikiRecommendations" xml:space="preserve">
+    <value>BWIKI önerileri</value>
+  </data>
+  <data name="ViewWikiCompatible" xml:space="preserve">
+    <value>Silah türüne göre uyumlu</value>
+  </data>
+  <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
+    <value>Duyurular ve oturum açmadan önceki ödül ön izlemesi için sunucuyu seç.</value>
+  </data>
 </root>
