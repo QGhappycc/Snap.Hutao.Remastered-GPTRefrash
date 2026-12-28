@@ -2,6 +2,7 @@
 // Licensed under the MIT license.
 
 using Snap.Hutao.Remastered.Web;
+using Snap.Hutao.Remastered.Web.Endpoint.Hutao;
 using System.Net;
 using System.Net.Http;
 
@@ -27,6 +28,26 @@ public sealed partial class ServerDomainRedirectHandler : DelegatingHandler
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (PublicServiceRoutes.Retired(request.RequestUri))
+        {
+            return Gone(request);
+        }
+
+        if (PublicServiceRoutes.IsPublicOrigin(request.RequestUri))
+        {
+            // Public content cannot receive session headers, bodies or non-GET requests.
+            if (request.Method != HttpMethod.Get || request.Content is not null ||
+                request.Headers.Authorization is not null || request.Headers.Contains("Cookie") ||
+                request.Headers.Contains("x-hutao-island-identifier"))
+            {
+                return Gone(request);
+            }
+
+            // These resources have direct HTTPS URLs. Do not follow arbitrary redirects.
+            return await base.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        }
+
         HttpResponseMessage response = await base.SendAsync(request, cancellationToken).ConfigureAwait(false);
 
         int redirectCount = 0;
@@ -40,6 +61,12 @@ public sealed partial class ServerDomainRedirectHandler : DelegatingHandler
 
             // Rewrite domain if needed (backup ↔ primary)
             Uri target = RewriteDomainIfNeeded(location);
+
+            if (PublicServiceRoutes.Retired(target) || PublicServiceRoutes.IsPublicOrigin(target))
+            {
+                response.Dispose();
+                return Gone(request);
+            }
 
             response.Dispose();
 
@@ -57,6 +84,11 @@ public sealed partial class ServerDomainRedirectHandler : DelegatingHandler
         }
 
         return response;
+    }
+
+    private static HttpResponseMessage Gone(HttpRequestMessage request)
+    {
+        return new(HttpStatusCode.Gone) { RequestMessage = request };
     }
 
     private static bool IsRedirectStatusCode(HttpStatusCode statusCode)

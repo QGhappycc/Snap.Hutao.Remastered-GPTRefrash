@@ -3912,10 +3912,10 @@ Space Available: {2}</value>
     <value>Settings</value>
   </data>
   <data name="ViewSpiralAbyssAvatarAppearanceRankDescription" xml:space="preserve">
-    <value>Character Appearance Rate = Character Appearance in this Floor (only count for 1 if repeated) / Total Number of Abyss Record of this Floor</value>
+    <value>Appearance = records using this character on this floor ÷ all records for this floor</value>
   </data>
   <data name="ViewSpiralAbyssAvatarUsageRankDescription" xml:space="preserve">
-    <value>Character Usage Rate = Character Appearance in this Floor (only count for 1 if repeated) / Number of Player who Own this Character</value>
+    <value>Usage = records using this character on this floor ÷ records owning them on this floor</value>
   </data>
   <data name="ViewSpiralAbyssBattleTimes" xml:space="preserve">
     <value>Battles Fought</value>
@@ -5005,10 +5005,10 @@ Space Available: {2}</value>
     <value>Select primary or backup server domain. Will auto-switch to backup when SSL connection fails on the primary domain.</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>Primary (snaphutaorp.org)</value>
+    <value>Primary</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>Backup (snap.hutaorp.org)</value>
+    <value>Backup</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>Fatui</value>
@@ -6333,5 +6333,56 @@ Ordinary launch does not require Island support. Compatibility is checked separa
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>Choose the server for game notices and the signed-out check-in preview.</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>Public statistics</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>Refresh statistics</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>Cached</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>Small sample</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>No public samples for this period</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>Data unavailable. Try again later.</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>Some details are unavailable</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>Sample size {0}</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>Floors with records {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>{0} wishes counted</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>Local record · Character appearances</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>Data sources and service status</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>Check public sources, update options and legacy service availability.</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>Legacy Hutao Cloud is unavailable</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>Passport, cloud wish backups and battle uploads are unavailable. MiYouShe and HoYoLAB accounts still work. Export a UIGF file from Wish History to back up your local records.</value>
   </data>
 </root>

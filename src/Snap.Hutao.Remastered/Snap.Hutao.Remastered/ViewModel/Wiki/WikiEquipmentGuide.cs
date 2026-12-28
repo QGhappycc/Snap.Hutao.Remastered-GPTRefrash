@@ -14,7 +14,7 @@ using System.Collections.Immutable;
 namespace Snap.Hutao.Remastered.ViewModel.Wiki;
 
 // This state belongs to the open view, never to the shared metadata objects.
-[WinRT.GeneratedBindableCustomProperty([nameof(Header), nameof(Source), nameof(IsGuide)], [])]
+[WinRT.GeneratedBindableCustomProperty([nameof(Header), nameof(Source), nameof(IsGuide), nameof(Pairings)], [])]
 public sealed partial class WikiEquipmentGuide : ObservableObject
 {
     private CancellationTokenSource? pending;
@@ -31,12 +31,16 @@ public sealed partial class WikiEquipmentGuide : ObservableObject
     [ObservableProperty]
     public partial bool IsGuide { get; set; }
 
+    [ObservableProperty]
+    public partial string? Pairings { get; set; }
+
     internal void Show(HutaoSpiralAbyssStatisticsMetadataContext? context, Avatar? avatar, Weapon? weapon,
         bool chinese, ITaskContext dispatcher, CancellationToken token)
     {
         Cancel();
         Header = SH.ViewWikiCompatible;
         Source = null;
+        Pairings = null;
         IsGuide = false;
         if (context is null || (avatar is null && weapon is null))
         {
@@ -62,6 +66,56 @@ public sealed partial class WikiEquipmentGuide : ObservableObject
         pending = null;
     }
 
+    private async Task DisplayPairingsAsync(PublicFeedClient client, string cache,
+        HutaoSpiralAbyssStatisticsMetadataContext context, Avatar? avatar, Weapon? weapon, uint id, ITaskContext dispatcher, CancellationToken token)
+    {
+        try
+        {
+            PairingSample? sample = await client.GetPairingsAsync(avatar is not null, cache, token).ConfigureAwait(false);
+            if (sample is null || sample.Entries.Find(row => row.Id == id) is not { } row)
+            {
+                return;
+            }
+
+            List<string> names = [];
+            foreach ((uint key, double rate) in row.Weapons.OrderByDescending(item => item.Value))
+            {
+                if (avatar is not null && context.IdWeaponMap.TryGetValue(key, out var equip) &&
+                    equip.WeaponType == avatar.Weapon && rate > 0)
+                {
+                    names.Add(equip.Name);
+                    if (names.Count == 2)
+                    {
+                        break;
+                    }
+                }
+            }
+
+            foreach ((uint key, double rate) in row.Avatars.OrderByDescending(item => item.Value))
+            {
+                if (key != id && rate > 0 && context.IdAvatarMap.TryGetValue(key, out var teammate) &&
+                    (weapon is null || teammate.Weapon == weapon.WeaponType))
+                {
+                    names.Add(teammate.Name);
+                    if (names.Count == 6)
+                    {
+                        break;
+                    }
+                }
+            }
+
+            await dispatcher.SwitchToMainThreadAsync();
+            if (!token.IsCancellationRequested && !XamlApplicationLifetime.Exiting && names.Count > 0)
+            {
+                Pairings = $"Hutao Extended · {SH.ViewSpiralAbyssHeader} #{sample.Info.Season} · {SH.FormatViewStatsSamples(sample.Info.Total)} · {string.Join(" / ", names)}";
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            // Selection changed during this optional lookup.
+        }
+    }
+
     private async Task LoadAsync(HutaoSpiralAbyssStatisticsMetadataContext context, Avatar? avatar, Weapon? weapon,
         bool chinese, ITaskContext dispatcher, CancellationToken token)
     {
@@ -73,6 +127,7 @@ public sealed partial class WikiEquipmentGuide : ObservableObject
             PublicFeedClient client = PublicFeedClient.Shared;
             bool character = avatar is not null;
             uint id = character ? (uint)avatar!.Id : (uint)weapon!.Id;
+            DisplayPairingsAsync(client, cache, context, avatar, weapon, id, dispatcher, token).SafeForget();
             Dictionary<uint, string> names = [];
             if (!chinese)
             {

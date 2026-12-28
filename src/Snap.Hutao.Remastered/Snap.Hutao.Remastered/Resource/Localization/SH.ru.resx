@@ -4938,10 +4938,10 @@
     <value>Выберите основной или резервный домен. При сбое основного домена из-за проблем с SSL-подключением будет автоматически использован резервный</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>Основной домен (snaphutaorp.org)</value>
+    <value>Основной домен</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>Резервный домен (hutaorp.org)</value>
+    <value>Резервный домен</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>Фатуи</value>
@@ -6257,5 +6257,56 @@
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>Выберите сервер для объявлений и просмотра наград до входа в аккаунт.</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>Общая статистика</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>Текущий</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>Предыдущий</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>Из кэша</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>Малая выборка</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>Нет общедоступных данных за этот период</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>Данные недоступны. Повторите попытку позже.</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>Некоторые сведения отсутствуют</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>Размер выборки {0}</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>Этажи с записями {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>Учтено молитв {0}</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>Личная запись · Выходы персонажей</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>Источники данных и состояние служб</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>Проверьте открытые источники, обновления и доступность старых служб.</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>Старое облако Hutao недоступно</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>Паспорт, облачные копии молитв и загрузка боёв недоступны. MiYouShe и HoYoLAB работают. Экспортируйте историю молитв в файл UIGF для резервного копирования.</value>
   </data>
 </root>

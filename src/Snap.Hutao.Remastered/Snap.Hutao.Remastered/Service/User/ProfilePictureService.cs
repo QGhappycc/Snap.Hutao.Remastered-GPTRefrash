@@ -59,7 +59,6 @@ public sealed partial class ProfilePictureService : IProfilePictureService
             EnkaClient enkaClient = scope.ServiceProvider.GetRequiredService<EnkaClient>();
 
             enkaResponse =
-                await enkaClient.GetForwardPlayerInfoAsync(userGameRole, token).ConfigureAwait(false) ??
                 await enkaClient.GetPlayerInfoAsync(userGameRole, token).ConfigureAwait(false);
         }
 

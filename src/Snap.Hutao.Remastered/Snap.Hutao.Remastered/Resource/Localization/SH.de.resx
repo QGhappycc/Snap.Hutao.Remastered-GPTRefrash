@@ -4932,10 +4932,10 @@ Verfügbarer Speicherplatz: {2}</value>
     <value>Wählen Sie die primäre oder die Backup-Domain. Bei SSL-Verbindungsfehlern wird automatisch zur Backup-Domain gewechselt</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>Primäre Domain (snaphutaorp.org)</value>
+    <value>Primäre Domain</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>Backup-Domain (hutaorp.org)</value>
+    <value>Backup-Domain</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>Fatui</value>
@@ -6251,5 +6251,56 @@ Der normale Start ist nicht durch die Island-Versionsunterstützung eingeschrän
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>Wähle den Server für Spielankündigungen und die Belohnungsvorschau ohne Anmeldung.</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>Öffentliche Statistik</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>Aktuell</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>Vorherige</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>Zwischenspeicher</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>Kleine Stichprobe</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>Keine öffentlichen Daten für diesen Zeitraum</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>Daten nicht verfügbar. Bitte später erneut versuchen.</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>Einige Details fehlen</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>Stichprobe {0}</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>Erfasste Ebenen {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>{0} Gebete erfasst</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>Lokaler Bericht · Figureneinsätze</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>Datenquellen und Dienststatus</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>Öffentliche Quellen, Updates und Verfügbarkeit älterer Dienste ansehen.</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>Alte Hutao Cloud nicht verfügbar</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>Pass, Cloud-Sicherung von Gebeten und Kampf-Uploads sind nicht verfügbar. MiYouShe und HoYoLAB funktionieren weiterhin. Exportiere deinen Gebetsverlauf als UIGF-Datei zur Sicherung.</value>
   </data>
 </root>

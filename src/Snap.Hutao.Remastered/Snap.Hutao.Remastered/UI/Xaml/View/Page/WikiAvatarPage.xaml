@@ -707,6 +707,12 @@
                                                                 NavigateUri="https://creativecommons.org/licenses/by-nc-sa/4.0/"
                                                                 Visibility="{x:Bind ViewModel.EquipmentGuide.IsGuide, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}"/>
                                                         </StackPanel>
+                                                        <TextBlock
+                                                            AutomationProperties.AutomationId="WikiAvatarAbyss"
+                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                            Text="{x:Bind ViewModel.EquipmentGuide.Pairings, Mode=OneWay}"
+                                                            TextWrapping="Wrap"
+                                                            Visibility="{x:Bind ViewModel.EquipmentGuide.Pairings, Converter={StaticResource EmptyObjectToVisibilityConverter}, Mode=OneWay}"/>
                                                         <ItemsControl
                                                             ItemTemplate="{StaticResource WikiEquipmentTemplate}"
                                                             ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(ViewModel.EquipmentGuide.Items, ViewModel.EquipmentGuide.Items.IsDefaultOrEmpty), Mode=OneWay}">
@@ -813,7 +819,7 @@
                                                                     <shuxci:CachedImage
                                                                         Grid.RowSpan="2"
                                                                         Grid.Column="0"
-                                                                        Source="https://api.snaphutaorp.org/static/raw/AvatarIconCircle/UI_AvatarIcon_71045_Circle.png"
+                                                                        Source="https://static-hutao.dakang233.com/static/raw/AvatarIconCircle/UI_AvatarIcon_71045_Circle.png"
                                                                         Stretch="Uniform"/>
                                                                 </Grid>
                                                             </Grid>

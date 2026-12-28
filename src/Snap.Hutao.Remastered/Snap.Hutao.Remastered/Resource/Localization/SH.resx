@@ -4147,10 +4147,10 @@
     <value>设置</value>
   </data>
   <data name="ViewSpiralAbyssAvatarAppearanceRankDescription" xml:space="preserve">
-    <value>角色出场率 = 本层上阵该角色次数（层内重复出现只记一次）/ 深渊记录总数</value>
+    <value>出场率 = 在该层使用过角色的记录数 ÷ 该层总记录数</value>
   </data>
   <data name="ViewSpiralAbyssAvatarUsageRankDescription" xml:space="preserve">
-    <value>角色使用率 = 本层上阵该角色次数（层内重复出现只记一次）/ 持有该角色的深渊记录总数</value>
+    <value>使用率 = 在该层使用过角色的记录数 ÷ 该层持有角色的记录数</value>
   </data>
   <data name="ViewSpiralAbyssBattleTimes" xml:space="preserve">
     <value>战斗次数</value>
@@ -5246,10 +5246,10 @@
     <value>选择主域名或备用域名。主域名因 SSL 连接问题失败时将自动切换到备用域名</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>主域名 (snaphutaorp.org)</value>
+    <value>主域名</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>备用域名 (hutaorp.org)</value>
+    <value>备用域名</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>愚人众</value>
@@ -6718,5 +6718,56 @@
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>选择游戏公告和未登录时签到奖励预览所属的服务器。</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>公开统计</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>本期</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>上期</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>刷新统计</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>缓存</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>样本较少，仅供参考</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>暂无公开样本</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>暂时无法获取数据，请稍后重试</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>部分项目暂无明细</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>样本 {0} 份</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>有记录的楼层 {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>统计了 {0} 次祈愿</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>本机战绩 · 角色出场次数</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>数据来源与服务状态</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>查看公开数据源、更新方式和旧版服务的可用情况。</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>旧版胡桃云服务不可用</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>通行证、云端祈愿备份和战绩上传暂不可用。米游社和 HoYoLAB 账号仍可使用。请在祈愿记录页导出 UIGF 文件备份本机记录。</value>
   </data>
 </root>

@@ -4936,10 +4936,10 @@ Ruang Tersedia: {2}</value>
     <value>Pilih domain utama atau domain cadangan. Jika domain utama gagal karena masalah koneksi SSL, akan otomatis beralih ke domain cadangan.</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>Domain utama (snaphutaorp.org)</value>
+    <value>Domain utama</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>Domain cadangan (hutaorp.org)</value>
+    <value>Domain cadangan</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>Fatui</value>
@@ -6255,5 +6255,56 @@ Peluncuran biasa tidak dibatasi oleh dukungan versi Island; kompatibilitas akan 
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>Pilih server untuk pengumuman dan pratinjau hadiah saat belum masuk.</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>Statistik publik</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>Saat ini</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>Sebelumnya</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>Perbarui</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>Tembolok</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>Sampel kecil</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>Belum ada sampel publik untuk periode ini</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>Data tidak tersedia. Coba lagi nanti.</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>Sebagian detail belum tersedia</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>Jumlah sampel {0}</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>Lantai tercatat {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>{0} permohonan dihitung</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>Catatan lokal · Jumlah penampilan karakter</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>Sumber data dan status layanan</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>Lihat sumber publik, pembaruan, dan ketersediaan layanan lama.</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>Hutao Cloud lama tidak tersedia</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>Paspor, cadangan permohonan di cloud, dan unggahan pertempuran tidak tersedia. MiYouShe dan HoYoLAB tetap berfungsi. Ekspor riwayat permohonan sebagai berkas UIGF untuk membuat cadangan.</value>
   </data>
 </root>

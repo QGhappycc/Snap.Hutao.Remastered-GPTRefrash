@@ -13,7 +13,7 @@ namespace Snap.Hutao.Remastered.ViewModel.Wiki;
 [Service(ServiceLifetime.Scoped)]
 public sealed partial class WikiAvatarStrategyComponent
 {
-    private readonly IAvatarStrategyRepository strategies;
+    private readonly IAvatarStrategyService strategies;
     private readonly CultureOptions cultureOptions;
 
     [GeneratedConstructor]
@@ -45,8 +45,7 @@ public sealed partial class WikiAvatarStrategyComponent
             return;
         }
 
-        // Preserve known guide IDs without contacting the retired strategy service.
-        AvatarStrategy? strategy = strategies.GetStrategyByAvatarId(avatar.Id);
+        AvatarStrategy? strategy = await strategies.GetStrategyByAvatarId(avatar.Id);
         Uri targetUri = strategy is { ChineseStrategyId: > 0 }
             ? strategy.ChineseStrategyUrl
             : new Uri($"https://www.miyoushe.com/ys/search?keyword={Uri.EscapeDataString(avatar.Name)}");
@@ -63,8 +62,7 @@ public sealed partial class WikiAvatarStrategyComponent
             return;
         }
 
-        // Preserve known guide IDs without contacting the retired strategy service.
-        AvatarStrategy? strategy = strategies.GetStrategyByAvatarId(avatar.Id);
+        AvatarStrategy? strategy = await strategies.GetStrategyByAvatarId(avatar.Id);
         Uri targetUri = strategy is { OverseaStrategyId: > 0 }
             ? strategy.OverseaStrategyUrl
             : new Uri($"https://www.hoyolab.com/search?keyword={Uri.EscapeDataString(avatar.Name)}");

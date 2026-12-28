@@ -4936,10 +4936,10 @@ Kullanılabilir Alan: {2}</value>
     <value>Ana alan adını veya yedek alan adını seçin. Ana alan adı SSL bağlantı sorunu nedeniyle başarısız olursa otomatik olarak yedek alan adına geçer</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>Ana Alan Adı (snaphutaorp.org)</value>
+    <value>Ana Alan Adı</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>Yedek Alan Adı (hutaorp.org)</value>
+    <value>Yedek Alan Adı</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>Fatui</value>
@@ -6255,5 +6255,56 @@ Normal başlatma Island sürüm desteğiyle sınırlı değildir; Island gelişt
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>Duyurular ve oturum açmadan önceki ödül ön izlemesi için sunucuyu seç.</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>Genel istatistikler</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>Güncel</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>Önbellek</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>Küçük örneklem</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>Bu dönem için herkese açık örnek yok</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>Veri alınamadı. Daha sonra tekrar dene.</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>Bazı ayrıntılar eksik</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>Örneklem büyüklüğü {0}</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>Kayıtlı katlar {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>{0} dilek sayıldı</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>Yerel kayıt · Karakter katılımları</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>Veri kaynakları ve hizmet durumu</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>Açık kaynakları, güncellemeleri ve eski hizmetlerin durumunu incele.</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>Eski Hutao Bulut kullanılamıyor</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>Pasaport, bulutta dilek yedekleme ve savaş yükleme kullanılamıyor. MiYouShe ve HoYoLAB çalışmaya devam ediyor. Yedeklemek için dilek geçmişini UIGF dosyası olarak dışa aktar.</value>
   </data>
 </root>

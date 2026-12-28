@@ -4932,10 +4932,10 @@ Espacio disponible: {2}</value>
     <value>Selecciona el dominio principal o de respaldo. Si el dominio principal falla por problemas de conexión SSL, se cambiará automáticamente al de respaldo</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>Dominio principal (snaphutaorp.org)</value>
+    <value>Dominio principal</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>Dominio de respaldo (hutaorp.org)</value>
+    <value>Dominio de respaldo</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>Fatui</value>
@@ -6251,5 +6251,56 @@ El inicio normal no está limitado por la compatibilidad de versión de Island; 
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>Elige el servidor de los avisos y de la vista previa de recompensas sin iniciar sesión.</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>Estadísticas públicas</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>Actual</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>En caché</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>Muestra pequeña</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>Sin muestras públicas para este período</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>Datos no disponibles. Vuelve a intentarlo más tarde.</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>Faltan algunos detalles</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>Muestra de {0}</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>Pisos con registros {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>{0} deseos registrados</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>Registro local · Apariciones de personajes</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>Fuentes y estado de los servicios</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>Consulta las fuentes públicas, las actualizaciones y los servicios anteriores.</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>La antigua nube de Hutao no está disponible</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>El pasaporte, las copias en la nube y la subida de combates no están disponibles. MiYouShe y HoYoLAB siguen funcionando. Exporta tu historial de deseos como archivo UIGF para guardarlo.</value>
   </data>
 </root>

@@ -4932,10 +4932,10 @@ Spazio disponibile: {2}</value>
     <value>Scegli il dominio primario o quello di backup. Se il dominio primario fallisce a causa di problemi di connessione SSL, verrà automaticamente passato al dominio di backup</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>Dominio primario (snaphutaorp.org)</value>
+    <value>Dominio primario</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>Dominio di backup (hutaorp.org)</value>
+    <value>Dominio di backup</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>Fatui</value>
@@ -6251,5 +6251,56 @@ L'avvio normale non è soggetto ai limiti di supporto della versione di Island; 
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>Scegli il server per gli annunci e l’anteprima delle ricompense senza accesso.</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>Statistiche pubbliche</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>Attuale</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>Precedente</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>Aggiorna</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>In cache</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>Campione ridotto</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>Nessun campione pubblico per questo periodo</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>Dati non disponibili. Riprova più tardi.</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>Alcuni dettagli non sono disponibili</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>Campione di {0}</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>Piani registrati {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>{0} desideri conteggiati</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>Registro locale · Presenze dei personaggi</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>Fonti e stato dei servizi</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>Consulta le fonti pubbliche, gli aggiornamenti e la disponibilità dei servizi precedenti.</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>Il vecchio cloud Hutao non è disponibile</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>Passaporto, backup dei desideri nel cloud e caricamento delle battaglie non sono disponibili. MiYouShe e HoYoLAB funzionano ancora. Esporta la cronologia dei desideri in un file UIGF per salvarla.</value>
   </data>
 </root>

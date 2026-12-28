@@ -4932,10 +4932,10 @@ Espace disponible : {2}</value>
     <value>Sélectionnez le domaine principal ou le domaine de secours. Bascule automatiquement vers le domaine de secours en cas d'échec du domaine principal dû à des problèmes de connexion SSL</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>Domaine principal (snaphutaorp.org)</value>
+    <value>Domaine principal</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>Domaine de secours (hutaorp.org)</value>
+    <value>Domaine de secours</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>Fatui</value>
@@ -6251,5 +6251,56 @@ Le lancement normal n'est pas limité par la prise en charge des versions d'Isla
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>Sélectionnez le serveur des annonces et de l’aperçu des récompenses hors connexion.</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>Statistiques publiques</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>Actuelle</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>Précédente</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>En cache</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>Échantillon limité</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>Aucune donnée publique pour cette période</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>Données indisponibles. Réessayez plus tard.</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>Certains détails manquent</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>Échantillon de {0}</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>Étages enregistrés {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>{0} vœux comptés</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>Historique local · Apparitions des personnages</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>Sources et état des services</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>Consultez les sources publiques, les mises à jour et la disponibilité des anciens services.</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>Ancien cloud Hutao indisponible</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>Le passeport, la sauvegarde des vœux en ligne et le transfert des combats sont indisponibles. MiYouShe et HoYoLAB fonctionnent toujours. Exportez votre historique des vœux en fichier UIGF pour le sauvegarder.</value>
   </data>
 </root>

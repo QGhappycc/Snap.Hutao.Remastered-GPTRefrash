@@ -1,4 +1,4 @@
-Snap Hutao Remastered · GPTRefrash 0.2.11.261227
+Snap Hutao Remastered · GPTRefrash 0.2.12.261228
 Windows x64 portable edition
 English / 简体中文
 
@@ -20,6 +20,11 @@ Without a selected character, Daily Check-in previews the official monthly rewar
 Character and weapon pages show locally compatible items first. After a short pause, the app reads the selected public guide and team links from the Genshin Impact BWIKI community (https://wiki.biligame.com/ys/). The names are matched to local metadata and grouped by category. Follow BWIKI on the card for the original guide and its contributors (CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/). Suggestions are not player usage rates. If the wiki is unavailable, the local list or recent cached data remains available.
 The calendar uses Ennead (api.ennead.cc) for events, challenges and wishes. Times follow the Asia schedule (UTC+8) and can differ on other servers. This public feed has no personal progress. Turn on previews in Home settings to include events without dates.
 The weekly card shows local birthdays and materials first. Yatta (gi.yatta.moe) supplies birthday corrections and new names. Yatta also maps game IDs to Chinese wiki names in other locales. Public requests omit your UID and cookies. The official news query uses a fixed placeholder. When offline, recent cached schedules can be used for up to a day. Expired events stay hidden.
+
+Public statistics and cloud services
+The Abyss and Theater tabs show voluntary Hutao Extended samples by period. Check the sample count before interpreting any rate. Refresh checks the service again. A cached report is labeled and expires after 48 hours. Local appearances use only the battle record selected on your PC. Wish statistics can also be empty. No automatic uploads or account migration occur.
+The original Hutao Passport, remote wish backups and record uploads are unavailable. Export your wish history to UIGF. Do not send passwords, cookies, UID, database files or private logs to Discussions.
+https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.12.261228/docs/SERVICES.md
 
 Frame rate
 Open Game Launcher → Frame rate and enable Unlock frame rate before starting the game. Injection Options can remain off. Both switches start off on a fresh profile. Existing profiles and presets keep the previously effective FPS setting. Changing one switch leaves the other alone.
@@ -59,6 +64,11 @@ https://github.com/34736384/genshin-fps-unlock/releases/tag/v3.6.1
 角色和武器资料页先按本地武器类型显示可装备组合。停留片刻后，程序从哔哩哔哩原神 Wiki 社区（https://wiki.biligame.com/ys/）读取当前攻略的搭配与队友信息，匹配本地名称和图标后分类展示。点击卡片中的 BWIKI 可查原文和作者。攻略采用 CC BY-NC-SA 4.0 许可（https://creativecommons.org/licenses/by-nc-sa/4.0/）。搭配推荐不代表玩家使用率。网络不可用时会保留本地匹配结果或近期缓存。
 活动、挑战和祈愿日程来自 Ennead（api.ennead.cc），按亚洲服时间（UTC+8）显示。其他服务器的开放时间可能不同。公开日历不包含个人挑战进度。需要查看未公布日期的活动时，可在首页设置中打开预告。
 每周日历先显示本地生日和材料，再通过 Yatta（gi.yatta.moe）补充、校正角色生日。其他语言还会通过 Yatta 把游戏条目 ID 对应到中文 Wiki 名称。以上公开请求不发送个人游戏 UID 或登录 Cookie，官方公告查询使用固定占位值。离线时最多使用一天内的日程缓存，已过期的活动自动隐藏。
+
+公开统计与云服务
+深境螺旋和幻想真境剧诗按期展示胡桃延续版用户自愿提交的样本。解读比例前请先看样本量。使用「刷新统计」可重新查询。缓存会标注来源，最多保留 48 小时供读取。本机出场次数来自本机所选战绩。祈愿统计也可能暂时没有样本。程序不会自动上传记录或迁移账号。
+旧版胡桃通行证、祈愿云备份和战绩上传不可用。请导出 UIGF 文件备份祈愿记录。切勿在讨论区发布密码、Cookie、UID、数据库或私人日志。
+https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.12.261228/docs/SERVICES.md
 
 独立帧率解锁
 在「启动游戏 → 帧率解锁」开启独立帧率解锁，再启动游戏。无需打开「注入」总开关。全新配置默认关闭两个开关。升级后，旧配置和预设沿用原先实际生效的帧率状态。此后两个开关各自保存，互不影响。

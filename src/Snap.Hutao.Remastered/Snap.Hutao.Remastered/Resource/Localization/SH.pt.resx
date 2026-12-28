@@ -4932,10 +4932,10 @@ Espaço disponível: {2}</value>
     <value>Selecione o domínio principal ou de backup. O domínio principal alternará automaticamente para o backup se falhar devido a problemas de conexão SSL.</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>Domínio principal (snaphutaorp.org)</value>
+    <value>Domínio principal</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>Domínio de backup (hutaorp.org)</value>
+    <value>Domínio de backup</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>Fatui</value>
@@ -6251,5 +6251,56 @@ A inicialização normal não é limitada pelo suporte de versão do Island; a c
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>Escolha o servidor dos avisos e da prévia das recompensas antes de entrar.</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>Estatísticas públicas</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>Atual</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>Atualizar</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>Em cache</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>Amostra pequena</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>Sem amostras públicas neste período</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>Dados indisponíveis. Tente novamente mais tarde.</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>Alguns detalhes estão indisponíveis</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>Amostra de {0}</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>Pisos com registros {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>{0} orações contabilizadas</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>Registro local · Participações de personagens</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>Fontes de dados e estado dos serviços</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>Consulte as fontes públicas, as atualizações e os serviços antigos.</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>A antiga nuvem Hutao está indisponível</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>Passaporte, cópia das orações na nuvem e envio de batalhas estão indisponíveis. MiYouShe e HoYoLAB continuam funcionando. Exporte seu histórico de orações para um arquivo UIGF como cópia de segurança.</value>
   </data>
 </root>

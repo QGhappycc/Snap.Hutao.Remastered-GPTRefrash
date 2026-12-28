@@ -3844,10 +3844,10 @@
     <value>設定</value>
   </data>
   <data name="ViewSpiralAbyssAvatarAppearanceRankDescription" xml:space="preserve">
-    <value>角色出場率 = 本層上陣該角色次數（層內重複出現只記一次）/ 深淵記錄總數</value>
+    <value>出場率 = 在該層使用過角色的紀錄數 ÷ 該層總紀錄數</value>
   </data>
   <data name="ViewSpiralAbyssAvatarUsageRankDescription" xml:space="preserve">
-    <value>角色使用率 = 本層上陣該角色次數（層內重複出現只記一次）/ 持有該角色的深淵記錄總數</value>
+    <value>使用率 = 在該層使用過角色的紀錄數 ÷ 該層持有角色的紀錄數</value>
   </data>
   <data name="ViewSpiralAbyssBattleTimes" xml:space="preserve">
     <value>戰鬥次數</value>
@@ -4937,10 +4937,10 @@
     <value>選擇主網域或備用網域。主網域因 SSL 連線問題失敗時將自動切換到備用網域</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>主網域 (snaphutaorp.org)</value>
+    <value>主網域</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>備用網域 (snap.hutaorp.org)</value>
+    <value>備用網域</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>愚人眾</value>
@@ -6256,5 +6256,56 @@
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>選擇遊戲公告及未登入時簽到獎勵預覽所屬的伺服器。</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>公開統計</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>本期</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>上期</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>快取</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>樣本較少，僅供參考</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>此期暫無公開樣本</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>暫時無法取得資料，請稍後再試</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>部分項目暫無明細</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>樣本 {0} 份</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>有紀錄的樓層 {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>統計了 {0} 次祈願</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>本機戰績 · 角色出場次數</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>資料來源與服務狀態</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>查看公開資料來源、更新方式與舊版服務狀態。</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>舊版胡桃雲服務無法使用</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>通行證、雲端祈願備份及戰績上傳暫時無法使用。米遊社與 HoYoLAB 帳號仍可使用。請在祈願紀錄頁匯出 UIGF 檔案備份本機紀錄。</value>
   </data>
 </root>

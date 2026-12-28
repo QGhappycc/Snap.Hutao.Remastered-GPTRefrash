@@ -4936,10 +4936,10 @@
     <value>プライマリードメインまたはバックアップドメインを選択します。プライマリードメインでSSL接続問題が発生した場合、自動的にバックアップドメインに切り替えます</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>プライマリードメイン (snaphutaorp.org)</value>
+    <value>プライマリードメイン</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>バックアップドメイン (hutaorp.org)</value>
+    <value>バックアップドメイン</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>ファデュイ</value>
@@ -6255,5 +6255,56 @@
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>お知らせと未ログイン時のチェックイン報酬を表示するサーバーを選択します。</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>公開統計</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>今期</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>前期</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>統計を更新</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>キャッシュ</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>サンプルが少ないため参考値です</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>この期間の公開データはありません</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>データを取得できません。後でもう一度お試しください</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>一部の詳細は未取得です</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>サンプル数 {0} 件</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>記録のある階層 {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>祈願 {0} 回分を集計</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>ローカル戦績 · キャラクターの出場回数</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>データ提供元とサービス状況</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>公開データの提供元、更新方法と旧サービスの状況を確認できます。</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>旧胡桃クラウドは利用できません</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>胡桃パスポート、祈願履歴のクラウド保存、戦績のアップロードは利用できません。米遊社と HoYoLAB は引き続き利用できます。祈願履歴から UIGF ファイルを出力してバックアップしてください。</value>
   </data>
 </root>

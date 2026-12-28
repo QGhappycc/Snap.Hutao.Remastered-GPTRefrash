@@ -24,10 +24,14 @@ def verify(pri):
     for marker in ("HomeGamePathPrompt", "HomeActivityCalendar", "HomeDashboard", "HomeBirthdayCalendar", "HomeBirthdayName", "HomeRedeemCodes",
                    "HomeGreeting", "GameAnnouncementPivot", "GameAnnouncementCard", "HomeEventsTab", "HomeGameNewsTab",
                    "HomeMiliastraTab", "HomeSignInStatus", "HomeSignInSummary", "HomeSignInGuest", "HomeSignInRetry",
-                   "WikiAvatarPairings", "WikiWeaponPairings", "ViewPageSettingHomeAnnouncementRegionHeader"):
+                   "WikiAvatarPairings", "WikiWeaponPairings", "ViewPageSettingHomeAnnouncementRegionHeader",
+                   "AbyssStatisticsSummary", "AbyssSwitchPeriod", "AbyssRefreshStatistics", "AbyssOverview",
+                   "AbyssUsage", "AbyssAppearance", "AbyssTeams", "AbyssOwnership", "TheaterStatisticsSummary",
+                   "WishStatisticsSummary", "LegacyCloudStatus", "WikiAvatarAbyss", "WikiWeaponAbyss"):
         assert marker.encode("utf-16le") in pri, f"Missing installed control {marker}"
     for marker in ("HutaoAnnouncementControl", "HutaoAnnouncementTemplate"):
         assert marker.encode("utf-16le") not in pri, f"Obsolete tool notice {marker}"
+    print("::notice::Compiled public statistics, legacy status, wiki sample labels and period controls verified.")
     print("::notice::Compiled welcome, game tabs, calendar, check-in and wiki controls verified without temporary tool notices.")
     for marker, old, label in (
         ("TargetFpsTeachingTip", 2000, "foreground and background NumberBox inputs"),

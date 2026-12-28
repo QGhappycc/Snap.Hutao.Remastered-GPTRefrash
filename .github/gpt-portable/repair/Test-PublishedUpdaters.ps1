@@ -13,7 +13,7 @@ if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hoste
 $catalog = Get-Content -LiteralPath "$PSScriptRoot/published.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $root = Join-Path $env:RUNNER_TEMP 'Update from earlier releases'
 $base = 'https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download'
-$latest = '0.2.11.261227'
+$latest = '0.2.12.261228'
 $output = "Snap.Hutao.Remastered-$latest-Portable-Update-win-x64.zip"
 $complete = "Snap.Hutao.Remastered-$latest-Portable-Full-win-x64.zip"
 New-Item -ItemType Directory -Path $root | Out-Null
@@ -43,12 +43,12 @@ function Invoke-RestMethod {
     $files = foreach ($f in Get-ChildItem -LiteralPath $env:HUTAO_TEST_DRAFT -File) {
         [pscustomobject]@{name=$f.Name; size=$f.Length; state='uploaded'}
     }
-    return [pscustomobject]@{tag_name='v0.2.11.261227'; html_url='https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.11.261227'; draft=$false; prerelease=$false; assets=$files}
+    return [pscustomobject]@{tag_name='v0.2.12.261228'; html_url='https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.12.261228'; draft=$false; prerelease=$false; assets=$files}
 }
 function Invoke-FileDownload {
     param([string]$Url, [string]$Destination, [bool]$AllowResume)
     $file = [IO.Path]::GetFileName($Url)
-    if ($Url -cne "https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.11.261227/$file") { throw 'Wrong candidate address' }
+    if ($Url -cne "https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.12.261228/$file") { throw 'Wrong candidate address' }
     [IO.File]::Copy((Join-Path $env:HUTAO_TEST_DRAFT $file), $Destination, $true)
 }
 '@
@@ -123,4 +123,4 @@ foreach ($entry in $catalog.PSObject.Properties) {
         Pop-Location
     }
 }
-if ($tested -ne 8) { throw "Expected eight preceding installations, saw $tested" }
+if ($tested -ne 9) { throw "Expected nine preceding installations, saw $tested" }

@@ -78,5 +78,15 @@
       "Update-Portable.cmd": "f5c9b9946b8852872ecab0a3707410326e4f51bc59a16e0590bdad51d4f8568a"
     },
     "launcher": "0c8143593d90306ec1ce8362f6601a1ada42a726432ab7bdedb9c30b5d2cd983"
+  },
+  "0.2.11.261227": {
+    "application": "bd51731ba1403edd330375e1685f065d8a552046020f9fe840744d416528eade",
+    "assets": {
+      "SHA256SUMS.txt": "f7effbb7ea6897d960e722aae122216eff06d1931f37b6d6fc07c7491f0b03f5",
+      "Snap.Hutao.Remastered-0.2.11.261227-Portable-Full-win-x64.zip": "4085ce7c87fb9abce37ad9f59068d6eb94586c01373020dc86309473076b6f8c",
+      "Snap.Hutao.Remastered-0.2.11.261227-Portable-Update-win-x64.zip": "dad083d094bb0157fe5ed4ea47d15dff1b93cbb8fcd151450677bd802614dbd3",
+      "Update-Portable.cmd": "f5c9b9946b8852872ecab0a3707410326e4f51bc59a16e0590bdad51d4f8568a"
+    },
+    "launcher": "83ee60ab75b25a23e69f1df18b26e342c12ef18ebd86e4e57aa73915e79c0432"
   }
 }

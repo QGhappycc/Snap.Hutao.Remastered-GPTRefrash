@@ -400,6 +400,12 @@
                                                                 NavigateUri="https://creativecommons.org/licenses/by-nc-sa/4.0/"
                                                                 Visibility="{x:Bind DataContext.EquipmentGuide.IsGuide, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}"/>
                                                         </StackPanel>
+                                                        <TextBlock
+                                                            AutomationProperties.AutomationId="WikiWeaponAbyss"
+                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                            Text="{x:Bind DataContext.EquipmentGuide.Pairings, Mode=OneWay}"
+                                                            TextWrapping="Wrap"
+                                                            Visibility="{x:Bind DataContext.EquipmentGuide.Pairings, Converter={StaticResource EmptyObjectToVisibilityConverter}, Mode=OneWay}"/>
                                                         <ItemsControl
                                                             ItemTemplate="{StaticResource WikiEquipmentTemplate}"
                                                             ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.EquipmentGuide.Items, DataContext.EquipmentGuide.Items.IsDefaultOrEmpty), Mode=OneWay}">

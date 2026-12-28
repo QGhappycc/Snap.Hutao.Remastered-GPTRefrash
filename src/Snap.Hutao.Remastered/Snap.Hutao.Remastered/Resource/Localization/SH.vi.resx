@@ -4936,10 +4936,10 @@ Dung lượng còn trống: {2}</value>
     <value>Chọn tên miền chính hoặc tên miền dự phòng. Khi tên miền chính thất bại do sự cố kết nối SSL, sẽ tự động chuyển sang tên miền dự phòng</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>Tên miền chính (snaphutaorp.org)</value>
+    <value>Tên miền chính</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>Tên miền dự phòng (hutaorp.org)</value>
+    <value>Tên miền dự phòng</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>Fatui</value>
@@ -6255,5 +6255,56 @@ Khởi động thông thường không bị giới hạn bởi khả năng hỗ 
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>Chọn máy chủ cho thông báo trò chơi và xem trước thưởng khi chưa đăng nhập.</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>Thống kê công khai</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>Kỳ này</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>Kỳ trước</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>Làm mới</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>Bộ nhớ đệm</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>Mẫu nhỏ</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>Chưa có mẫu công khai cho kỳ này</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>Không thể lấy dữ liệu. Vui lòng thử lại sau.</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>Thiếu một số chi tiết</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>Cỡ mẫu {0}</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>Tầng có dữ liệu {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>Đã đếm {0} lượt cầu nguyện</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>Dữ liệu cục bộ · Số lần nhân vật ra trận</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>Nguồn dữ liệu và trạng thái dịch vụ</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>Xem nguồn công khai, cập nhật và tình trạng dịch vụ cũ.</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>Đám mây Hutao cũ không khả dụng</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>Không thể dùng hộ chiếu, sao lưu cầu nguyện lên đám mây hoặc tải trận đấu lên. MiYouShe và HoYoLAB vẫn hoạt động. Hãy xuất lịch sử cầu nguyện dưới dạng tệp UIGF để sao lưu.</value>
   </data>
 </root>

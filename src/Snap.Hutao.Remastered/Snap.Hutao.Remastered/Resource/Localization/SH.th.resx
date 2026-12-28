@@ -4932,10 +4932,10 @@
     <value>选择主域名或备用域名。主域名因 SSL 连接问题失败时将自动切换到备用域名</value>
   </data>
   <data name="WebServerDomainModePrimary" xml:space="preserve">
-    <value>主域名 (snaphutaorp.org)</value>
+    <value>主域名</value>
   </data>
   <data name="WebServerDomainModeBackup" xml:space="preserve">
-    <value>备用域名 (hutaorp.org)</value>
+    <value>备用域名</value>
   </data>
   <data name="ModelIntrinsicAssociationTypeSnezhnayaStar" xml:space="preserve">
     <value>愚人众</value>
@@ -6251,5 +6251,56 @@
   </data>
   <data name="ViewPageSettingHomeAnnouncementRegionDescription" xml:space="preserve">
     <value>เลือกเซิร์ฟเวอร์สำหรับประกาศเกมและตัวอย่างรางวัลก่อนเข้าสู่ระบบ</value>
+  </data>
+  <data name="ViewStatsTitle" xml:space="preserve">
+    <value>สถิติสาธารณะ</value>
+  </data>
+  <data name="ViewStatsCurrent" xml:space="preserve">
+    <value>รอบนี้</value>
+  </data>
+  <data name="ViewStatsPrevious" xml:space="preserve">
+    <value>รอบก่อน</value>
+  </data>
+  <data name="ViewStatsRefresh" xml:space="preserve">
+    <value>รีเฟรชสถิติ</value>
+  </data>
+  <data name="ViewStatsCached" xml:space="preserve">
+    <value>แคช</value>
+  </data>
+  <data name="ViewStatsSmall" xml:space="preserve">
+    <value>ตัวอย่างมีจำนวนน้อย</value>
+  </data>
+  <data name="ViewStatsEmpty" xml:space="preserve">
+    <value>ยังไม่มีข้อมูลสาธารณะสำหรับรอบนี้</value>
+  </data>
+  <data name="ViewStatsUnavailable" xml:space="preserve">
+    <value>ไม่สามารถรับข้อมูลได้ โปรดลองอีกครั้งภายหลัง</value>
+  </data>
+  <data name="ViewStatsPartial" xml:space="preserve">
+    <value>ข้อมูลบางส่วนยังไม่พร้อม</value>
+  </data>
+  <data name="ViewStatsSamples" xml:space="preserve">
+    <value>จำนวนตัวอย่าง {0}</value>
+  </data>
+  <data name="ViewStatsFloors" xml:space="preserve">
+    <value>ชั้นที่มีบันทึก {0}</value>
+  </data>
+  <data name="ViewStatsPulls" xml:space="preserve">
+    <value>นับการอธิษฐาน {0} ครั้ง</value>
+  </data>
+  <data name="ViewStatsLocal" xml:space="preserve">
+    <value>บันทึกในเครื่อง · จำนวนครั้งที่ตัวละครลงสนาม</value>
+  </data>
+  <data name="ViewStatsServiceGuide" xml:space="preserve">
+    <value>แหล่งข้อมูลและสถานะบริการ</value>
+  </data>
+  <data name="ViewStatsServiceDescription" xml:space="preserve">
+    <value>ดูแหล่งข้อมูลสาธารณะ การอัปเดต และสถานะบริการเดิม</value>
+  </data>
+  <data name="ViewStatsLegacyTitle" xml:space="preserve">
+    <value>คลาวด์ Hutao เดิมไม่พร้อมใช้งาน</value>
+  </data>
+  <data name="ViewStatsLegacyBody" xml:space="preserve">
+    <value>ไม่สามารถใช้พาสปอร์ต สำรองคำอธิษฐานบนคลาวด์ หรืออัปโหลดผลการต่อสู้ได้ ยังใช้ MiYouShe และ HoYoLAB ได้ โปรดส่งออกประวัติการอธิษฐานเป็นไฟล์ UIGF เพื่อสำรองข้อมูล</value>
   </data>
 </root>
