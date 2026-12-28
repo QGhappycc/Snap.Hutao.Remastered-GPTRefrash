@@ -8,6 +8,22 @@
 
 ---
 
+## [v0.2.12.261228](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.12.261228)
+
+### English
+
+- **Spiral Abyss** shows YShelper character and team statistics without a login. Compare the current and previous periods, filter by character and sort by usage, appearance or ownership. Hutao Extended floor reports use a separate sample. Check the sample size and update time. Labeled caches expire after 48 hours.
+- **Public services** now cover Theater, wishes, metadata, images, pairings, guides and wallpapers. Empty samples and network failures have separate messages. Some networks receive HTTP 403 from Hutao Extended. The old Passport, cloud wish backups and uploads remain unavailable. [Sources and limits](./docs/SERVICES.md#sources)
+- **Updates** in Settings use GitHub repository ID `1508607949`. Back up `Snap.Hutao.Data`, then run `Update-Portable.cmd`. [Build](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52232875306) · [Package checks](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52238624100) · [Nine public upgrade paths](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52240266721)
+
+### 简体中文
+
+- **深境螺旋**未登录也能查看提瓦特小助手的角色与配队汇总。可切换本期、上期，按角色筛选，按使用率、出场率或持有率排序。Hutao Extended 分层统计使用另一组样本。请核对样本量与更新时间。缓存有明确标记，最长使用 48 小时。
+- **联网数据**覆盖剧诗、祈愿、元数据、图片、搭配、攻略和壁纸。空样本与网络故障分别提示。部分网络访问 Hutao Extended 会返回 HTTP 403。旧通行证、祈愿云备份和战绩上传仍不可用。[来源与限制](./docs/SERVICES.md#数据来源)
+- **检查更新**按 GitHub 仓库编号 `1508607949` 获取正式版。备份 `Snap.Hutao.Data` 后运行 `Update-Portable.cmd`。[构建](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52232875306) · [便携包验收](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52238624100) · [九个旧版在线升级](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52240266721)
+
+---
+
 ## [v0.2.11.261227](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.11.261227)
 
 ### English
