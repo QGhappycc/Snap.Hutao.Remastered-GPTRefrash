@@ -89,9 +89,9 @@ if ($Mode -eq 'Full') {
     Write-Output '::notice::0.2.11 updater preserved the exact profile database and recovered the inert fixtures'
 }
 if ((Get-Content portable-version.txt -Raw).Trim() -ne '0.2.12.261228') { throw 'Installed version mismatch' }
-Assert-FileHash 'App/Snap.Hutao.Remastered.exe' 'bd51731ba1403edd330375e1685f065d8a552046020f9fe840744d416528eade'
-Assert-FileHash 'Snap.Hutao.Portable.exe' '83ee60ab75b25a23e69f1df18b26e342c12ef18ebd86e4e57aa73915e79c0432'
-Assert-FileHash 'App/resources.pri' '639f91fbfcd632a73e199ac1747e81048fc4b79807c4bfb25ede9533d31e7306'
+Assert-FileHash 'App/Snap.Hutao.Remastered.exe' 'f18b55a952863ac1f8c10fc4ed43227c01e92c3f149f9905daee4eab6d7bafff'
+Assert-FileHash 'Snap.Hutao.Portable.exe' 'b3d4b3c22c1c11aca96a97c961e285be1157f6df5d4f6ec4c7845411e73a386f'
+Assert-FileHash 'App/resources.pri' '122239422b82ddf3a510877398074e13a2ab42a613fafcbacac5caf23818ef70'
 Assert-FileHash 'Update-Portable.cmd' $scriptHash
 foreach ($binary in 'App/Snap.Hutao.Remastered.exe','Snap.Hutao.Portable.exe') {
     if ((Get-Item -LiteralPath $binary).VersionInfo.ProductVersion -ne '0.2.12.261228') { throw "Wrong product version for $binary" }

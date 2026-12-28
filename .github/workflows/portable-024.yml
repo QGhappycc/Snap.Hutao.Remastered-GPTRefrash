@@ -1,121 +1,94 @@
-name: Test GPTRefrash 0.2.12.261228 Abyss, public services and portable upgrades on Windows
+name: Validate GPTRefrash 0.2.12.261228 public Windows installs
 on:
   push:
     branches: [release/0.2.12.261228]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  check:
-    if: github.repository_id == '1508607949' && github.ref == 'refs/heads/release/0.2.12.261228'
+  release:
+    if: github.repository_id == '1508607949'
     runs-on: windows-latest
-    timeout-minutes: 35
-    defaults:
-      run:
-        working-directory: .github/gpt-portable
-        shell: powershell
+    timeout-minutes: 12
+    outputs:
+      current: ${{ steps.feed.outputs.current }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/ci
+      - name: Verify the archived updater if another version has become Latest
+        id: feed
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = gh api "repositories/$env:GITHUB_REPOSITORY_ID/releases/latest" --jq '.tag_name'
+          if ($LASTEXITCODE -or $tag -cnotmatch '^v0\.2\.[0-9]+\.[0-9]{6}$') { throw 'Unknown stable release' }
+          if ($tag -ceq 'v0.2.12.261228') {
+            'current=true' >> $env:GITHUB_OUTPUT
+          } else {
+            'current=false' >> $env:GITHUB_OUTPUT
+            ./.github/ci/Test-ArchivedUpdater.ps1 -Version '0.2.12.261228' -ManifestHash 'a2e40768bbe586160ba60c06e4ae4dc66ac07dfc0a36b370c53a3ead7bcf3b33'
+          }
+  check:
+    needs: release
+    if: needs.release.outputs.current == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: .github/gpt-portable
-      - name: Download and pin all candidate assets
-        id: files
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $version = '0.2.12.261228'
-          $repo = $env:GITHUB_REPOSITORY
-          $dir = "$env:RUNNER_TEMP/Candidate"
-          $release = gh api "repos/$repo/releases/500374098" | ConvertFrom-Json
-          if ($LASTEXITCODE -or !$release.draft -or $release.tag_name -cne "v$version" -or $release.assets.Count -ne 4) { throw 'Unexpected draft' }
-          gh release download "v$version" -R $repo -p '*' -D $dir
-          if ($LASTEXITCODE) { throw 'Download failed' }
-          function Confirm-File([string]$Path, [string]$Hash) {
-            if ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ne $Hash) { throw "Wrong file $Path" }
-          }
-          $full = "Snap.Hutao.Remastered-$version-Portable-Full-win-x64.zip"
-          $update = "Snap.Hutao.Remastered-$version-Portable-Update-win-x64.zip"
-          Confirm-File "$dir/$full" 'ae47b9bdf9938448e2c9743312aa7ede009b1e81c390c6aed8d8345207d5544b'
-          Confirm-File "$dir/$update" '7e25a4ab44c6d05195ad18417352e9d9c4c19d3e1b7b31fb5b30a6ddc7d6c1ad'
-          Confirm-File "$dir/Update-Portable.cmd" 'f5c9b9946b8852872ecab0a3707410326e4f51bc59a16e0590bdad51d4f8568a'
-          Confirm-File "$dir/SHA256SUMS.txt" 'a2e40768bbe586160ba60c06e4ae4dc66ac07dfc0a36b370c53a3ead7bcf3b33'
-          $sums = Get-Content "$dir/SHA256SUMS.txt" -Encoding UTF8
-          foreach ($asset in $full,$update,'Update-Portable.cmd') {
-            $hash = (Get-FileHash "$dir/$asset" -Algorithm SHA256).Hash.ToLowerInvariant()
-            if ($sums -cnotcontains "$hash  $asset") { throw "Wrong manifest entry for $asset" }
-          }
-          $work = Join-Path $env:RUNNER_TEMP 'Hutao Draft'
-          7z.exe x -y "-o$work" "$dir/$full" | Out-Null
-          if ($LASTEXITCODE -or (Test-Path "$work/Snap.Hutao.Data")) { throw 'Invalid full archive' }
-          Confirm-File "$work/App/Snap.Hutao.Remastered.exe" 'f18b55a952863ac1f8c10fc4ed43227c01e92c3f149f9905daee4eab6d7bafff'
-          Confirm-File "$work/App/resources.pri" '122239422b82ddf3a510877398074e13a2ab42a613fafcbacac5caf23818ef70'
-          Confirm-File "$work/Snap.Hutao.Portable.exe" 'b3d4b3c22c1c11aca96a97c961e285be1157f6df5d4f6ec4c7845411e73a386f'
-          Confirm-File "$work/Update-Portable.cmd" 'f5c9b9946b8852872ecab0a3707410326e4f51bc59a16e0590bdad51d4f8568a'
-          New-Item -ItemType Directory -Path "$work/Snap.Hutao.Data" | Out-Null
-          Set-Content -Encoding ascii -LiteralPath "$work/Snap.Hutao.Data/marker.txt" -Value 'disposable'
-          Write-Output '::notice::Verified both candidate archives, manifest, resources, launcher, updater and application hashes'
-      - name: Check compiled statistics, Home and frame rate controls
-        run: python Check-PackagedUI.py "$env:RUNNER_TEMP/Hutao Draft/App/resources.pri"
-      - name: Read three official game tabs, signed-out check-in and calendar samples
-        id: signedout
-        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Default -Explore
-      - name: Include undated previews only when enabled
-        if: always() && steps.files.outcome == 'success'
-        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Preview
-      - name: Disable the schedule while retaining official news and birthdays
-        if: always() && steps.files.outcome == 'success'
-        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Disabled
-      - name: Verify offline Abyss and Theater without cache, both wiki pages, Home and service status
-        if: always() && steps.files.outcome == 'success'
-        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Offline -Explore
-      - name: Validate all four Abyss panels, previous period, Theater, wishes and cached guides
-        if: always() && steps.files.outcome == 'success'
-        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Cached -Explore
-      - name: Identify the availability of community and image sources on this Windows runner
-        if: always() && steps.files.outcome == 'success'
-        shell: pwsh
-        run: ./Test-PublicServices.ps1
-      - name: Read actual CN game feeds and public statistics in Simplified Chinese
-        if: always() && steps.files.outcome == 'success'
-        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Live -Region cn_gf01
-      - name: Read actual US game feeds and public statistics in English
-        if: always() && steps.files.outcome == 'success'
-        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Draft" -Scenario Live -Region os_usa
-      - name: Keep the signed-out app preview for one day if window rendering is available
-        if: always() && steps.files.outcome == 'success'
-        uses: actions/upload-artifact@v7
+      - uses: actions/setup-dotnet@v6
         with:
-          name: signed-out-Home
-          path: ${{ runner.temp }}/Home-*.png
-          retention-days: 1
-          if-no-files-found: ignore
-      - name: Verify administrator preference and first-launch game path
-        if: always() && steps.files.outcome == 'success'
+          dotnet-version: '11'
+      - name: Install full package from the public release with the new updater
+        shell: powershell
+        run: ./.github/gpt-portable/Test-Live.ps1 -Mode Full
+      - name: Read all three signed-out game announcement tabs in the published full ZIP
+        shell: powershell
+        run: ./.github/gpt-portable/Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Full" -Scenario Default -Explore
+      - name: Check launcher and updater handling of a two-digit revision
+        shell: pwsh
         run: |
-          # A failed picker test must leave the independent FPS fixture clean.
-          # Run the first-launch test in its own verified installation.
-          $archive = Join-Path $env:RUNNER_TEMP 'Candidate/Snap.Hutao.Remastered-0.2.12.261228-Portable-Full-win-x64.zip'
-          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne 'ae47b9bdf9938448e2c9743312aa7ede009b1e81c390c6aed8d8345207d5544b') { throw 'Unexpected Full package' }
-          $isolated = Join-Path $env:RUNNER_TEMP 'Administrator test'
-          $install = Join-Path $isolated 'Hutao Draft'
-          New-Item -ItemType Directory -Path $install | Out-Null
-          7z.exe x -y "-o$install" "$archive" | Out-Null
-          if ($LASTEXITCODE -or (Test-Path "$install\Snap.Hutao.Data")) { throw 'Invalid clean administrator fixture' }
-          New-Item -ItemType Directory -Path "$install\Snap.Hutao.Data" | Out-Null
-          Set-Content -Encoding ascii -LiteralPath "$install\Snap.Hutao.Data\marker.txt" -Value 'disposable'
-          $env:RUNNER_TEMP = $isolated
-          ./Test-AdministratorUI.ps1 -Mode Draft
-      - name: Verify independent FPS controls
-        if: always() && steps.files.outcome == 'success'
-        run: ./Test-FrameRateUI.ps1 -Mode Draft
-      - name: Open the current release in the separate WebView2 changelog
-        if: always() && steps.files.outcome == 'success'
-        run: ./Test-ReleaseWindow.ps1 -Mode Draft
-      - name: Verify the changelog window recovery links
-        if: always() && steps.files.outcome == 'success'
-        run: ./Test-ReleaseWindow.ps1 -Mode Draft -Offline
-      - name: Test nine archived applications with the real candidate ZIP and a local feed
-        if: always() && steps.files.outcome == 'success' && steps.signedout.outcome == 'success'
+          ./.github/gpt-portable/repair/Test-Repository.ps1 -Path ./.github/gpt-portable/Update-Portable.cmd
+          dotnet run -c Release --project ./.github/gpt-portable/repair/feed-test
+      - name: Check that the current launcher skips an unnecessary update prompt
+        shell: powershell
+        run: ./.github/gpt-portable/repair/Test-Launcher.ps1 -Version '0.2.12.261228' -Path "$env:RUNNER_TEMP/Hutao Full"
+      - name: Confirm first-launch game selection and saved startup options on a clean machine
+        shell: powershell
+        run: ./.github/gpt-portable/Test-AdministratorUI.ps1 -Mode Full
+      - name: Exercise standalone FPS and the separate master switch on a clean machine
+        shell: powershell
+        run: ./.github/gpt-portable/Test-FrameRateUI.ps1 -Mode Full
+      - name: Use the 0.2.11 updater to upgrade the previous portable installation
+        shell: powershell
+        run: ./.github/gpt-portable/Test-Live.ps1 -Mode Update
+      - name: Check both installed frame rate inputs and overlay sliders
+        shell: pwsh
+        run: python ./.github/gpt-portable/Check-PackagedUI.py "$env:RUNNER_TEMP/Hutao Update/App/resources.pri"
+      - name: Confirm a 0.2.11 opt-out remains off after the update
+        shell: powershell
+        run: ./.github/gpt-portable/Test-AdministratorUI.ps1 -Mode Update
+      - name: Check the updated application and frame rate controls
+        shell: powershell
+        run: ./.github/gpt-portable/Test-FrameRateUI.ps1 -Mode Update
+      - name: Read the published release title in the actual startup WebView2 window
+        shell: powershell
+        run: ./.github/gpt-portable/Test-ReleaseWindow.ps1 -Mode Update
+  previous:
+    needs: release
+    if: needs.release.outputs.current == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/gpt-portable
+      - name: Check both package choices and install via nine archived portable builds and verify Home after each upgrade
+        shell: powershell
         run: |
-          ./repair/Test-PublishedUpdaters.ps1 -AppHash 'f18b55a952863ac1f8c10fc4ed43227c01e92c3f149f9905daee4eab6d7bafff' -ResourceHash '122239422b82ddf3a510877398074e13a2ab42a613fafcbacac5caf23818ef70' -LauncherHash 'b3d4b3c22c1c11aca96a97c961e285be1157f6df5d4f6ec4c7845411e73a386f' -ScriptHash 'f5c9b9946b8852872ecab0a3707410326e4f51bc59a16e0590bdad51d4f8568a' -ArchiveHash '7e25a4ab44c6d05195ad18417352e9d9c4c19d3e1b7b31fb5b30a6ddc7d6c1ad' -FullHash 'ae47b9bdf9938448e2c9743312aa7ede009b1e81c390c6aed8d8345207d5544b' -DraftDirectory "$env:RUNNER_TEMP/Candidate"
+          ./.github/gpt-portable/repair/Test-PublishedUpdaters.ps1 -AppHash 'f18b55a952863ac1f8c10fc4ed43227c01e92c3f149f9905daee4eab6d7bafff' -ResourceHash '122239422b82ddf3a510877398074e13a2ab42a613fafcbacac5caf23818ef70' -LauncherHash 'b3d4b3c22c1c11aca96a97c961e285be1157f6df5d4f6ec4c7845411e73a386f' -ScriptHash 'f5c9b9946b8852872ecab0a3707410326e4f51bc59a16e0590bdad51d4f8568a' -ArchiveHash '7e25a4ab44c6d05195ad18417352e9d9c4c19d3e1b7b31fb5b30a6ddc7d6c1ad' -FullHash 'ae47b9bdf9938448e2c9743312aa7ede009b1e81c390c6aed8d8345207d5544b'
