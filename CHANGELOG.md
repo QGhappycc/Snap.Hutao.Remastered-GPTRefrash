@@ -8,6 +8,26 @@
 
 ---
 
+## [v0.2.11.261227](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.11.261227)
+
+### English
+
+Revision 11 carries the 27 December version number. Windows verification and publication finished on 28 December 2026 (UTC).
+
+- **Home** restores the welcome and the three official game tabs below the dashboard. The launch card links to game path setup when needed. Monthly check-in rewards are visible without signing in. News requests can use a second official host for the same region. Temporary toolbox notices stay off. Hiding the optional Asia schedule leaves game news, birthdays and materials visible.
+- **Character and weapon pages** replace the failing statistics requests with [BWIKI](https://wiki.biligame.com/ys/) suggestions matched to local metadata. The labels distinguish guide recommendations from weapon type compatibility. [Learn about sources and offline behavior](./docs/PORTABLE.md#character-and-weapon-guides).
+- **Upgrading** from 0.1.3 or 0.2.4 through 0.2.10 preserves local data and resources. Back up `Snap.Hutao.Data` and run `Update-Portable.cmd`. See the [Windows build](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52203707016), [package checks](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52207551572) and [public download tests](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52208881292) for the signed-out Home, both wiki pages and all eight upgrade paths.
+
+### 简体中文
+
+本版沿用 12 月 27 日确定的版本号，Windows 验证和正式发布于 2026 年 12 月 28 日（UTC）完成。
+
+- **首页**恢复欢迎语，功能卡片下方可切换活动公告、游戏公告和千星奇域。未配置游戏时，启动卡片会引导选择游戏路径。未登录可预览当月签到奖励，临时工具公告保持关闭。公告请求新增同区官方备用地址。关闭额外的亚洲服日历后，游戏公告、角色生日与材料排期仍然可见。
+- **角色与武器资料**停用反复触发 SSL 报错的旧统计请求，改用 [BWIKI](https://wiki.biligame.com/ys/) 公开攻略并按本地元数据核对。页面明确区分攻略推荐和按武器类型匹配的结果。详见[来源与离线说明](./docs/PORTABLE.md#角色与武器搭配)。
+- **升级**支持从 0.1.3 和 0.2.4 至 0.2.10 直接安装，保留本地数据与资源。请先备份 `Snap.Hutao.Data`，再运行 `Update-Portable.cmd`。[Windows 构建](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52203707016)、[安装包验证](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52207551572)和[正式下载验证](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52208881292)覆盖未登录首页、两类资料页和 8 条升级路径。
+
+---
+
 ## [v0.2.10.261227](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.10.261227)
 
 ### English
