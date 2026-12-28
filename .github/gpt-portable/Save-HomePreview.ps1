@@ -13,6 +13,7 @@ using System.Runtime.InteropServices;
 public static class HomeWindowPreview
 {
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint owner);
+    [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hwnd, int command);
     [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int width, int height, uint flags);
     [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr hwnd, IntPtr hdc, uint flags);
 }
@@ -40,29 +41,69 @@ function Confirm-Window {
     }
 }
 Confirm-Window
-# A hosted runner may have a small monitor. Lay out an equivalent four-column window.
+function Save-AppWindow([string]$Photo) {
+    Confirm-Window
+    $box = $window.Current.BoundingRectangle
+    if ($box.Width -lt 640 -or $box.Width -gt 4096 -or $box.Height -lt 400 -or $box.Height -gt 3000) { throw 'Unexpected preview size' }
+    $image = [Drawing.Bitmap]::new([int]$box.Width,[int]$box.Height,[Drawing.Imaging.PixelFormat]::Format24bppRgb)
+    try {
+        $graphics = [Drawing.Graphics]::FromImage($image)
+        try {
+            $hdc = $graphics.GetHdc()
+            try { $ok = [HomeWindowPreview]::PrintWindow($handle, $hdc, 2) }
+            finally { $graphics.ReleaseHdc($hdc) }
+        } finally { $graphics.Dispose() }
+        if (!$ok) { throw 'No window render available' }
+        $colors = [Collections.Generic.HashSet[int]]::new()
+        for ($x=240; $x -lt ($box.Width-20); $x+=13) {
+            for ($y=60; $y -lt ($box.Height-20); $y+=13) { $null = $colors.Add($image.GetPixel($x,$y).ToArgb()) }
+        }
+        if ($colors.Count -gt 80) {
+            $image.Save("$env:RUNNER_TEMP\Home-$Photo.png",[Drawing.Imaging.ImageFormat]::Png)
+            Write-Output "::notice::Rendered the signed-out $Photo view at $($box.Width) x $($box.Height)"
+        } else {
+            Write-Output '::notice::No composited window image on this worker. Used the accessibility checks.'
+        }
+    } finally { $image.Dispose() }
+}
+# Restore before sizing. A fresh profile can be maximized on a small test monitor.
+$null = [HomeWindowPreview]::ShowWindowAsync($handle,9)
+Start-Sleep 1
+Confirm-Window
 $null = [HomeWindowPreview]::SetWindowPos($handle,[IntPtr]::Zero,0,0,1920,1140,20)
 Start-Sleep 6
-Confirm-Window
-$box = $window.Current.BoundingRectangle
-if ($box.Width -lt 640 -or $box.Width -gt 4096 -or $box.Height -lt 400 -or $box.Height -gt 3000) { throw 'Unexpected preview size' }
-$image = [Drawing.Bitmap]::new([int]$box.Width,[int]$box.Height,[Drawing.Imaging.PixelFormat]::Format24bppRgb)
-try {
-    $graphics = [Drawing.Graphics]::FromImage($image)
-    try {
-        $hdc = $graphics.GetHdc()
-        try { $ok = [HomeWindowPreview]::PrintWindow($handle, $hdc, 2) }
-        finally { $graphics.ReleaseHdc($hdc) }
-    } finally { $graphics.Dispose() }
-    if (!$ok) { throw 'No window render available' }
-    $colors = [Collections.Generic.HashSet[int]]::new()
-    for ($x=240; $x -lt ($box.Width-20); $x+=13) {
-        for ($y=60; $y -lt ($box.Height-20); $y+=13) { $null = $colors.Add($image.GetPixel($x,$y).ToArgb()) }
+Save-AppWindow 'zh-CN'
+
+function Find-InHome([string]$Id) {
+    $match = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, $Id)
+    return $window.FindFirst([TreeScope]::Descendants, $match)
+}
+# On narrow screens the preview and event cards are lower on the page.
+# Scroll only the Home viewer, leaving the sidebar and calendar untouched.
+$ancestor = $window.FindFirst([TreeScope]::Descendants, $greeting)
+while ($ancestor -and $ancestor.Current.ProcessId -eq $ApplicationId) {
+    $scroll = $null
+    if ($ancestor.TryGetCurrentPattern([ScrollPattern]::Pattern, [ref]$scroll) -and $scroll.Current.VerticallyScrollable) {
+        $clip = $scroll.Current.VerticalViewSize
+        if ($clip -gt 0 -and $clip -lt 100) {
+            $step = if ($window.Current.BoundingRectangle.Width -lt 1300) { 0.93 } else { 0.29 }
+            $percent = [Math]::Min(100.0, $step * 100 * $clip / (100 - $clip))
+            $scroll.SetScrollPercent([ScrollPattern]::NoScroll, $percent)
+            Start-Sleep 3
+            Save-AppWindow 'Event'
+        }
+        break
     }
-    if ($colors.Count -gt 80) {
-        $image.Save("$env:RUNNER_TEMP\Home-zh-CN.png",[Drawing.Imaging.ImageFormat]::Png)
-        Write-Output "::notice::Rendered the signed-out test window at $($box.Width) x $($box.Height)"
-    } else {
-        Write-Output '::notice::No composited window image on this worker. Used the accessibility checks.'
-    }
-} finally { $image.Dispose() }
+    $ancestor = [TreeWalker]::ControlViewWalker.GetParent($ancestor)
+}
+foreach ($section in 'GameNews','Miliastra') {
+    Confirm-Window
+    $tab = Find-InHome "Home${section}Tab"
+    if (!$tab -or $tab.Current.ProcessId -ne $ApplicationId) { throw "Missing $section tab" }
+    $selection = $null
+    if ($tab.TryGetCurrentPattern([SelectionItemPattern]::Pattern, [ref]$selection)) { $selection.Select() }
+    elseif ($tab.TryGetCurrentPattern([InvokePattern]::Pattern, [ref]$selection)) { $selection.Invoke() }
+    else { throw "Cannot select $section" }
+    Start-Sleep 4
+    Save-AppWindow $section
+}
