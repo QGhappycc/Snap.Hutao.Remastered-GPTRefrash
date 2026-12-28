@@ -10,6 +10,7 @@ FILES = (
     'Core/Caching/ImageCacheDownloadOperation.cs',
     'Core/IO/Http/ServerDomainRedirectHandler.cs',
     'Service/BackgroundMediaPlayer/BackgroundMediaPlayerService.cs',
+    'Service/Calendar/PublicFeedClient.Community.cs',
     'Service/Calendar/PublicFeedClient.Resources.cs',
     'Service/Calendar/PublicFeedClient.Statistics.cs',
     'Service/DailyNote/DailyNoteTileImageCache.cs',
@@ -24,6 +25,7 @@ FILES = (
     'UI/Xaml/View/Page/HutaoPassportPage.xaml',
     'UI/Xaml/View/Page/RoleCombatPage.xaml',
     'UI/Xaml/View/Page/SpiralAbyssRecordPage.xaml',
+    'ViewModel/Complex/CommunityAbyssViewModel.cs',
     'ViewModel/Complex/HutaoRoleCombatDatabaseViewModel.cs',
     'ViewModel/Complex/HutaoSpiralAbyssDatabaseViewModel.cs',
     'ViewModel/Complex/StatisticsText.cs',
@@ -91,7 +93,7 @@ def verify(app):
                     'GetWeaponCollocationsAsync(', 'GetGitRepositoryAsync('):
         assert removed not in code, removed
     public = '\n'.join((app / ('Service/Calendar/PublicFeedClient' + suffix + '.cs')).read_text(encoding='utf-8')
-                       for suffix in ('', '.Statistics', '.Resources'))
+                       for suffix in ('', '.Statistics', '.Resources', '.Community'))
     assert all(key in public for key in ('UseCookies = false', 'AllowAutoRedirect = false', 'Statistics/Overview',
                                         'Avatar/UtilizationRate', 'Avatar/AttendanceRate', 'Avatar/HoldingRate',
                                         'Team/Combination', 'RoleCombat/Statistics', 'GetWishStatisticsAsync'))
@@ -103,6 +105,7 @@ def verify(app):
     assert 'PublicServiceRoutes.Static' in (app / 'Web/Endpoint/Hutao/StaticResourcesEndpoints.cs').read_text(encoding='utf-8')
     assert 'GetPlayerInfoAsync' in (app / 'Service/User/ProfilePictureService.cs').read_text(encoding='utf-8')
     assert 'GetPortableVersionAsync' in (app / 'ViewModel/Setting/SettingViewModel.cs').read_text(encoding='utf-8')
+    assert 'api.yshelper.com/ys/getAbyssRank.php' in public and 'CommunityStatisticsSummary' in (pages / 'SpiralAbyssRecordPage.xaml').read_text(encoding='utf-8')
     assert 'repositories/1508607949/releases/latest' in public
     assert 'UseCookies = false' in (app / 'Core/IO/Http/ServerDomainRedirectHandler.cs').read_text(encoding='utf-8')
 
@@ -146,7 +149,7 @@ def apply(app):
         target = app / 'Resource/Localization' / source.name
         text = source.read_text(encoding='utf-8')
         labels = re.findall(r'<data name="ViewStats\w+".*?</data>', text, re.S)
-        assert len(labels) == 17
+        assert len(labels) == 24
         edits = [('</root>', '\n'.join(['  ' + label for label in labels] + ['</root>']))]
         for name in ('ViewSpiralAbyssAvatarUsageRankDescription', 'ViewSpiralAbyssAvatarAppearanceRankDescription',
                      'WebServerDomainModePrimary', 'WebServerDomainModeBackup'):
@@ -162,7 +165,7 @@ def apply(app):
     project = tests.name + '.csproj'
     lines = (origin / project).read_text(encoding='utf-8').splitlines()
     services = [line for line in lines if 'Link="Production/Services/' in line]
-    assert len(services) >= 9
+    assert len(services) >= 10
     anchor = next(line for line in lines if 'Production/StartupPipeName.cs' in line)
     edit(tests / project, [(anchor, '\n'.join(services + [anchor]))])
     verify(app)

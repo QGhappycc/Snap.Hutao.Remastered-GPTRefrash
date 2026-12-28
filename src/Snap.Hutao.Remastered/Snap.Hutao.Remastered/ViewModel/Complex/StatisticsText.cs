@@ -4,7 +4,7 @@ namespace Snap.Hutao.Remastered.ViewModel.Complex;
 
 internal static class StatisticsText
 {
-    internal static string Report(int season, int? count, string? updated, bool cached, bool last)
+    internal static string Report(int season, int? count, string? updated, bool cached, bool last, string source = "Hutao Extended")
     {
         string period = last ? SH.ViewStatsPrevious : SH.ViewStatsCurrent;
         string result = count switch
@@ -19,7 +19,7 @@ internal static class StatisticsText
             result += $" · {SH.ViewStatsSmall}";
         }
 
-        return $"Hutao Extended · {period} #{season} · {result}" + (cached ? $" · {SH.ViewStatsCached}" : string.Empty);
+        return $"{source} · {period} #{season} · {result}" + (cached ? $" · {SH.ViewStatsCached}" : string.Empty);
     }
 
     internal static string Personal(uint season, IEnumerable<IEnumerable<string>> battles)

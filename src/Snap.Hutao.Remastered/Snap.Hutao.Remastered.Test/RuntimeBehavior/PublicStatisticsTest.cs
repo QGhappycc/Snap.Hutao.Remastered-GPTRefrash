@@ -224,6 +224,117 @@ public sealed class PublicStatisticsTest
         }
     }
 
+    private const string Community = """
+        {"code":200,"update":"深渊时间：2026-12-16起","last_update":"2026-12-18 22:00","top_own":80,
+         "tips":"总样本91份，有效样本80份。","history_list":[{"value":65},{"value":64}],
+         "result":[[{"list":[
+           {"name":"甲","ename":"One","avatar":"https://invalid.example/1","use":30,"own":60,
+            "c0_rate":80,"c1_rate":0,"c2_rate":15,"c3_rate":0,"c4_rate":0,"c5_rate":0,"c6_rate":5},
+           {"name":"旅行者","ename":"Traveler","avatar":"local","use":8,"own":80},
+           {"name":"bad","avatar":"invalid","own":50,"use":52},{"name":"甲","use":1,"own":20}]}],
+           [],[],[{"role":[{"avatar":"https://invalid.example/1"},
+             {"avatar":"https://upload-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_PlayerGirl.png"}],
+             "up_use_num":4,"down_use_num":1,"use":5},
+            {"role":[{"avatar":"missing"}],"up_use_num":1,"down_use_num":0,"use":1}]]}
+        """;
+
+    [TestMethod]
+    public void PublicStatisticsMapsOnlyKnownTeamMembersAndValidAggregates()
+    {
+        CommunitySample report = PublicFeedClient.ReadCommunity(Json(Community), 126, Now)!;
+        Assert.AreEqual(80, report.Count);
+        Assert.AreEqual(64, report.PreviousId);
+        Assert.AreEqual(2, report.Characters.Count);
+        Assert.AreEqual(0.8, report.Characters[0].Constellations[0]);
+        Assert.AreEqual(0.05, report.Characters[0].Constellations[6]);
+        Assert.AreEqual(0, report.Characters[1].Constellations.Length);
+        CommunityTeam team = report.Teams.Single();
+        CollectionAssert.AreEqual(new[] { "甲", "旅行者" }, team.Members);
+        Assert.AreEqual(4, team.First);
+        Assert.AreEqual(1, team.Second);
+        string bad = Community.Replace("c0_rate\":80", "c0_rate\":800").Replace("down_use_num\":1", "down_use_num\":2");
+        CommunitySample malformed = PublicFeedClient.ReadCommunity(Json(bad), 126, Now)!;
+        Assert.AreEqual(0, malformed.Characters[0].Constellations.Length);
+        Assert.IsEmpty(malformed.Teams);
+    }
+
+    [TestMethod]
+    public void PublicStatisticsRejectsWrongPeriodEmptyListsAndInconsistentCounts()
+    {
+        Assert.IsNull(PublicFeedClient.ReadCommunity(Json(Community), 125, Now));
+        foreach (string invalid in new[]
+        {
+            "null", "[]", "{}", Community.Replace(":200", ":401"), Community.Replace("12-16", "12-15"),
+            Community.Replace("12-18", "12-12"), Community.Replace("2026-12-18", "2027-12-18"),
+            Community.Replace("有效样本80", "有效样本88"), Community.Replace("\"list\"", "\"missing\""),
+        })
+        {
+            Assert.IsNull(PublicFeedClient.ReadCommunity(Json(invalid), 126, Now));
+        }
+    }
+
+    [TestMethod]
+    public async Task PublicStatisticsSelectsPublishedHistoryIdAndChecksReportedMonth()
+    {
+        using Folder folder = new();
+        CommunityHandler handler = new();
+        using PublicFeedClient client = new(handler, new Clock());
+        CommunitySample? previous = (await client.GetCommunityAsync(folder.Path, true, false, default)).Data;
+        Assert.AreEqual(125, previous?.Season);
+        CollectionAssert.AreEqual(new[] { "?lang=zh-Hans", "?lang=zh-Hans&version=64" }, handler.Queries);
+        string current = System.IO.Path.Combine(folder.Path, "PublicStatistics", "yshelper-126.json");
+        string prior = System.IO.Path.Combine(folder.Path, "PublicStatistics", "yshelper-125.json");
+        Assert.IsTrue(File.Exists(current) && File.Exists(prior));
+        File.SetLastWriteTimeUtc(current, Now.UtcDateTime);
+        File.Delete(prior);
+        handler.RepeatCurrent = true;
+        Assert.IsNull((await client.GetCommunityAsync(folder.Path, true, true, default)).Data);
+        Assert.IsFalse(File.Exists(prior));
+        Assert.AreEqual(3, handler.Queries.Count);
+    }
+
+    [TestMethod]
+    public async Task PublicStatisticsKeepsPublicSourcesAndCachedPeriodsIndependent()
+    {
+        using Folder folder = new();
+        Clock clock = new();
+        CommunityHandler handler = new();
+        using PublicFeedClient client = new(handler, clock);
+        Assert.AreEqual(126, (await client.GetCommunityAsync(folder.Path, false, true, default)).Data?.Season);
+        string current = System.IO.Path.Combine(folder.Path, "PublicStatistics", "yshelper-126.json");
+        File.SetLastWriteTimeUtc(current, Now.UtcDateTime);
+        Assert.IsFalse(File.Exists(folder.Abyss));
+        handler.Fail = true;
+        clock.Value = Now.AddHours(45);
+        PublicReport<CommunitySample> offline = await client.GetCommunityAsync(folder.Path, false, true, default);
+        Assert.IsTrue(offline.Cached);
+        Assert.AreEqual(80, offline.Data!.Count);
+        clock.Value = Now.AddHours(49);
+        Assert.IsNull((await client.GetCommunityAsync(folder.Path, false, false, default)).Data);
+    }
+
+    private sealed class CommunityHandler : HttpMessageHandler
+    {
+        public List<string> Queries { get; } = [];
+
+        public bool RepeatCurrent { get; set; }
+
+        public bool Fail { get; set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Assert.AreEqual(HttpMethod.Get, request.Method);
+            Assert.IsNull(request.Content);
+            Assert.IsFalse(request.Headers.Any());
+            Uri uri = request.RequestUri!;
+            Assert.AreEqual("https://api.yshelper.com/ys/getAbyssRank.php", uri.GetLeftPart(UriPartial.Path));
+            Queries.Add(uri.Query);
+            string text = Fail ? "<html>" : !RepeatCurrent && uri.Query.EndsWith("version=64", StringComparison.Ordinal)
+                ? Community.Replace("2026-12-", "2026-11-") : Community;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(text) });
+        }
+    }
+
     private static JsonElement Json(string value)
     {
         using JsonDocument document = JsonDocument.Parse(value);

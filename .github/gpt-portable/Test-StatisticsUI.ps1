@@ -10,6 +10,61 @@ $minor = 'Small sample|样本较少|樣本較少'
 $stored = 'Cached|缓存|快取'
 $periodTabs = @('Public statistics','公开统计','公開統計')
 
+function Confirm-Community([int]$Period, [int]$Total) {
+    $ready = $false
+    $label = ''
+    for ($i = 0; $i -lt 40; $i++) {
+        Start-Sleep -Milliseconds 550
+        $rows = @(Get-ApplicationPeers)
+        $label = ($rows | Where-Object { $_.Id -eq 'CommunityStatisticsSummary' -and $_.Name -match "#$Period\b" } | Select-Object -First 1).Name
+        if (!$label -or $label -notmatch 'YShelper|提瓦特小助手') { continue }
+        $action = $rows | Where-Object { $_.Id -eq 'CommunitySwitchPeriod' } | Select-Object -First 1
+        if (!$action -or !$action.Peer.Current.IsEnabled) { continue }
+        if ($Scenario -eq 'Offline' -and $label -notmatch $missing) { throw 'Uncached community page did not report offline status' }
+        if ($Scenario -eq 'Cached') {
+            if ($label -notmatch '(Cached|缓存|快取)' -or $label -notmatch "(Sample size |样本 |樣本 )$Total\b") { throw 'Incorrect community sample size or cache status' }
+            if (($Total -lt 30) -ne ($label -match $minor)) { throw 'Incorrect community small-sample indicator' }
+        }
+        if ($label -match $hasSamples -and $rows.Id -notcontains 'CommunityCharacters') { continue }
+        if ($label -match "$missing|$emptyReport" -and $rows.Id -contains 'CommunityCharacters') { continue }
+        $ready = $true
+        break
+    }
+    if (!$ready) {
+        $seen = @($rows.Id | Where-Object { $_ -match '^(Community|Abyss|Exception)' } | Sort-Object -Unique)
+        throw "No community summary for #$Period. Visible controls $($seen -join ',')"
+    }
+    Write-Output "::notice::Signed-out $Scenario community $label"
+}
+
+function Test-CommunityFilters {
+    Confirm-ReadingState 'CommunityCharacters' '37[.,]5\s*[%％]'
+    Confirm-ReadingState 'CommunityCharacters' '75[.,]0\s*[%％]'
+    Confirm-ReadingState 'CommunityCharacters' '50[.,]0\s*[%％]'
+    foreach ($order in 'Usage','Ownership','Appearance') {
+        Invoke-ReadingButton "CommunityOrder$order"
+        Start-Sleep -Milliseconds 650
+        $rows = @(Get-ApplicationPeers)
+        $names = @($rows.Name | Where-Object { $_ -in 'Alpha','Beta','甲','乙' })
+        $top = if ($order -eq 'Usage') { @('Beta','乙') } else { @('Alpha','甲') }
+        if ($names.Count -lt 2 -or $names[0] -notin $top) { throw "Community $order did not reorder the sample" }
+    }
+    $box = ($rows | Where-Object { $_.Id -eq 'CommunityCharacterFilter' } | Select-Object -First 1).Peer
+    $pattern = $null
+    if (!$box -or !$box.TryGetCurrentPattern([ValuePattern]::Pattern, [ref]$pattern)) { throw 'Character filter is not accessible' }
+    $pattern.SetValue('alpha')
+    Start-Sleep -Milliseconds 900
+    $rows = @(Get-ApplicationPeers)
+    if (!($rows.Name -cmatch '^(Alpha|甲)$') -or ($rows.Name -cmatch '^(Beta|乙)$')) { throw 'Community character filter did not limit the data' }
+    Select-ReadingControl @('Teams','队伍出场','隊伍出場') 'CommunityTeamsTab' $true
+    Confirm-ReadingState 'CommunityTeams' '(Alpha|甲) · (Beta|乙)'
+    Confirm-ReadingState 'CommunityTeams' '25[.,]0\s*[%％]'
+    $pattern.SetValue('')
+    Select-ReadingControl @('Characters','角色') 'CommunityCharactersTab' $true
+    Confirm-ReadingState 'CommunityCharacters' '^(Beta|乙)$'
+    Write-Output '::notice::Rank order, character filter and team appearances verified with a separate YShelper-shaped fixture'
+}
+
 function Confirm-Statistics([string]$Page, [int]$Period, [bool]$Previous = $false) {
     $summary = ''
     $ready = $false
@@ -52,6 +107,31 @@ foreach ($page in 'Abyss','Theater') {
     $nav = if ($page -eq 'Abyss') { @('Spiral Abyss','深境螺旋') } else { @('Imaginarium Theater','幻想真境剧诗','幻想真境劇詩') }
     Select-ReadingControl $nav '' $false
     $period = $seasons[$page]
+    if ($page -eq 'Abyss') {
+        $phase = 'Community overview and effective sample size'
+        Confirm-Community $period 8
+        if ($Scenario -eq 'Cached') {
+            $phase = 'Community character and team table'
+            Test-CommunityFilters
+        }
+        if ($Scenario -eq 'Live' -and $Region -eq 'cn_gf01' -and (@(Get-ApplicationPeers).Id -contains 'CommunityCharacters')) {
+            try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $ApplicationId -Version $Version -Community }
+            catch { Write-Output '::notice::No separate community preview on this worker' }
+        }
+        $phase = 'Previous community statistics'
+        Invoke-ReadingButton 'CommunitySwitchPeriod'
+        Confirm-Community ($period - 1) 40
+        $phase = 'Return to the current community period'
+        Invoke-ReadingButton 'CommunitySwitchPeriod'
+        Confirm-Community $period 8
+        if ($Scenario -eq 'Cached') {
+            Invoke-ReadingButton 'CommunityRefreshStatistics'
+            Start-Sleep -Milliseconds 800
+            Confirm-Community $period 8
+        }
+        $phase = 'Open separate Hutao Extended floor statistics'
+        Select-ReadingControl @('By floor','分层统计','分層統計') 'AbyssStatisticsTab' $true
+    }
     Confirm-Statistics $page $period
     if ($Scenario -eq 'Cached') {
         $phase = "$page sample rates"
@@ -107,3 +187,31 @@ $phase = 'Feedback links'
 Select-ReadingControl @('Feedback Center','反馈中心','回饋中心') '' $false
 Confirm-ReadingState '' 'GitHub Discussions'
 Write-Output "::notice::Legacy cloud status and repository feedback verified for $Scenario"
+$phase = 'Portable update check in Settings'
+Select-ReadingControl @('Settings','设置','設定','設置') '' $false
+Confirm-ReadingState 'PortableCheckUpdate' 'Check Update|检查更新|檢查更新'
+$invoked = $false
+foreach ($row in @(Get-ApplicationPeers)) {
+    if ($row.Id -ne 'PortableCheckUpdate' -or !$row.Peer.Current.IsEnabled) { continue }
+    $action = $null
+    if ($row.Peer.TryGetCurrentPattern([InvokePattern]::Pattern, [ref]$action)) {
+        $action.Invoke()
+        $invoked = $true
+        break
+    }
+}
+if (!$invoked) { throw 'Settings has no accessible Check Update action' }
+$errorText = 'Failed to check updates|检查更新时发生错误|檢查更新時發生錯誤'
+$currentText = 'You are up to date|当前已是最新版本|目前已是最新版本'
+if ($Scenario -eq 'Live') {
+    Confirm-ReadingState 'PortableCheckUpdate' "$errorText|$currentText"
+    $currentUI = @(Get-ApplicationPeers)
+    if ($currentUI.Name -match $currentText) {
+        Write-Output '::notice::Settings checked the stable release against this installed version'
+    } else {
+        Write-Output '::notice::Hosted GitHub version check unavailable, reported explicitly'
+    }
+} else {
+    Confirm-ReadingState 'PortableCheckUpdate' $errorText
+    Write-Output '::notice::Settings offline update check reported a failure instead of claiming to be current'
+}

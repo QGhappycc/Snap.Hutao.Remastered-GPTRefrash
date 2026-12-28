@@ -50,6 +50,8 @@ public sealed partial class SpiralAbyssViewModel : Abstraction.ViewModel, IRecip
 
     public partial HutaoSpiralAbyssDatabaseViewModel HutaoSpiralAbyssDatabaseViewModel { get; }
 
+    public partial CommunityAbyssViewModel CommunityAbyssViewModel { get; }
+
     [ObservableProperty]
     public partial int TabIndex { get; set; }
 

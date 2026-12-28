@@ -6307,4 +6307,25 @@ Khởi động thông thường không bị giới hạn bởi khả năng hỗ 
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>Không thể dùng hộ chiếu, sao lưu cầu nguyện lên đám mây hoặc tải trận đấu lên. MiYouShe và HoYoLAB vẫn hoạt động. Hãy xuất lịch sử cầu nguyện dưới dạng tệp UIGF để sao lưu.</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>YShelper</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>Theo tầng</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>Nhân vật</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>Sử dụng</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>Ra trận</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>Sở hữu</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>Chọn một tỷ lệ để sắp xếp. Cung mệnh chỉ tính nhân vật ra trận. Di chuột để xem C0–C6. Xem dữ liệu từng tầng trong thẻ Theo tầng.</value>
+  </data>
 </root>

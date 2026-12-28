@@ -6303,4 +6303,25 @@ L'avvio normale non è soggetto ai limiti di supporto della versione di Island; 
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>Passaporto, backup dei desideri nel cloud e caricamento delle battaglie non sono disponibili. MiYouShe e HoYoLAB funzionano ancora. Esporta la cronologia dei desideri in un file UIGF per salvarla.</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>YShelper</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>Per piano</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>Personaggi</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>Utilizzo</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>Presenza</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>Possesso</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>Seleziona un tasso per ordinare. Le costellazioni includono solo i personaggi schierati. Passa il puntatore per vedere C0–C6. Consulta Per piano per i dati separati.</value>
+  </data>
 </root>

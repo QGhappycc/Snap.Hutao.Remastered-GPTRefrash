@@ -6303,4 +6303,25 @@
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>ไม่สามารถใช้พาสปอร์ต สำรองคำอธิษฐานบนคลาวด์ หรืออัปโหลดผลการต่อสู้ได้ ยังใช้ MiYouShe และ HoYoLAB ได้ โปรดส่งออกประวัติการอธิษฐานเป็นไฟล์ UIGF เพื่อสำรองข้อมูล</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>YShelper</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>แยกตามชั้น</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>ตัวละคร</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>อัตราการใช้</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>อัตราลงสนาม</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>อัตราครอบครอง</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>เลือกอัตราเพื่อจัดเรียง กลุ่มดาวนับเฉพาะตัวละครที่ลงสนาม วางเมาส์เพื่อดู C0–C6 ดูข้อมูลแต่ละชั้นที่แท็บแยกตามชั้น</value>
+  </data>
 </root>

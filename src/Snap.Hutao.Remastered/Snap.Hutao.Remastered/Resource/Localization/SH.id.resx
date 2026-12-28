@@ -6307,4 +6307,25 @@ Peluncuran biasa tidak dibatasi oleh dukungan versi Island; kompatibilitas akan 
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>Paspor, cadangan permohonan di cloud, dan unggahan pertempuran tidak tersedia. MiYouShe dan HoYoLAB tetap berfungsi. Ekspor riwayat permohonan sebagai berkas UIGF untuk membuat cadangan.</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>YShelper</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>Per lantai</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>Karakter</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>Pemakaian</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>Penampilan</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>Kepemilikan</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>Pilih persentase untuk mengurutkan. Konstelasi hanya mencakup karakter yang dipakai. Arahkan kursor untuk melihat C0–C6. Lihat Per lantai untuk data tiap lantai.</value>
+  </data>
 </root>

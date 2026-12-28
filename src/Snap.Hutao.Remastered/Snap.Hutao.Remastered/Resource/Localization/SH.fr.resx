@@ -6303,4 +6303,25 @@ Le lancement normal n'est pas limité par la prise en charge des versions d'Isla
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>Le passeport, la sauvegarde des vœux en ligne et le transfert des combats sont indisponibles. MiYouShe et HoYoLAB fonctionnent toujours. Exportez votre historique des vœux en fichier UIGF pour le sauvegarder.</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>YShelper</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>Par étage</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>Personnages</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>Utilisation</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>Présence</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>Possession</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>Sélectionnez un taux pour trier. Seuls les personnages déployés comptent pour les constellations. Survolez une ligne pour voir C0–C6. Consultez « Par étage » pour les autres données.</value>
+  </data>
 </root>

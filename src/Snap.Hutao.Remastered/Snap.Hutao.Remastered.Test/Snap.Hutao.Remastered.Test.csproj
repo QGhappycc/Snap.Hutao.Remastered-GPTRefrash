@@ -21,6 +21,7 @@
     <Compile Include="../Snap.Hutao.Remastered/Service/Calendar/PublicFeedClient.Wiki.cs" Link="Production/Calendar/PublicFeedClient.Wiki.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Service/Calendar/PublicWikiData.cs" Link="Production/Calendar/PublicWikiData.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Service/Calendar/PublicFeedClient.Statistics.cs" Link="Production/Services/PublicFeedClient.Statistics.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Service/Calendar/PublicFeedClient.Community.cs" Link="Production/Services/PublicFeedClient.Community.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Service/Hutao/PublicStatistics.cs" Link="Production/Services/PublicStatistics.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Web/Hutao/SpiralAbyss/Overview.cs" Link="Production/Services/Overview.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Web/Hutao/GachaLog/GachaEventStatistics.cs" Link="Production/Services/GachaEventStatistics.cs" />

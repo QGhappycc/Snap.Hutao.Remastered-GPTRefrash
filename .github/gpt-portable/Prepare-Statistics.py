@@ -60,3 +60,19 @@ save(f'abyss-{abyss-1}', dict(summary=summary(abyss-1, 0)))
 save(f'theater-{theater}', dict(ScheduleId=theater, RecordTotal=4, Timestamp=stamp,
                                BackupAvatarRates=[dict(Item=10000003, Rate=.5)]))
 save(f'theater-{theater-1}', dict(ScheduleId=theater-1, RecordTotal=0, Timestamp=0, BackupAvatarRates=[]))
+
+# This source uses its own history IDs, calendar dates and team identity keys.
+# Never copy a real profile, a network response, or externally hosted images.
+for delta, total in ((0, 8), (1, 40)):
+    index = abyss - 97 + 2024 * 12 + 6 - delta
+    day = f'{index // 12:04}-{index % 12 + 1:02}-16'
+    heroes = [
+        dict(name='甲', ename='Alpha', avatar='portrait-one', use=3, own=6,
+             c0_rate=80, c1_rate=0, c2_rate=0, c3_rate=0, c4_rate=0, c5_rate=0, c6_rate=20),
+        dict(name='乙', ename='Beta', avatar='portrait-two', use=2, own=2),
+    ]
+    party = dict(role=[dict(avatar=h['avatar']) for h in heroes], use=2, up_use_num=1, down_use_num=1)
+    save(f'yshelper-{abyss-delta}', dict(
+        code=200, top_own=total, update=day, last_update=day + ' 04:00',
+        history_list=[dict(value=105), dict(value=102)],
+        result=[[dict(list=heroes)], [], [], [party]]))

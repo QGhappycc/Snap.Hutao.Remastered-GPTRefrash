@@ -1,12 +1,13 @@
 # Capture only the signed-out app window in an isolated hosted test profile.
 using namespace System.Windows.Automation
-param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss)
+param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss,[switch]$Community)
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
 $proc = Get-Process -Id $ApplicationId
 if ($proc.ProcessName -ne 'Snap.Hutao.Remastered' -or !$proc.Path.StartsWith("$env:RUNNER_TEMP\",[StringComparison]::OrdinalIgnoreCase) -or
     (Get-Item -LiteralPath $proc.Path).VersionInfo.ProductVersion -ne $Version) { throw 'Unexpected preview process' }
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Drawing
+if (!('HomeWindowPreview' -as [type])) {
 Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
@@ -18,12 +19,17 @@ public static class HomeWindowPreview
     [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr hwnd, IntPtr hdc, uint flags);
 }
 '@
+}
 $filter = [PropertyCondition]::new([AutomationElement]::ProcessIdProperty, $ApplicationId)
 $greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'HomeGreeting')
 $preview = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'HomeSignInGuest')
 if ($Abyss) {
     $greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'AbyssStatisticsSummary')
     $preview = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'AbyssOverview')
+}
+if ($Community) {
+    $greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'CommunityStatisticsSummary')
+    $preview = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'CommunityCharacters')
 }
 $window = $null
 foreach ($win in [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $filter)) {
@@ -78,6 +84,10 @@ $null = [HomeWindowPreview]::SetWindowPos($handle,[IntPtr]::Zero,0,0,1920,1140,2
 Start-Sleep 6
 if ($Abyss) {
     Save-AppWindow 'Abyss'
+    return
+}
+if ($Community) {
+    Save-AppWindow 'Community'
     return
 }
 Save-AppWindow 'zh-CN'

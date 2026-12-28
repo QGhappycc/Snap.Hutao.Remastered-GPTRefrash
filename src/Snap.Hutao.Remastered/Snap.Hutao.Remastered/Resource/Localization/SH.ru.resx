@@ -6309,4 +6309,25 @@
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>Паспорт, облачные копии молитв и загрузка боёв недоступны. MiYouShe и HoYoLAB работают. Экспортируйте историю молитв в файл UIGF для резервного копирования.</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>YShelper</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>По этажам</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>Персонажи</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>Выбор</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>Участие</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>Владение</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>Нажмите на показатель для сортировки. Созвездия учитываются только у участников боёв. Наведите курсор, чтобы увидеть C0–C6. Данные по этажам есть на соседней вкладке.</value>
+  </data>
 </root>

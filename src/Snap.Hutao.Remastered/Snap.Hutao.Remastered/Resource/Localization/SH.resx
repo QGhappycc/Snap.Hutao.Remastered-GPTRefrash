@@ -6770,4 +6770,25 @@
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>通行证、云端祈愿备份和战绩上传暂不可用。米游社和 HoYoLAB 账号仍可使用。请在祈愿记录页导出 UIGF 文件备份本机记录。</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>提瓦特小助手</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>分层统计</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>使用率</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>出场率</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>持有率</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>点击列名排序。命座只统计出场角色，悬停可查看 C0–C6。各层数据见「分层统计」。</value>
+  </data>
 </root>

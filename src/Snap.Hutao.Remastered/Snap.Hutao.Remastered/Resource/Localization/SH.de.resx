@@ -6303,4 +6303,25 @@ Der normale Start ist nicht durch die Island-Versionsunterstützung eingeschrän
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>Pass, Cloud-Sicherung von Gebeten und Kampf-Uploads sind nicht verfügbar. MiYouShe und HoYoLAB funktionieren weiterhin. Exportiere deinen Gebetsverlauf als UIGF-Datei zur Sicherung.</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>YShelper</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>Nach Ebene</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>Figuren</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>Nutzung</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>Einsatz</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>Besitz</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>Zum Sortieren eine Quote auswählen. Sternbilder zählen nur eingesetzte Figuren. Für C0–C6 den Mauszeiger über eine Zeile bewegen. Ergebnisse pro Ebene stehen unter „Nach Ebene“.</value>
+  </data>
 </root>

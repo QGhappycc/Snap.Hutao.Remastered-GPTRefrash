@@ -22,7 +22,8 @@ The calendar uses Ennead (api.ennead.cc) for events, challenges and wishes. Time
 The weekly card shows local birthdays and materials first. Yatta (gi.yatta.moe) supplies birthday corrections and new names. Yatta also maps game IDs to Chinese wiki names in other locales. Public requests omit your UID and cookies. The official news query uses a fixed placeholder. When offline, recent cached schedules can be used for up to a day. Expired events stay hidden.
 
 Public statistics and cloud services
-The Abyss and Theater tabs show voluntary Hutao Extended samples by period. Check the sample count before interpreting any rate. Refresh checks the service again. A cached report is labeled and expires after 48 hours. Local appearances use only the battle record selected on your PC. Wish statistics can also be empty. No automatic uploads or account migration occur.
+Open Spiral Abyss → Public statistics for YShelper character and team samples. Select a rate to sort, type a name to filter both lists and hover over a character for their constellation breakdown among appearances. Use By floor for Hutao Extended floor reports. Counts from different providers stay separate. Check each source, period, sample size and update time before interpreting a rate.
+Imaginarium Theater and public wish statistics can be empty. Refresh checks the service again. Cached Abyss and Theater reports expire after 48 hours. Local appearances use only the selected record on your PC. No automatic uploads or account migration occur. Settings → Check for updates reads stable releases from this GitHub repository. Run Update-Portable.cmd to install an update.
 The original Hutao Passport, remote wish backups and record uploads are unavailable. Export your wish history to UIGF. Do not send passwords, cookies, UID, database files or private logs to Discussions.
 https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.12.261228/docs/SERVICES.md
 
@@ -66,7 +67,8 @@ https://github.com/34736384/genshin-fps-unlock/releases/tag/v3.6.1
 每周日历先显示本地生日和材料，再通过 Yatta（gi.yatta.moe）补充、校正角色生日。其他语言还会通过 Yatta 把游戏条目 ID 对应到中文 Wiki 名称。以上公开请求不发送个人游戏 UID 或登录 Cookie，官方公告查询使用固定占位值。离线时最多使用一天内的日程缓存，已过期的活动自动隐藏。
 
 公开统计与云服务
-深境螺旋和幻想真境剧诗按期展示胡桃延续版用户自愿提交的样本。解读比例前请先看样本量。使用「刷新统计」可重新查询。缓存会标注来源，最多保留 48 小时供读取。本机出场次数来自本机所选战绩。祈愿统计也可能暂时没有样本。程序不会自动上传记录或迁移账号。
+打开「深境螺旋 → 公开统计」查看提瓦特小助手的角色与配队样本。点击比例列排序，输入角色名同时筛选两张表，悬停角色行可查看出场角色的命座分布。在「分层统计」中查看 Hutao Extended 的楼层报告。两个来源的样本各自计算，请先核对来源、期数、样本量和更新时间。
+幻想真境剧诗和祈愿的公开统计可能暂无样本。「刷新统计」会重新获取数据。深渊与剧诗的缓存最长使用 48 小时。本机出场次数只统计所选战绩，不会自动上传或迁移账号。「设置 → 检查更新」可查询本仓库的正式版，安装更新请运行 Update-Portable.cmd。
 旧版胡桃通行证、祈愿云备份和战绩上传不可用。请导出 UIGF 文件备份祈愿记录。切勿在讨论区发布密码、Cookie、UID、数据库或私人日志。
 https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.12.261228/docs/SERVICES.md
 

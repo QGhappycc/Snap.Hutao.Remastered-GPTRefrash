@@ -6303,4 +6303,25 @@ El inicio normal no está limitado por la compatibilidad de versión de Island; 
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>El pasaporte, las copias en la nube y la subida de combates no están disponibles. MiYouShe y HoYoLAB siguen funcionando. Exporta tu historial de deseos como archivo UIGF para guardarlo.</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>YShelper</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>Por piso</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>Personajes</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>Uso</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>Aparición</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>Posesión</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>Selecciona una tasa para ordenar. Las constelaciones solo incluyen personajes usados. Pasa el cursor para ver C0–C6. Consulta los datos de cada piso en «Por piso».</value>
+  </data>
 </root>

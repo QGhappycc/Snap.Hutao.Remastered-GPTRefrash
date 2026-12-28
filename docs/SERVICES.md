@@ -4,11 +4,12 @@
 
 ### Sources
 
-Open **Spiral Abyss → Statistics** to see the provider, period, sample size and available floors. This view works while signed out. The original Hutao Passport and cloud backup services remain offline. Back up your wish records locally before changing computers.
+Open **Spiral Abyss → Public statistics** to see the provider, period, sample size and character rates. This view works while signed out. The original Hutao Passport and cloud backup services remain offline. Back up your wish records locally before changing computers.
 
 | Feature | Data source and fallback |
 | --- | --- |
-| Abyss, Theater, current wish event and optional equipment pairings | The [Hutao Extended server](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server) at `hutao.dakang233.com` provides community aggregates. Availability varies by period. |
+| Abyss characters and teams | [YShelper](https://www.yshelper.com/#/pages/rank/rank) publishes aggregate counts at `api.yshelper.com`. Only character names, counts and constellation shares are shown. |
+| Abyss by floor, Theater, current wish event and optional equipment pairings | The [Hutao Extended server](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server) at `hutao.dakang233.com` provides community aggregates. Availability varies by period. |
 | Game data, images and guides | `static-hutao.dakang233.com` serves game metadata and assets. The [wangdage12 server](https://github.com/wangdage12/Snap.Server) at `htserver.wdg12.work` is a fallback for individual game PNG files. The metadata catalog includes community GitHub mirrors. |
 | Home | miHoYo and HoYoverse supply game news and monthly check-in rewards. Ennead supplies event dates, and Yatta supplements birthdays and names. |
 | Characters and weapons | Local game metadata, [Genshin Impact BWIKI](https://wiki.biligame.com/ys/), community pairings and guide links. |
@@ -18,10 +19,21 @@ We checked the [wangdage12 client](https://github.com/wangdage12/Snap.Hutao) and
 
 ### Abyss
 
-1. Select the current or previous period. **Refresh** requests a new report. The server changes Abyss periods on the 16th at 04:00 UTC+8.
-2. Check the sample count. A warning appears below 30 positive samples. The sample consists of community records and can be heavily biased. An omitted floor has no usable rows. No previous row means no change can be calculated.
-3. Usage divides records using a character on that floor by records on that floor owning the character. Appearance divides by all records on that floor. Ownership and constellation shares describe the provider's sample. Team counts distinguish the two halves.
-4. A local summary counts appearances in the selected personal record, at most once per battle. It lists up to four characters and has its own period label. These counts stay separate from the public rankings.
+**Public statistics** opens [YShelper](https://www.yshelper.com/#/pages/rank/rank). Select a rate heading to sort. Enter a character name to filter both characters and teams. Hover over a character for appearances, owners, valid records and C0–C6. Constellations cover only characters who appeared. The team table separates first-half and second-half counts.
+
+| Column | Calculation using this source alone |
+| --- | --- |
+| Usage | Character appearances divided by records owning that character |
+| Appearance | Character or team uses divided by valid records |
+| Ownership | Records owning the character divided by valid records |
+
+The client calculates the displayed percentages from counts. Rounding can differ from the provider's website. Team icons in the feed are matched as identifiers. The app uses local portraits and omits lineups it cannot identify.
+
+**By floor** opens Hutao Extended. This separate community sample has its own summary, floor rankings, team counts, ownership and constellations. Usage and appearance on a floor use the owners and records on that floor. Missing rows cannot support a comparison with the previous period. The app never combines denominators from these two providers.
+
+The period changes on the 16th at 04:00 UTC+8. **Previous** switches the period and **Refresh statistics** requests a new report. The app checks the reported start date for YShelper and the schedule ID for Hutao Extended. Reports with fewer than 30 positive samples carry a warning. Neither source represents the entire player base.
+
+A local summary on By floor counts characters in your selected personal record, at most once per battle. It lists up to four characters and identifies the record's own period.
 
 The app can reuse a report for 20 minutes. When a request fails, it can show a labeled cache from the same period for up to 48 hours. If the service reports no samples, the page says so. If the request fails or the period is invalid, check the PC clock and network, then refresh. A blank floor or a missing comparison cannot establish a zero usage rate.
 
@@ -99,11 +111,12 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 ### 数据来源
 
-打开**深境螺旋**的统计页签，无需登录即可查看来源、期数、样本量和有记录的楼层。原胡桃通行证和云备份仍不可用，换电脑前请先导出本机祈愿记录。
+打开「深境螺旋 → 公开统计」，无需登录即可查看来源、期数、样本量与角色比例。原胡桃通行证和云备份仍不可用，换电脑前请先导出本机祈愿记录。
 
 | 功能 | 来源与备用方案 |
 | --- | --- |
-| 深境螺旋、幻想真境剧诗、当期祈愿与部分装备搭配 | [Hutao Extended 服务端](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server)的 `hutao.dakang233.com` 提供社区汇总数据，各期样本量会有差异。 |
+| 深境螺旋的角色与配队汇总 | [提瓦特小助手](https://www.yshelper.com/#/pages/rank/rank)通过 `api.yshelper.com` 提供社区样本统计。 |
+| 深境螺旋分层统计、幻想真境剧诗、当期祈愿与部分装备搭配 | [Hutao Extended 服务端](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server)的 `hutao.dakang233.com` 提供社区汇总数据，各期样本量会有差异。 |
 | 游戏数据、图片与攻略 | `static-hutao.dakang233.com` 提供元数据和静态资源。单张游戏 PNG 可从 [wangdage12 的服务端](https://github.com/wangdage12/Snap.Server) `htserver.wdg12.work` 补取，元数据目录也收录了 GitHub 社区镜像。 |
 | 首页 | 米哈游和 HoYoverse 提供游戏公告及月度签到奖励，Ennead 提供活动日历，Yatta 补充生日和名称。 |
 | 角色与武器资料 | 本地元数据、[原神 BWIKI](https://wiki.biligame.com/ys/)、社区搭配样本与攻略链接。 |
@@ -113,10 +126,21 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 ### 深境螺旋
 
-1. 可以切换本期和上期，点击**刷新**可重新请求。统计服务按北京时间每月 16 日 04:00 切换期数。
-2. 先看样本量。有数据但不足 30 份时页面会提示样本较少。社区样本可能偏向特定玩家，不能推算全服情况。缺少记录的楼层不生成排行，缺少上期数据时不计算涨跌。
-3. 使用率的分母是该层持有该角色的记录数，出场率的分母是该层全部记录数，分子都是该层使用过该角色的记录数。持有率和命座分布以数据源的样本为准，配队次数按上半、下半区分。
-4. 本机摘要按所选个人战绩单独统计，标有对应期数，最多显示四位角色。每名角色每场战斗最多计一次，本机结果不会混入社区排名。
+**公开统计**显示[提瓦特小助手](https://www.yshelper.com/#/pages/rank/rank)的汇总样本。点击比例列名可排序，输入角色名称可同时筛选角色和队伍。鼠标悬停在角色行上可查看出场数、持有数、有效样本量和 C0–C6 分布。命座分布只计算出场角色。队伍页单列上半和下半次数。
+
+| 列名 | 同一来源内的计算方式 |
+| --- | --- |
+| 使用率 | 角色出场数 ÷ 持有该角色的记录数 |
+| 出场率 | 角色或队伍出场数 ÷ 有效样本量 |
+| 持有率 | 持有该角色的记录数 ÷ 有效样本量 |
+
+程序按原始次数计算百分比，四舍五入后可能和原站略有差异。配队中的头像地址仅用来匹配角色，展示时使用本机图标，无法识别的队伍会跳过。
+
+**分层统计**来自 Hutao Extended，单独提供概览、各层排行、配队次数、持有率和命座分布。分层使用率的分母为该层的持有记录数，分层出场率的分母为该层总记录数。上期没有可比数据时不计算涨跌。两个来源的样本量独立显示，不能合并计算。
+
+统计期数按北京时间每月 16 日 04:00 切换。点击「上期」可比较不同期数，点击「刷新统计」重新获取。提瓦特小助手按返回的起始日期核对期数，Hutao Extended 按期数编号核对。有数据但不足 30 份时会提示样本较少。两个来源都不能代表全服玩家。
+
+分层统计页的本机摘要按所选个人战绩单独计算，标有对应期数，最多显示四名角色。每名角色每场战斗最多计一次。
 
 20 分钟内可复用已获取的报告。联网失败时可回退到 48 小时内的同一期缓存，页面会标明缓存状态。“暂无公开样本”表示服务返回空数据。若提示获取失败，请先核对电脑日期、网络，再点击刷新。缺失数据不能解读成使用率为零。
 

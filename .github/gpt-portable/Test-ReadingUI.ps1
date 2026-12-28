@@ -75,7 +75,7 @@ function Confirm-ReadingState([string]$Id, [string]$NamePattern) {
     for ($attempt=0; $attempt -lt 16; $attempt++) {
         Start-Sleep -Milliseconds 650
         $rows = @(Get-ApplicationPeers)
-        $markers = @($rows.Id | Where-Object { $_ -match '^(Abyss|Theater|LegacyCloud|Wish|Wiki|Home|GameAnnouncement|Exception|AvatarSuggest|WeaponSuggest)' } | Sort-Object -Unique)
+        $markers = @($rows.Id | Where-Object { $_ -match '^(Community|Abyss|Theater|LegacyCloud|Wish|Wiki|Home|GameAnnouncement|Exception|AvatarSuggest|WeaponSuggest)' } | Sort-Object -Unique)
         $diagnostic = "elements=$($rows.Count) markers=$($markers -join ',')"
         if ((!$Id -or $rows.Id -contains $Id) -and ($rows.Name -match $NamePattern).Count -gt 0) { return }
     }

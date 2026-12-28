@@ -6307,4 +6307,25 @@
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>胡桃パスポート、祈願履歴のクラウド保存、戦績のアップロードは利用できません。米遊社と HoYoLAB は引き続き利用できます。祈願履歴から UIGF ファイルを出力してバックアップしてください。</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>YShelper</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>層別統計</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>キャラクター</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>使用率</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>出場率</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>所持率</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>列名を選んで並べ替えます。命ノ星座は出場したキャラのみが対象です。カーソルを合わせると C0～C6 が表示されます。各層の記録は「層別統計」で確認できます。</value>
+  </data>
 </root>

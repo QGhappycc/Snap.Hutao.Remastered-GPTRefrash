@@ -6303,4 +6303,25 @@ A inicialização normal não é limitada pelo suporte de versão do Island; a c
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>Passaporte, cópia das orações na nuvem e envio de batalhas estão indisponíveis. MiYouShe e HoYoLAB continuam funcionando. Exporte seu histórico de orações para um arquivo UIGF como cópia de segurança.</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>YShelper</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>Por piso</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>Personagens</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>Uso</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>Presença</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>Posse</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>Selecione uma taxa para ordenar. As constelações incluem apenas personagens usados. Passe o cursor para ver C0–C6. Veja os dados de cada piso em Por piso.</value>
+  </data>
 </root>

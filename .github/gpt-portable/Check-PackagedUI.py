@@ -25,6 +25,8 @@ def verify(pri):
                    "HomeGreeting", "GameAnnouncementPivot", "GameAnnouncementCard", "HomeEventsTab", "HomeGameNewsTab",
                    "HomeMiliastraTab", "HomeSignInStatus", "HomeSignInSummary", "HomeSignInGuest", "HomeSignInRetry",
                    "WikiAvatarPairings", "WikiWeaponPairings", "ViewPageSettingHomeAnnouncementRegionHeader",
+                   "CommunityStatisticsSummary", "CommunityOrderUsage", "CommunityCharacters", "CommunityTeams",
+                   "CommunitySwitchPeriod", "CommunityRefreshStatistics", "CommunityCharacterFilter",
                    "AbyssStatisticsSummary", "AbyssSwitchPeriod", "AbyssRefreshStatistics", "AbyssOverview",
                    "AbyssUsage", "AbyssAppearance", "AbyssTeams", "AbyssOwnership", "TheaterStatisticsSummary",
                    "WishStatisticsSummary", "LegacyCloudStatus", "PortableCheckUpdate", "WikiAvatarAbyss", "WikiWeaponAbyss"):

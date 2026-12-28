@@ -6385,4 +6385,25 @@ Ordinary launch does not require Island support. Compatibility is checked separa
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>Passport, cloud wish backups and battle uploads are unavailable. MiYouShe and HoYoLAB accounts still work. Export a UIGF file from Wish History to back up your local records.</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>YShelper</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>By floor</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>Characters</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>Usage</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>Ownership</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>Select a rate to sort. Constellations count only characters who appeared. Hover for C0–C6. See By floor for separate floor records.</value>
+  </data>
 </root>

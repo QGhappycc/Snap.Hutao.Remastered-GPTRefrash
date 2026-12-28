@@ -6307,4 +6307,25 @@ Normal başlatma Island sürüm desteğiyle sınırlı değildir; Island gelişt
   <data name="ViewStatsLegacyBody" xml:space="preserve">
     <value>Pasaport, bulutta dilek yedekleme ve savaş yükleme kullanılamıyor. MiYouShe ve HoYoLAB çalışmaya devam ediyor. Yedeklemek için dilek geçmişini UIGF dosyası olarak dışa aktar.</value>
   </data>
+  <data name="ViewStatsCommunity" xml:space="preserve">
+    <value>YShelper</value>
+  </data>
+  <data name="ViewStatsByFloor" xml:space="preserve">
+    <value>Kata göre</value>
+  </data>
+  <data name="ViewStatsCharacters" xml:space="preserve">
+    <value>Karakterler</value>
+  </data>
+  <data name="ViewStatsUsage" xml:space="preserve">
+    <value>Kullanım</value>
+  </data>
+  <data name="ViewStatsAppearance" xml:space="preserve">
+    <value>Katılım</value>
+  </data>
+  <data name="ViewStatsOwnership" xml:space="preserve">
+    <value>Sahiplik</value>
+  </data>
+  <data name="ViewStatsCommunityHint" xml:space="preserve">
+    <value>Sıralamak için bir oran seçin. Takımyıldızlar yalnızca savaşa giren karakterleri kapsar. C0–C6 için imleci satırın üzerine getirin. Kat verileri Kata göre sekmesindedir.</value>
+  </data>
 </root>
