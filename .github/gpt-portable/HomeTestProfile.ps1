@@ -7,7 +7,6 @@ function New-HomeTestProfile([string]$Version, [string]$Scenario) {
         'Snap::Hutao::UI::Home::Announcement::ActivityCalendar::Presented' = ($Scenario -ne 'Disabled')
         'Snap::Hutao::UI::Home::Card::Calendar::Presented' = $true
         'Snap::Hutao::UI::Home::Card::SignIn::Presented' = $true
-        'Snap::Hutao::Globalization::Region::Announcement' = 'cn_gf01'
     }
     foreach ($card in 'Achievement','DailyNote','GachaStatistics','LaunchGame','TravelersDiary') {
         $state["Snap::Hutao::UI::Home::Card::${card}::Presented"] = $false

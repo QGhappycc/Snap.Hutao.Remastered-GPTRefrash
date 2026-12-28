@@ -3,6 +3,7 @@ param(
     [Parameter(Mandatory)][string]$InstallRoot,
     [ValidateSet('Default','Preview','Disabled','Live','Offline','Cached')][string]$Scenario = 'Default',
     [string]$Origin = 'fresh',
+    [ValidateSet('cn_gf01','os_usa')][string]$Region = 'cn_gf01',
     [switch]$Explore
 )
 $ErrorActionPreference = 'Stop'
@@ -46,11 +47,11 @@ if ($upgraded) {
             if ($key -like 'Snap::Hutao::UI::Home::Card::*::Presented') { $state.Remove($key) }
         }
     }
-    if ($Scenario -eq 'Live') { $state['Snap::Hutao::Globalization::PrimaryLanguage'] = 'zh-CN' }
-    if ($Explore -and $Scenario -eq 'Cached') {
-        $state['Snap::Hutao::Globalization::PrimaryLanguage'] = 'en-US'
-    }
     [IO.File]::WriteAllText("$profile\settings.json", ($state | ConvertTo-Json -Depth 6), $utf8)
+    if ($Scenario -eq 'Live') {
+        python "$PSScriptRoot\Prepare-HomeLocale.py" $profile $Region
+        if ($LASTEXITCODE) { throw 'Unable to prepare a signed-out regional profile' }
+    }
 }
 
 if ($Scenario -notin 'Live','Offline') {
@@ -134,6 +135,8 @@ $birthdayVisible = $false
 $homeVisible = $false
 $previewVisible = $false
 $observedNames = @()
+$newsRetry = $false
+$rewardRetry = $false
 $lastScreen = ''
 try {
     if ($Scenario -in 'Offline','Cached') {
@@ -199,21 +202,38 @@ try {
         $lastScreen += " calendarDays=$days emptyDay=$emptyDay welcome=$welcome guest=$guest tabs=$tabs eventBanner=$banner"
         $homeVisible = $homeVisible -and $welcome -and $guest -and $tabs -and ($banner -or $Scenario -in 'Live','Offline')
         if ($Scenario -eq 'Live') {
-            $scheduleFile = Get-ChildItem -Path "$cache\schedule-*.json" | Select-Object -First 1
-            $birthdayFile = Get-ChildItem -Path "$cache\birthdays-*.json" | Select-Object -First 1
-            $newsFile = Get-ChildItem -Path "$cache\news-List-*.json" | Select-Object -First 1
-            $rewardFile = Get-ChildItem -Path "$cache\rewards-*.json" | Select-Object -First 1
-            if ($scheduleFile -and $birthdayFile -and $newsFile -and $rewardFile) {
+            if (!$newsRetry -and $ids -contains 'HomeNewsRetry') {
+                powershell.exe -NonInteractive -NoProfile -File "$PSScriptRoot\Test-ReadingUI.ps1" -ApplicationId $proc.Id -Version $version -Scenario RetryNews
+                if ($LASTEXITCODE) { throw 'Unable to retry public news' }
+                $newsRetry = $true
+            }
+            if (!$rewardRetry -and $ids -contains 'HomeSignInRetry') {
+                powershell.exe -NonInteractive -NoProfile -File "$PSScriptRoot\Test-ReadingUI.ps1" -ApplicationId $proc.Id -Version $version -Scenario RetryRewards
+                if ($LASTEXITCODE) { throw 'Unable to retry the public reward calendar' }
+                $rewardRetry = $true
+            }
+            $language,$roster,$site = if ($Region -eq 'os_usa') { 'en-us','en','os' } else { 'zh-cn','chs','cn' }
+            $scheduleFile = Get-Item "$cache\schedule-$language.json" -ErrorAction SilentlyContinue
+            $birthdayFile = Get-Item "$cache\birthdays-$roster.json" -ErrorAction SilentlyContinue
+            $newsFile = Get-Item "$cache\news-List-$Region-$language.json" -ErrorAction SilentlyContinue
+            $bodyFile = Get-Item "$cache\news-Content-$Region-$language.json" -ErrorAction SilentlyContinue
+            $rewardFile = Get-ChildItem "$cache\rewards-$site-$language-*.json" | Select-Object -First 1
+            if ($scheduleFile -and $birthdayFile -and $newsFile -and $rewardFile -and $bodyFile) {
                 $actual = Get-Content $newsFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
                 $eventRows = @($actual.data.list | Where-Object { $_.type_id -eq 1 } | ForEach-Object { $_.list })
-                $matches = @($eventRows | Where-Object { $_.subtitle -and $joined.Contains($_.subtitle) })
+                $content = Get-Content $bodyFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+                $matched = @($eventRows | Where-Object {
+                    $_.ann_id -in $content.data.list.ann_id -and $_.banner -match '^https://' -and
+                        (($_.subtitle -and $joined.Contains($_.subtitle)) -or ($_.title -and $joined.Contains($_.title)))
+                })
                 $month = Get-Content $rewardFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-                $homeVisible = $homeVisible -and $matches.Count -gt 0 -and $month.data.awards.Count -ge 28
+                $homeVisible = $homeVisible -and $matched.Count -gt 0 -and $month.data.awards.Count -ge 28
+                $lastScreen += " region=$Region events=$($matched.Count) rewards=$($month.data.awards.Count)"
                 $response = Get-Content $scheduleFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
                 $records = Get-Content $birthdayFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
                 $visible = @(@($response.events) + @($response.banners) + @($response.challenges) | Where-Object { $_.name -and $joined.Contains($_.name) })
                 if ($visible.Count -gt 0 -and @($records.data.items.PSObject.Properties).Count -gt 0 -and $homeVisible) {
-                    Write-Output "::notice::Windows signed-out Home matched $($visible.Count) calendar entries and $($matches.Count) official event cards with $($month.data.awards.Count) public check-in days"
+                    Write-Output "::notice::Windows signed-out Home $Region matched $($visible.Count) calendar entries and $($matched.Count) official event cards and details with $($month.data.awards.Count) public check-in days"
                     $ready = $true
                 }
             }
@@ -237,7 +257,7 @@ try {
         if ($recent.Count) { throw 'Expected to use the cache without a successful network refresh' }
         Write-Output '::notice::Offline Home retained an older event schedule and public birthday corrections'
     }
-    if ($Scenario -eq 'Live') {
+    if ($Scenario -eq 'Live' -and $Region -eq 'cn_gf01') {
         # Some hosted sessions do not expose DirectComposition pixels via PrintWindow.
         # The UI Automation and feed checks above are required on every worker.
         try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $proc.Id -Version $version }
@@ -263,5 +283,9 @@ try {
         if (!$proc.WaitForExit(5000)) { $proc.Kill(); $null = $proc.WaitForExit(5000) }
     }
     if ($block) { Remove-NetFirewallRule -Name $block.Name }
+    if ($Scenario -eq 'Preview' -and $ready -and !$upgraded) {
+        python "$PSScriptRoot\Prepare-HomeLocale.py" $profile seed
+        if ($LASTEXITCODE) { throw 'Unable to save the empty Home database' }
+    }
     if (!$upgraded -and (Test-Path "$root\App")) { [IO.Directory]::Delete("$root\App") }
 }

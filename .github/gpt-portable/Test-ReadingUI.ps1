@@ -3,7 +3,7 @@ using namespace System.Windows.Automation
 param(
     [Parameter(Mandatory)][int]$ApplicationId,
     [Parameter(Mandatory)][string]$Version,
-    [Parameter(Mandatory)][ValidateSet('Default','Offline','Cached')][string]$Scenario
+    [Parameter(Mandatory)][ValidateSet('Default','Offline','Cached','RetryNews','RetryRewards')][string]$Scenario
 )
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
@@ -81,7 +81,30 @@ function Confirm-ReadingState([string]$Id, [string]$NamePattern) {
     throw "Expected rendered content not found. $diagnostic"
 }
 
-if ($Scenario -eq 'Default') {
+function Invoke-ReadingButton([string]$AutomationId) {
+    $elements = @(Get-ApplicationPeers)
+    foreach ($row in $elements) {
+        if ($row.Id -ne $AutomationId) { continue }
+        $peer = $row.Peer
+        for ($level=0; $level -lt 7 -and $null -ne $peer; $level++) {
+            if ($peer.Current.ProcessId -ne $ApplicationId) { break }
+            $action = $null
+            if ($peer.Current.ControlType -eq [ControlType]::Button -and $peer.TryGetCurrentPattern([InvokePattern]::Pattern, [ref]$action)) {
+                $action.Invoke()
+                return
+            }
+            $peer = [TreeWalker]::ControlViewWalker.GetParent($peer)
+        }
+    }
+    throw "No selectable button for $AutomationId"
+}
+
+if ($Scenario -in 'RetryNews','RetryRewards') {
+    $phase = $Scenario
+    $button = if ($Scenario -eq 'RetryNews') { 'HomeNewsRetry' } else { 'HomeSignInRetry' }
+    Invoke-ReadingButton $button
+    Write-Output "::notice::Selected $button once after a public feed was unavailable"
+} elseif ($Scenario -eq 'Default') {
     $phase = 'Default card order'
     # Restrict the search to the content between the greeting and the Event card.
     # Several labels are duplicated by the side navigation pane.
@@ -97,7 +120,7 @@ if ($Scenario -eq 'Default') {
         if ($start -ge 0 -and $end -gt $start) {
             $tiles = $rows[$start..$end]
             $missing = @($headers | Where-Object { !($tiles.Name -match $_) })
-            if (!$missing.Count -and !($tiles.Name -match 'Event sample|Wish sample|Challenge sample')) {
+            if (!$missing.Count -and $tiles.Id -contains 'HomeGamePathPrompt' -and !($tiles.Name -match 'Event sample|Wish sample|Challenge sample')) {
                 $layout = $true
                 break
             }
@@ -113,6 +136,10 @@ if ($Scenario -eq 'Default') {
         Confirm-ReadingState '' "^Official $section (title|banner)$"
     }
     Write-Output '::notice::Selected Event, Game and Miliastra in the packaged app and matched their respective cards'
+    $phase = 'Use the setup card from an installation with no game path'
+    Invoke-ReadingButton 'HomeGamePathPrompt'
+    Confirm-ReadingState 'GamePathPicker' 'Select Game Path|选择游戏路径|選擇遊戲路徑'
+    Write-Output '::notice::Selected the Home setup card and reached the path picker without opening a file or starting a game'
 } else {
     $phase = 'Character wiki'
     Select-ReadingControl @('Character WIKI','角色资料','角色資料') '' $false
