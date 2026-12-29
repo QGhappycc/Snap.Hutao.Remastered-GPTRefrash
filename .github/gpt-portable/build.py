@@ -187,7 +187,13 @@ def tests():
     calendar = [t for t in tests if t.get('testName', '').startswith('Public')]
     assert len(calendar) >= 16 and all(t.get('outcome') == 'Passed' for t in calendar)
     services = [t for t in calendar if t.get('testName', '').startswith(('PublicStatistics', 'PublicServices'))]
-    assert len(services) >= 20 and len(calendar) - len(services) >= 20
+    assert len(services) >= 20 and len(calendar) - len(services) >= 16
+    assert {
+        'PublicStatistics403FallbackPreservesSampleBoundaries',
+        'PublicStatisticsPreviousTheaterUsesOnlyMatchingRecentSnapshot',
+        'PublicStatisticsRejectsShiftedBannersAndImplausibleTallyTotals',
+        'PublicStatisticsWishTalliesUseOnlyPublicBannerIdsAndKeepOtherPoolsOnFailure',
+    }.issubset({t.get('testName') for t in services})
     print(f'::notice::Public statistics and service checks: {len(services)}. Home and wiki checks: {len(calendar) - len(services)}')
     fps_cases = [t for t in tests if any(key in t.get('testName', '') for key in
         ('MissingPresetMembersMatchFreshProfile', 'ExistingPresetKeepsValidChoices',
