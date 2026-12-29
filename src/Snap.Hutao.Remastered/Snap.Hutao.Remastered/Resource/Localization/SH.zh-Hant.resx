@@ -6329,4 +6329,34 @@
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>點擊欄名排序。命座只統計出場角色，滑鼠停留可查看 C0–C6。各層資料見「分層統計」。</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>綺良良雲</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>持有率樣本 {0} 份，各層實際樣本可能更少</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>卡池</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>參與人數</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>祈願次數</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>五星數量</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>五星平均抽數</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>五星中位抽數</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>更新時間</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe 合併計算同期的兩個角色池。卡池日期以 UTC+8 顯示，更新時間為本機時間。下方物品明細來自另一組樣本。</value>
+  </data>
 </root>

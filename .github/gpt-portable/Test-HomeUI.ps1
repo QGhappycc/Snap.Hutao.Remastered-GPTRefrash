@@ -12,7 +12,7 @@ trap { Write-Output "::error::Home $Origin $Scenario line $($_.InvocationInfo.Sc
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
 $InstallRoot = (Resolve-Path -LiteralPath $InstallRoot).Path
 if (!$InstallRoot.StartsWith("$env:RUNNER_TEMP\", [StringComparison]::OrdinalIgnoreCase)) { throw 'Outside disposable work area' }
-$version = '0.2.12.261228'
+$version = '0.2.13.261228'
 if ((Get-Content "$InstallRoot\portable-version.txt" -Raw).Trim() -ne $version) { throw 'Unexpected portable version' }
 $exe = "$InstallRoot\App\Snap.Hutao.Remastered.exe"
 if ((Get-Item $exe).VersionInfo.ProductVersion -ne $version) { throw 'Unexpected executable version' }
@@ -20,7 +20,7 @@ if ((Get-Item $exe).VersionInfo.ProductVersion -ne $version) { throw 'Unexpected
 . "$PSScriptRoot/HomeTestProfile.ps1"
 $upgraded = $Origin -ne 'fresh'
 if ($upgraded) {
-    if ($Scenario -ne 'Default' -or $Origin -notmatch '^0\.(1\.3\.261225|2\.[4-9]\.261226|2\.1[01]\.261227)$' -or
+    if ($Scenario -ne 'Default' -or $Origin -notmatch '^0\.(1\.3\.261225|2\.[4-9]\.261226|2\.1[01]\.261227|2\.12\.261228)$' -or
         (Split-Path $InstallRoot -Leaf) -ne $Origin -or !(Test-Path "$InstallRoot\Snap.Hutao.Data\marker.txt")) {
         throw 'Not an isolated archived installation'
     }

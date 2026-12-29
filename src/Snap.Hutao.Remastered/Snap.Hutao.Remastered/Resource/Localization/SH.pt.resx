@@ -6324,4 +6324,34 @@ A inicialização normal não é limitada pelo suporte de versão do Island; a c
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>Selecione uma taxa para ordenar. As constelações incluem apenas personagens usados. Passe o cursor para ver C0–C6. Veja os dados de cada piso em Por piso.</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>Kirara Cloud</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>Posse com base em {0} registros. Cada piso pode ter menos.</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>Banner</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>Usuários</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>Orações</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>Itens 5★</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>Média até 5★</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>Mediana até 5★</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>Atualização</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe agrupa os dois banners de personagem. Datas em UTC+8 e atualização em horário local. Os detalhes de itens usam outra amostra.</value>
+  </data>
 </root>

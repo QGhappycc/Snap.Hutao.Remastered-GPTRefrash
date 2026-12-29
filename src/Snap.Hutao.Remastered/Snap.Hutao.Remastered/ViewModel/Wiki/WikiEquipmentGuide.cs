@@ -107,7 +107,7 @@ public sealed partial class WikiEquipmentGuide : ObservableObject
             await dispatcher.SwitchToMainThreadAsync();
             if (!token.IsCancellationRequested && !XamlApplicationLifetime.Exiting && names.Count > 0)
             {
-                Pairings = $"Hutao Extended · {SH.ViewSpiralAbyssHeader} #{sample.Info.Season} · {SH.FormatViewStatsSamples(sample.Info.Total)} · {string.Join(" / ", names)}";
+                Pairings = $"{Complex.StatisticsText.Source(sample.Provider)} · {SH.ViewSpiralAbyssHeader} #{sample.Info.Season} · {SH.FormatViewStatsSamples(sample.Info.Total)} · {string.Join(" / ", names)}";
             }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)

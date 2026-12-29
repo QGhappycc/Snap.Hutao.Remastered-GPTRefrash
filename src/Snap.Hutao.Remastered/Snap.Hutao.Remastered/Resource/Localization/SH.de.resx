@@ -6324,4 +6324,34 @@ Der normale Start ist nicht durch die Island-Versionsunterstützung eingeschrän
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>Zum Sortieren eine Quote auswählen. Sternbilder zählen nur eingesetzte Figuren. Für C0–C6 den Mauszeiger über eine Zeile bewegen. Ergebnisse pro Ebene stehen unter „Nach Ebene“.</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>Kirara Cloud</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>Besitzquote aus {0} Datensätzen. Pro Ebene können es weniger sein.</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>Gebet</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>Spieler</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>Gebete</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>5★-Objekte</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>Ø bis 5★</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>Median bis 5★</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>Stand</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe fasst beide Figurenbanner zusammen. Bannerzeiten in UTC+8, Aktualisierungen in Ortszeit. Die Objektdetails stammen aus einer anderen Stichprobe.</value>
+  </data>
 </root>

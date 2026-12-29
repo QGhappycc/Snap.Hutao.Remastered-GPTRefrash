@@ -6324,4 +6324,34 @@
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>เลือกอัตราเพื่อจัดเรียง กลุ่มดาวนับเฉพาะตัวละครที่ลงสนาม วางเมาส์เพื่อดู C0–C6 ดูข้อมูลแต่ละชั้นที่แท็บแยกตามชั้น</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>Kirara Cloud</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>อัตราครอบครองจาก {0} รายการ แต่ละชั้นอาจมีตัวอย่างน้อยกว่า</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>ตู้</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>ผู้เล่น</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>คำอธิษฐาน</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>ไอเทม 5★</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>เฉลี่ยถึง 5★</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>มัธยฐานถึง 5★</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>อัปเดต</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe รวมข้อมูลตู้ตัวละครทั้งสองตู้ วันที่ตู้ใช้ UTC+8 เวลาอัปเดตเป็นเวลาท้องถิ่น รายละเอียดไอเทมมาจากกลุ่มตัวอย่างอื่น</value>
+  </data>
 </root>

@@ -8,6 +8,7 @@ $emptyReport = 'No public samples|暂无公开样本|暫無公開樣本'
 $hasSamples = 'Sample size |样本 [0-9]|樣本 [0-9]'
 $minor = 'Small sample|样本较少|樣本較少'
 $stored = 'Cached|缓存|快取'
+$kirara = '^(Kirara Cloud|绮良良云|綺良良雲)'
 $periodTabs = @('Public statistics','公开统计','公開統計')
 
 function Confirm-Community([int]$Period, [int]$Total) {
@@ -71,14 +72,16 @@ function Confirm-Statistics([string]$Page, [int]$Period, [bool]$Previous = $fals
     for ($i = 0; $i -lt 38; $i++) {
         Start-Sleep -Milliseconds 550
         $rows = @(Get-ApplicationPeers)
-        $summary = ($rows | Where-Object { $_.Id -eq ($Page + 'StatisticsSummary') -and $_.Name -match '^Hutao Extended' } | Select-Object -First 1).Name
+        $summary = ($rows | Where-Object { $_.Id -eq ($Page + 'StatisticsSummary') -and $_.Name -match "$kirara|^Hutao Extended" } | Select-Object -First 1).Name
         if (!$summary -or ($Period -and $summary -notmatch "#$Period\b")) { continue }
         $refresh = $rows | Where-Object { $_.Id -eq ($Page + 'RefreshStatistics') } | Select-Object -First 1
         if (!$refresh -or !$refresh.Peer.Current.IsEnabled) { continue }
-        if ($Page -ne 'Wish' -and $rows.Id -notcontains ($Page + 'SwitchPeriod')) { continue }
-        if ($Scenario -eq 'Offline' -or $Page -eq 'Wish') {
+        if ($rows.Id -notcontains ($Page + 'SwitchPeriod')) { continue }
+        if ($Scenario -eq 'Offline' -or ($Page -eq 'Wish' -and $Scenario -eq 'Cached')) {
             if ($summary -notmatch $missing -or $summary -match $stored) { throw "$Page should have an unavailable label without a report" }
         } elseif ($Scenario -eq 'Cached') {
+            if ($Previous -and $summary -notmatch '^Hutao Extended') { throw "Wrong historical $Page cache source" }
+            if (!$Previous -and $summary -notmatch $kirara) { throw "Wrong current $Page cache source" }
             if ($summary -notmatch $stored) { throw "$Page should show a labeled cached report" }
             if ($Previous) {
                 if ($summary -notmatch $emptyReport) { throw "$Page should have no previous samples" }
@@ -87,6 +90,12 @@ function Confirm-Statistics([string]$Page, [int]$Period, [bool]$Previous = $fals
                 if ($summary -notmatch $minor -or $summary -notmatch "(Sample size |样本 |樣本 )$count\b") { throw "Missing $Page sample size or warning" }
                 if ($Page -eq 'Abyss' -and $summary -notmatch '(Floors with records |有记录的楼层 |有紀錄的樓層 )11\b') { throw 'Missing floor 11' }
             }
+        } elseif ($Page -eq 'Wish') {
+            if ($summary -notmatch $kirara -or $summary -notmatch '[1-9][0-9]* (wishes counted|次祈愿|次祈願)') { throw 'Missing live Kirara item count' }
+        } elseif (!$Previous -or $Page -eq 'Abyss') {
+            if ($summary -notmatch $kirara -or $summary -notmatch $hasSamples) { throw "Missing live $Page sample from Kirara" }
+            if ($rows.Id -notcontains ($Page + 'Overview')) { continue }
+            if ($Page -eq 'Abyss' -and $summary -notmatch 'Floors with records|有记录的楼层|有紀錄的樓層') { throw 'No populated live floors' }
         } elseif ($summary -notmatch "$missing|$emptyReport|$hasSamples") {
             throw "Unknown $Page public report state"
         }
@@ -140,7 +149,7 @@ foreach ($page in 'Abyss','Theater') {
             Start-Sleep -Milliseconds 800
             Confirm-Community $period 8
         }
-        $phase = 'Open separate Hutao Extended floor statistics'
+        $phase = 'Open separate floor statistics'
         Select-ReadingControl @('By floor','分层统计','分層統計') 'AbyssStatisticsTab' $true
     }
     Confirm-Statistics $page $period
@@ -170,6 +179,10 @@ foreach ($page in 'Abyss','Theater') {
             catch { Write-Output '::notice::No separate signed-out public Abyss preview on this worker' }
         }
     }
+    if ($Scenario -eq 'Live' -and $page -eq 'Theater' -and $Region -eq 'cn_gf01') {
+        try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $ApplicationId -Version $Version -Theater }
+        catch { Write-Output '::notice::No separate signed-out Theater preview on this worker' }
+    }
     $phase = "$page previous period"
     Invoke-ReadingButton ($page + 'SwitchPeriod')
     Confirm-Statistics $page ($period - 1) $true
@@ -183,14 +196,53 @@ foreach ($page in 'Abyss','Theater') {
         Confirm-Statistics $page $period
     }
 }
-if ($Scenario -eq 'Cached') {
-    $phase = 'Open public wishes with a local empty archive'
-    Select-ReadingControl @('Wish History','祈愿记录','祈願紀錄') '' $false
-    Select-ReadingControl $periodTabs 'WishStatisticsTab' $true
-    Confirm-Statistics 'Wish' 0
-    Invoke-ReadingButton 'WishRefreshStatistics'
-    Confirm-Statistics 'Wish' 0
+function Confirm-Tally([bool]$Previous) {
+    $period = if ($Previous) { 'Previous|上期' } else { 'Current|本期' }
+    for ($i = 0; $i -lt 55; $i++) {
+        Start-Sleep -Milliseconds 500
+        $rows = @(Get-ApplicationPeers)
+        $label = ($rows | Where-Object { $_.Id -eq 'WishTallySummary' -and $_.Name -match '^Paimon\.moe' } | Select-Object -First 1).Name
+        if (!$label -or $label -notmatch $period) { continue }
+        $action = $rows | Where-Object { $_.Id -eq 'WishSwitchPeriod' } | Select-Object -First 1
+        if (!$action -or !$action.Peer.Current.IsEnabled) { continue }
+        $counts = @($rows | Where-Object { $_.Id -eq 'WishTallyPulls' } | ForEach-Object { [long]($_.Name -replace '[^\d]','') })
+        if ($Scenario -eq 'Offline') {
+            if ($label -notmatch $missing -or $counts.Count -or $label -match $stored) { throw 'Expected no tally or cache when offline' }
+        } else {
+            if (!$counts.Count -or $rows.Id -notcontains 'WishTallyUsers' -or $rows.Id -notcontains 'WishTallyLegendary' -or
+                $rows.Id -notcontains 'WishTallyAverage' -or $rows.Id -notcontains 'WishTallyMedian') { continue }
+            if ($Scenario -eq 'Cached') {
+                if ($label -notmatch $stored) { throw 'Missing Tally cache label' }
+                if ($Previous -and ($counts.Count -ne 1 -or $counts[0] -ne 321)) { throw 'Incorrect prior Tally cache' }
+                if (!$Previous -and ($counts.Count -ne 2 -or $counts -notcontains 901 -or $counts -notcontains 432)) { throw 'Incorrect current Tally cache' }
+            } elseif ($counts.Count -lt 2 -or ($counts | Measure-Object -Maximum).Maximum -lt 100000) { throw 'Missing large live character and weapon samples' }
+        }
+        if ($Previous -and $rows.Id -contains 'WishStatisticsSummary') { throw 'Current item totals leaked into previous Tally' }
+        Write-Output "::notice::Signed-out $Scenario $label, separate banner counts $($counts -join '/')"
+        return
+    }
+    $seen = @($rows.Id | Where-Object { $_ -match '^(GuestWish|Wish|Exception)' } | Sort-Object -Unique)
+    throw "No Paimon.moe Tally for $period. Visible controls $($seen -join ',')"
 }
+
+$phase = 'Open public wishes without an account'
+Select-ReadingControl @('Wish History','祈愿记录','祈願紀錄') '' $false
+$wishTab = if ($Scenario -eq 'Cached') { 'WishStatisticsTab' } else { 'GuestWishStatisticsTab' }
+Select-ReadingControl $periodTabs $wishTab $true
+Confirm-Tally $false
+Confirm-Statistics 'Wish' 0
+if ($Scenario -eq 'Live' -and $Region -eq 'cn_gf01') {
+    try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $ApplicationId -Version $Version -Wishes }
+    catch { Write-Output '::notice::No separate signed-out wish preview on this worker' }
+}
+$phase = 'Previous and current public wish banners'
+Invoke-ReadingButton 'WishSwitchPeriod'
+Confirm-Tally $true
+Invoke-ReadingButton 'WishSwitchPeriod'
+Confirm-Tally $false
+Invoke-ReadingButton 'WishRefreshStatistics'
+Confirm-Tally $false
+Confirm-Statistics 'Wish' 0
 $phase = 'Legacy cloud notice without a sign-in form'
 Select-ReadingControl @('Hutao Passport','胡桃通行证','胡桃通行證') '' $false
 Confirm-ReadingState 'LegacyCloudStatus' 'UIGF'

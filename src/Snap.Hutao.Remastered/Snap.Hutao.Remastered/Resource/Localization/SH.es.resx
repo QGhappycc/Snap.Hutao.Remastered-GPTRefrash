@@ -6324,4 +6324,34 @@ El inicio normal no está limitado por la compatibilidad de versión de Island; 
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>Selecciona una tasa para ordenar. Las constelaciones solo incluyen personajes usados. Pasa el cursor para ver C0–C6. Consulta los datos de cada piso en «Por piso».</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>Kirara Cloud</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>Muestra de posesión de {0} registros. Cada piso puede tener menos.</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>Gachapón</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>Usuarios</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>Deseos</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>Objetos 5★</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>Media hasta 5★</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>Mediana hasta 5★</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>Actualización</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe agrupa los dos gachapones de personaje. Fechas en UTC+8, actualización en hora local. El detalle de objetos usa otra muestra.</value>
+  </data>
 </root>

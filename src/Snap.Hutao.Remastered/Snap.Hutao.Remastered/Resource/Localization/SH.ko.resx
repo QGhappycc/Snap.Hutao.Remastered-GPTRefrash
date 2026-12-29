@@ -6324,4 +6324,34 @@
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>열 제목을 눌러 정렬하세요. 운명의 자리는 출전한 캐릭터만 집계합니다. 마우스를 올리면 C0–C6이 표시됩니다. 각 층의 기록은 층별 통계에서 확인하세요.</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>키라라 클라우드</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>보유율 표본 {0}건. 층별 표본은 더 적을 수 있습니다.</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>기원</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>참여자</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>기원 횟수</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>5★ 획득 수</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>5★ 평균 횟수</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>5★ 중앙값</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>업데이트</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe는 두 캐릭터 기원을 합산합니다. 일정은 UTC+8, 업데이트는 현지 시간입니다. 하단 아이템 내역은 별도 표본입니다.</value>
+  </data>
 </root>

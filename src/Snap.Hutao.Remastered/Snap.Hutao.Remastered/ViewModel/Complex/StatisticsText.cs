@@ -1,10 +1,20 @@
 // Licensed under the MIT license.
 
+using Snap.Hutao.Remastered.Service.Hutao;
+
 namespace Snap.Hutao.Remastered.ViewModel.Complex;
 
 internal static class StatisticsText
 {
-    internal static string Report(int season, int? count, string? updated, bool cached, bool last, string source = "Hutao Extended")
+    internal static string Source(StatisticsProvider provider) => provider switch
+    {
+        StatisticsProvider.Kirara => SH.ViewStatsKirara,
+        StatisticsProvider.Extended => "Hutao Extended",
+        StatisticsProvider.Paimon => "Paimon.moe",
+        _ => $"{SH.ViewStatsKirara} / Hutao Extended",
+    };
+
+    internal static string Report(int season, int? count, string? updated, bool cached, bool last, string source)
     {
         string period = last ? SH.ViewStatsPrevious : SH.ViewStatsCurrent;
         string result = count switch

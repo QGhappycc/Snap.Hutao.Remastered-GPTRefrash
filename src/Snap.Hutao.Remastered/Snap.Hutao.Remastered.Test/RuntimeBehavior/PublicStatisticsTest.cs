@@ -79,6 +79,8 @@ public sealed class PublicStatisticsTest
         using PublicFeedClient client = new(handler, new Clock());
         PublicReport<AbyssSample> result = await client.GetAbyssAsync(folder.Path, false, false, default);
         Assert.IsFalse(result.Cached);
+        Assert.AreEqual(StatisticsProvider.Kirara, result.Provider);
+        Assert.IsTrue(handler.Calls.All(uri => uri.GetLeftPart(UriPartial.Authority) == PublicServiceRoutes.Kirara));
         Assert.IsNotNull(result.Data);
         Assert.IsFalse(result.Data.Partial);
         Assert.AreEqual(5, handler.Calls.Count);
@@ -97,7 +99,7 @@ public sealed class PublicStatisticsTest
         PublicReport<AbyssSample> last = await client.GetAbyssAsync(folder.Path, true, false, default);
         Assert.AreEqual(0, last.Data?.Summary.SpiralAbyssTotal);
         Assert.AreEqual(0, last.Data?.Usage.Count);
-        Assert.AreEqual(6, handler.Calls.Count);
+        Assert.AreEqual(7, handler.Calls.Count);
         Assert.AreEqual("?Last=True", handler.Calls.Last().Query);
     }
 
@@ -117,7 +119,7 @@ public sealed class PublicStatisticsTest
         Assert.IsTrue(File.Exists(folder.Abyss));
         File.SetLastWriteTimeUtc(folder.Abyss, Now.UtcDateTime);
         Assert.IsTrue((await client.GetAbyssAsync(folder.Path, false, false, default)).Cached);
-        Assert.AreEqual(10, handler.Calls.Count);
+        Assert.AreEqual(15, handler.Calls.Count);
         handler.Fail = "Combination";
         PublicReport<AbyssSample> cached = await client.GetAbyssAsync(folder.Path, false, true, default);
         Assert.IsTrue(cached.Cached);
@@ -156,10 +158,10 @@ public sealed class PublicStatisticsTest
         Handler handler = new();
         using PublicFeedClient client = new(handler, new Clock());
         Assert.AreEqual(0, (await client.GetTheaterAsync(folder.Path, false, true, default)).Data?.Records);
-        Assert.AreEqual(0, (await client.GetWishStatisticsAsync(default))?.AvatarEvent.Count);
+        Assert.AreEqual(0, (await client.GetWishStatisticsAsync(default)).Data?.AvatarEvent.Count);
         handler.Fail = "Statistics";
         Assert.IsNull((await client.GetTheaterAsync(folder.Path, true, true, default)).Data);
-        Assert.IsNull(await client.GetWishStatisticsAsync(default));
+        Assert.IsNull((await client.GetWishStatisticsAsync(default)).Data);
         Assert.IsNull(PublicStatistics.ReadWishes(Json("{}")));
         var row = PublicStatistics.ReadWishes(Json("""
             {"Status":0,"PullsEnumerated":9,"AvatarEvent":[{"Item":10000005,"Count":6}],"AvatarEvent2":[],
@@ -212,10 +214,10 @@ public sealed class PublicStatisticsTest
     public void PublicServicesCheckOnlyTheStablePortableReleaseWithAnUploadedFullArchive()
     {
         const string release = """
-            {"tag_name":"v0.2.12.261228","draft":false,"prerelease":false,"assets":[
-             {"name":"Snap.Hutao.Remastered-0.2.12.261228-Portable-Full-win-x64.zip","state":"uploaded","size":123}]}
+            {"tag_name":"v0.2.13.261228","draft":false,"prerelease":false,"assets":[
+             {"name":"Snap.Hutao.Remastered-0.2.13.261228-Portable-Full-win-x64.zip","state":"uploaded","size":123}]}
             """;
-        Assert.AreEqual(new Version(0, 2, 12, 261228), PublicFeedClient.ReadPortableVersion(Json(release)));
+        Assert.AreEqual(new Version(0, 2, 13, 261228), PublicFeedClient.ReadPortableVersion(Json(release)));
         foreach (string invalid in new[] { "{}", "null", release.Replace("false", "true"), release.Replace("261228", "261232"),
             release.Replace("v0.2.", "v0.1."), release.Replace("uploaded", "processing"), release.Replace("Full", "Update"),
             release.Replace("123}", "0}"), release.Replace("261228", "26122") })
@@ -313,6 +315,196 @@ public sealed class PublicStatisticsTest
         Assert.IsNull((await client.GetCommunityAsync(folder.Path, false, false, default)).Data);
     }
 
+    [TestMethod]
+    public async Task PublicStatistics403FallbackPreservesSampleBoundaries()
+    {
+        using Folder folder = new();
+        Handler handler = new() { DifferentSamples = true, BlockOrigin = PublicServiceRoutes.Kirara };
+        using PublicFeedClient client = new(handler, new Clock());
+        PublicReport<AbyssSample> other = await client.GetAbyssAsync(folder.Path, false, true, default);
+        Assert.AreEqual(StatisticsProvider.Extended, other.Provider);
+        Assert.AreEqual(0.6, other.Data!.Usage.Single().Rates[10000003]);
+        Assert.IsFalse(File.Exists(folder.Abyss));
+        Assert.AreEqual(StatisticsProvider.Extended, (await client.GetWishStatisticsAsync(default)).Provider);
+        Assert.AreEqual(StatisticsProvider.Extended, (await client.GetTheaterAsync(folder.Path, false, true, default)).Provider);
+        handler.Calls.Clear();
+        handler.BlockOrigin = PublicServiceRoutes.Api;
+        PublicReport<AbyssSample> primary = await client.GetAbyssAsync(folder.Path, false, true, default);
+        Assert.AreEqual(StatisticsProvider.Kirara, primary.Provider);
+        Assert.AreEqual(0.5, primary.Data!.Usage.Single().Rates[10000003]);
+        Assert.IsTrue(File.Exists(folder.Abyss));
+        var wishes = await client.GetWishStatisticsAsync(default);
+        Assert.AreEqual(StatisticsProvider.Kirara, wishes.Provider);
+        Assert.AreEqual(4L, PublicStatistics.PullCount(wishes.Data!));
+        var theater = await client.GetTheaterAsync(folder.Path, false, true, default);
+        Assert.AreEqual(StatisticsProvider.Kirara, theater.Provider);
+        Assert.AreEqual(21, theater.Data?.Records);
+        Assert.IsTrue(handler.Calls.All(uri => uri.GetLeftPart(UriPartial.Authority) == PublicServiceRoutes.Kirara));
+        Assert.AreEqual("", handler.Calls.Last().Query);
+        handler.Calls.Clear();
+        handler.BlockOrigin = null;
+        Assert.IsNull((await client.GetTheaterAsync(folder.Path, true, true, default)).Data);
+        Assert.AreEqual(PublicServiceRoutes.Api + "/RoleCombat/Statistics?Last=True", handler.Calls.Single().AbsoluteUri);
+    }
+
+    [TestMethod]
+    public async Task PublicStatisticsPreviousTheaterUsesOnlyMatchingRecentSnapshot()
+    {
+        using Folder folder = new();
+        Clock clock = new() { Value = new(2026, 12, 31, 19, 59, 0, TimeSpan.Zero) };
+        Handler handler = new() { DifferentSamples = true };
+        using PublicFeedClient client = new(handler, clock);
+        Assert.AreEqual(32, (await client.GetTheaterAsync(folder.Path, false, true, default)).Data?.Schedule);
+        string file = Path.Combine(folder.Path, "PublicStatistics", "kirara-theater-32.json");
+        File.SetLastWriteTimeUtc(file, clock.Value.UtcDateTime);
+        clock.Value = clock.Value.AddMinutes(2);
+        handler.Calls.Clear();
+        var prior = await client.GetTheaterAsync(folder.Path, true, false, default);
+        Assert.AreEqual(32, prior.Data?.Schedule);
+        Assert.IsTrue(prior.Cached);
+        Assert.AreEqual(0, handler.Calls.Count);
+        Assert.IsNull((await client.GetTheaterAsync(folder.Path, false, true, default)).Data);
+        handler.Fail = "Statistics";
+        clock.Value = clock.Value.AddHours(49);
+        Assert.IsNull((await client.GetTheaterAsync(folder.Path, true, true, default)).Data);
+    }
+
+    private const string Banners = """
+        export const banners = {
+          characters: [
+            {
+              start: '2026-11-24 18:00:00',
+              end: '2026-12-15 14:59:59',
+            },
+            // {
+            //   start: '2026-11-24 18:00:00',
+            // },
+            {
+              start: '2026-12-16 06:00:00',
+              end: '2027-01-05 17:59:59',
+            },
+          ],
+          weapons: [
+            {
+              start: '2026-12-16 06:00:00',
+              end: '2027-01-05 17:59:59',
+            },
+          ],
+          chronicled: [
+            {
+              start: '2026-04-16 06:00:00',
+              end: '2026-05-05 17:59:59',
+            },
+          ],
+        };
+        """;
+
+    private const string Tally = """
+        {"time":"2026-12-28T02:00:00+00:00","total":{"all":100,"users":4,"legendary":2,"rare":11},
+         "pityAverage":{"legendary":57.5},"median":{"legendary":65},"pullByDay":[
+          {"day":"2026-12-16T23:00:00.000Z"},{"day":"2026-12-17T23:00:00.000Z"}]}
+        """;
+
+    [TestMethod]
+    public void PublicStatisticsRejectsShiftedBannersAndImplausibleTallyTotals()
+    {
+        Assert.IsNull(PublicFeedClient.NormalizeBannerDirectory(Banners.Replace("start:", "other:")));
+        Assert.IsNull(PublicFeedClient.NormalizeBannerDirectory(Banners.Replace("    {", "    ...other,")));
+        Assert.IsNull(PublicFeedClient.NormalizeBannerDirectory(Banners.Replace("'2026-11-24 18:00:00'", "getDate()")));
+        using JsonDocument shifted = JsonDocument.Parse(PublicFeedClient.NormalizeBannerDirectory(
+            Banners.Replace("2026-12-15", "2026-12-21"))!);
+        Assert.IsNull(PublicFeedClient.ReadBannerDirectory(shifted.RootElement));
+        using JsonDocument valid = JsonDocument.Parse(PublicFeedClient.NormalizeBannerDirectory(Banners)!);
+        var entries = PublicFeedClient.ReadBannerDirectory(valid.RootElement)!;
+        Assert.AreEqual(300002, entries[1].Id);
+        Assert.AreEqual(100L, PublicFeedClient.ReadWishTally(Json(Tally), entries[1], Now)?.Pulls);
+        Assert.IsNull(PublicFeedClient.ReadWishTally(Json(Tally), entries[0], Now));
+        foreach (string bad in new[] { Tally.Replace("100", "6"), Tally.Replace("57.5", "81"), Tally.Replace(":4,", ":-1,"),
+            Tally.Replace("12-28", "12-30"), Tally.Replace("12-17", "12-15"), Tally.Replace("12-16", "11-16"), "{}" })
+        {
+            Assert.IsNull(PublicFeedClient.ReadWishTally(Json(bad), entries[2], Now));
+        }
+    }
+
+    [TestMethod]
+    public async Task PublicStatisticsWishTalliesUseOnlyPublicBannerIdsAndKeepOtherPoolsOnFailure()
+    {
+        using Folder folder = new();
+        TallyHandler handler = new();
+        Clock clock = new();
+        using PublicFeedClient client = new(handler, clock);
+        var current = await client.GetWishTalliesAsync(folder.Path, false, false, default);
+        Assert.AreEqual(StatisticsProvider.Paimon, current.Provider);
+        Assert.IsTrue(current.Data!.Partial);
+        Assert.AreEqual(300002, current.Data.Rows.Single().Banner.Id);
+        CollectionAssert.AreEqual(new[] { "?banner=300002", "?banner=400001" }, handler.Queries);
+        handler.Queries.Clear();
+        handler.IncludeWeapon = true;
+        var complete = await client.GetWishTalliesAsync(folder.Path, false, true, default);
+        Assert.IsFalse(complete.Data!.Partial);
+        Assert.AreEqual(2, complete.Data.Rows.Count);
+        handler.Queries.Clear();
+        var previous = await client.GetWishTalliesAsync(folder.Path, true, true, default);
+        Assert.AreEqual(300001, previous.Data!.Rows.Single().Banner.Id);
+        CollectionAssert.AreEqual(new[] { "?banner=300001" }, handler.Queries);
+        foreach (string file in Directory.GetFiles(Path.Combine(folder.Path, "PublicStatistics")))
+        {
+            File.SetLastWriteTimeUtc(file, Now.UtcDateTime);
+            Assert.IsFalse((await File.ReadAllTextAsync(file)).Contains("export const", StringComparison.Ordinal));
+        }
+
+        handler.Offline = true;
+        clock.Value = Now.AddHours(47);
+        var offline = await client.GetWishTalliesAsync(folder.Path, false, true, default);
+        Assert.IsTrue(offline.Cached);
+        Assert.AreEqual(2, offline.Data!.Rows.Count);
+        clock.Value = Now.AddHours(49);
+        Assert.IsNull((await client.GetWishTalliesAsync(folder.Path, false, true, default)).Data);
+        handler.Offline = false;
+        handler.Queries.Clear();
+        clock.Value = new(2027, 1, 5, 10, 0, 0, TimeSpan.Zero);
+        Assert.AreEqual(0, (await client.GetWishTalliesAsync(folder.Path, false, true, default)).Data!.Rows.Count);
+        Assert.AreEqual(0, handler.Queries.Count);
+        using CancellationTokenSource cancel = new();
+        cancel.Cancel();
+        await Assert.ThrowsAsync<OperationCanceledException>(() => client.GetWishTalliesAsync(folder.Path, false, false, cancel.Token));
+    }
+
+    private sealed class TallyHandler : HttpMessageHandler
+    {
+        public List<string> Queries { get; } = [];
+
+        public bool Offline { get; set; }
+
+        public bool IncludeWeapon { get; set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Assert.AreEqual(HttpMethod.Get, request.Method);
+            Assert.IsNull(request.Content);
+            Assert.IsFalse(request.Headers.Any());
+            Uri uri = request.RequestUri!;
+            string text = Banners;
+            if (uri.AbsoluteUri != "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/src/data/banners.js")
+            {
+                Assert.AreEqual("https://api.paimon.moe/wish", uri.GetLeftPart(UriPartial.Path));
+                Queries.Add(uri.Query);
+                text = uri.Query switch
+                {
+                    "?banner=300002" => Tally,
+                    "?banner=400001" => IncludeWeapon ? Tally : "<html>Service unavailable</html>",
+                    "?banner=300001" => Tally.Replace("12-16", "11-24").Replace("12-17", "11-25"),
+                    _ => throw new InvalidOperationException(),
+                };
+            }
+
+            return Task.FromResult(new HttpResponseMessage(Offline ? HttpStatusCode.Forbidden : HttpStatusCode.OK)
+            {
+                Content = new StringContent(text),
+            });
+        }
+    }
+
     private sealed class CommunityHandler : HttpMessageHandler
     {
         public List<string> Queries { get; } = [];
@@ -352,7 +544,7 @@ public sealed class PublicStatisticsTest
     {
         public string Path { get; } = Directory.CreateTempSubdirectory().FullName;
 
-        public string Abyss => System.IO.Path.Combine(Path, "PublicStatistics", "abyss-126.json");
+        public string Abyss => System.IO.Path.Combine(Path, "PublicStatistics", "kirara-abyss-126.json");
 
         public void Dispose() => Directory.Delete(Path, true);
     }
@@ -363,6 +555,10 @@ public sealed class PublicStatisticsTest
 
         public string? Fail { get; set; }
 
+        public string? BlockOrigin { get; set; }
+
+        public bool DifferentSamples { get; set; }
+
         public Action? MidFlight { get; init; }
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
@@ -371,8 +567,14 @@ public sealed class PublicStatisticsTest
             Assert.IsNull(request.Content);
             Assert.IsFalse(request.Headers.Any());
             Uri uri = request.RequestUri!;
-            Assert.AreEqual(PublicServiceRoutes.Api, uri.GetLeftPart(UriPartial.Authority));
+            string origin = uri.GetLeftPart(UriPartial.Authority);
+            Assert.IsTrue(origin is PublicServiceRoutes.Kirara or PublicServiceRoutes.Api);
             Calls.Add(uri);
+            if (BlockOrigin == origin)
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Forbidden));
+            }
+
             if (Fail is not null && uri.AbsolutePath.Contains(Fail, StringComparison.Ordinal))
             {
                 throw new HttpRequestException(HttpRequestError.SecureConnectionError, "Fixture");
@@ -389,6 +591,24 @@ public sealed class PublicStatisticsTest
                 "/GachaLog/Statistics/CurrentEventStatistics" => """{"Status":0,"AvatarEvent":[],"AvatarEvent2":[],"WeaponEvent":[],"Chronicled":[],"PullsEnumerated":0}""",
                 _ => throw new InvalidOperationException(uri.AbsolutePath),
             };
+            if (DifferentSamples)
+            {
+                if (uri.AbsolutePath == "/RoleCombat/Statistics")
+                {
+                    data = """{"ScheduleId":32,"RecordTotal":21,"Timestamp":1798430700037,"BackupAvatarRates":[{"Item":10000003,"Rate":0.5}]}""";
+                }
+
+                if (uri.AbsolutePath.StartsWith("/GachaLog/", StringComparison.Ordinal))
+                {
+                    data = """{"Status":0,"AvatarEvent":[{"Item":10000005,"Count":4}],"AvatarEvent2":[],"WeaponEvent":[],"Chronicled":[],"PullsEnumerated":15000000}""";
+                }
+
+                if (origin == PublicServiceRoutes.Api)
+                {
+                    data = data.Replace("0.5", "0.6");
+                }
+            }
+
             if (uri.AbsolutePath.EndsWith("HoldingRate", StringComparison.Ordinal))
             {
                 MidFlight?.Invoke();

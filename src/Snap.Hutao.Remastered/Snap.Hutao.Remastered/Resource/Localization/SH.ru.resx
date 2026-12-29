@@ -6330,4 +6330,34 @@
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>Нажмите на показатель для сортировки. Созвездия учитываются только у участников боёв. Наведите курсор, чтобы увидеть C0–C6. Данные по этажам есть на соседней вкладке.</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>Kirara Cloud</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>Владение по {0} записям. На отдельных этажах выборка может быть меньше.</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>Баннер</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>Игроки</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>Молитвы</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>Предметы 5★</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>Среднее до 5★</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>Медиана до 5★</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>Обновлено</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe объединяет оба баннера персонажей. Даты указаны по UTC+8, обновление по местному времени. Детали предметов взяты из другой выборки.</value>
+  </data>
 </root>

@@ -6328,4 +6328,34 @@ Khởi động thông thường không bị giới hạn bởi khả năng hỗ 
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>Chọn một tỷ lệ để sắp xếp. Cung mệnh chỉ tính nhân vật ra trận. Di chuột để xem C0–C6. Xem dữ liệu từng tầng trong thẻ Theo tầng.</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>Kirara Cloud</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>Tỷ lệ sở hữu dựa trên {0} bản ghi. Từng tầng có thể có ít mẫu hơn.</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>Cầu nguyện</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>Người chơi</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>Số lượt</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>Vật phẩm 5★</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>TB đến 5★</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>Trung vị đến 5★</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>Cập nhật</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe gộp hai kỳ cầu nguyện nhân vật cùng đợt. Ngày theo UTC+8, cập nhật theo giờ địa phương. Chi tiết vật phẩm dùng mẫu khác.</value>
+  </data>
 </root>

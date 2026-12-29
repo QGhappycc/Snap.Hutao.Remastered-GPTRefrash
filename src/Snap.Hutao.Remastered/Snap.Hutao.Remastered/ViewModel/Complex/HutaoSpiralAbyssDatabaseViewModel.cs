@@ -121,7 +121,7 @@ public sealed partial class HutaoSpiralAbyssDatabaseViewModel : Abstraction.View
             await taskContext.SwitchToMainThreadAsync();
             if (!IsViewUnloaded.Value)
             {
-                Apply(context, report, previous?.Data);
+                Apply(context, report, previous?.Provider == report.Provider ? previous?.Data : null);
             }
         }
         finally
@@ -136,7 +136,7 @@ public sealed partial class HutaoSpiralAbyssDatabaseViewModel : Abstraction.View
         AbyssSample? sample = report.Data;
         Overview? summary = sample?.Summary;
         int season = summary?.ScheduleId ?? PublicStatistics.Season(DateTimeOffset.UtcNow) - (last ? 1 : 0);
-        Summary = StatisticsText.Report(season, summary?.SpiralAbyssTotal, summary?.RefreshTime, report.Cached, last);
+        Summary = StatisticsText.Report(season, summary?.SpiralAbyssTotal, summary?.RefreshTime, report.Cached, last, StatisticsText.Source(report.Provider));
         Overview = summary is { SpiralAbyssTotal: > 0 } ? summary : null;
 
         // A missing previous sample must not be interpreted as 0% usage.
@@ -182,7 +182,8 @@ public sealed partial class HutaoSpiralAbyssDatabaseViewModel : Abstraction.View
                 Summary += $" · {SH.FormatViewStatsFloors(floors)}";
             }
 
-            if (sample!.Partial || AvatarUsageRanks.IsEmpty || AvatarAppearanceRanks.IsEmpty || AvatarConstellationInfos.IsEmpty || TeamAppearances.IsEmpty)
+            Summary += $" · {SH.FormatViewStatsOwnershipRecords(sample!.Summary.RecordTotal)}";
+            if (sample.Partial || AvatarUsageRanks.IsEmpty || AvatarAppearanceRanks.IsEmpty || AvatarConstellationInfos.IsEmpty || TeamAppearances.IsEmpty)
             {
                 Summary += $" · {SH.ViewStatsPartial}";
             }

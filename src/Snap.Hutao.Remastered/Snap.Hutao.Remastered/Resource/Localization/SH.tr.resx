@@ -6328,4 +6328,34 @@ Normal başlatma Island sürüm desteğiyle sınırlı değildir; Island gelişt
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>Sıralamak için bir oran seçin. Takımyıldızlar yalnızca savaşa giren karakterleri kapsar. C0–C6 için imleci satırın üzerine getirin. Kat verileri Kata göre sekmesindedir.</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>Kirara Cloud</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>Sahiplik için {0} kayıt. Her katın örneklemi daha küçük olabilir.</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>Dilek türü</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>Oyuncular</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>Dilekler</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>5★ eşya</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>5★ ortalama</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>5★ medyan</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>Güncelleme</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe iki karakter etkinliğini birlikte sayar. Tarihler UTC+8, güncelleme yerel saattedir. Eşya ayrıntıları farklı bir örnekleme dayanır.</value>
+  </data>
 </root>

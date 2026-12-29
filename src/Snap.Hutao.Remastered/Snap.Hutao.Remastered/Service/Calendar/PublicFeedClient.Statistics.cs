@@ -18,23 +18,42 @@ internal sealed partial class PublicFeedClient
     // Only aggregate reads are allowed here. In particular, no Homa endpoint
     // factory, cookie container, bearer token, account, or player UID is involved.
     private const string StatisticsOrigin = Web.Endpoint.Hutao.PublicServiceRoutes.Api + "/";
+    private const string KiraraOrigin = Web.Endpoint.Hutao.PublicServiceRoutes.Kirara + "/";
     private const int MaxReportBytes = 5 * MaximumBytes;
 
     internal async Task<PublicReport<AbyssSample>> GetAbyssAsync(string cacheRoot, bool last, bool refresh, CancellationToken token)
     {
         int season = PublicStatistics.Season(clock.GetUtcNow()) - (last ? 1 : 0);
-        PublicReport<AbyssSample> report = await ReportAsync(cacheRoot, $"abyss-{season}", refresh, LoadAsync,
-            root => PublicStatistics.ReadAbyss(root, season, clock.GetUtcNow()), data => data.Partial, token).ConfigureAwait(false);
+        PublicReport<AbyssSample> report = await ReadAsync(StatisticsProvider.Kirara).ConfigureAwait(false);
+        if (Current() && report.Data is not { Summary.SpiralAbyssTotal: > 0, Partial: false })
+        {
+            // Use a single population for every floor, the overview and ownership.
+            PublicReport<AbyssSample> other = await ReadAsync(StatisticsProvider.Extended).ConfigureAwait(false);
+            if (report.Data is null || (other.Data is { Summary.SpiralAbyssTotal: > 0 } fallback &&
+                (report.Data.Summary.SpiralAbyssTotal == 0 || !fallback.Partial)))
+            {
+                report = other;
+            }
+        }
 
-        // A rollover during the request can make untimestamped lists belong to
-        // a different season. Never present those lists against an old summary.
         return Current() ? report : new(null);
+
+        async Task<PublicReport<AbyssSample>> ReadAsync(StatisticsProvider provider)
+        {
+            bool kirara = provider == StatisticsProvider.Kirara;
+            string origin = kirara ? KiraraOrigin : StatisticsOrigin;
+            string name = kirara ? $"kirara-abyss-{season}" : $"abyss-{season}";
+            PublicReport<AbyssSample> snapshot = await ReportAsync(cacheRoot, name, refresh, () => LoadAsync(origin),
+                root => PublicStatistics.ReadAbyss(root, season, clock.GetUtcNow()), data => data.Partial, token).ConfigureAwait(false);
+
+            return snapshot with { Provider = snapshot.Data is null ? StatisticsProvider.None : provider };
+        }
 
         bool Current() => season == PublicStatistics.Season(clock.GetUtcNow()) - (last ? 1 : 0);
 
-        async Task<byte[]?> LoadAsync()
+        async Task<byte[]?> LoadAsync(string origin)
         {
-            JsonElement summary = await AggregateAsync($"Statistics/Overview?Last={last}", token).ConfigureAwait(false);
+            JsonElement summary = await AggregateAsync($"Statistics/Overview?Last={last}", token, origin).ConfigureAwait(false);
             Overview? overview = PublicStatistics.ReadSummary(summary, season, clock.GetUtcNow());
             if (overview is null || !Current())
             {
@@ -53,7 +72,7 @@ internal sealed partial class PublicFeedClient
                 string[] names = ["usage", "appearance", "holding", "teams"];
                 string[] paths = ["Avatar/UtilizationRate", "Avatar/AttendanceRate", "Avatar/HoldingRate", "Team/Combination"];
                 JsonElement[] data = await Task.WhenAll(paths.Select(path =>
-                    AggregateAsync($"Statistics/{path}?Last={last}", token))).ConfigureAwait(false);
+                    AggregateAsync($"Statistics/{path}?Last={last}", token, origin))).ConfigureAwait(false);
                 for (int i = 0; i < names.Length; i++)
                 {
                     if (data[i].ValueKind == JsonValueKind.Array)
@@ -73,38 +92,97 @@ internal sealed partial class PublicFeedClient
     internal async Task<PublicReport<TheaterSample>> GetTheaterAsync(string cacheRoot, bool last, bool refresh, CancellationToken token)
     {
         int season = PublicStatistics.Season(clock.GetUtcNow(), true) - (last ? 1 : 0);
-        PublicReport<TheaterSample> report = await ReportAsync(cacheRoot, $"theater-{season}", refresh, LoadAsync,
-            data => PublicStatistics.ReadTheater(data, season, clock.GetUtcNow()), _ => false, token).ConfigureAwait(false);
-        return season == PublicStatistics.Season(clock.GetUtcNow(), true) - (last ? 1 : 0) ? report : new(null);
-
-        async Task<byte[]?> LoadAsync()
+        PublicReport<TheaterSample> report = await ReadAsync(StatisticsProvider.Kirara).ConfigureAwait(false);
+        if (Current() && report.Data is not { Records: > 0, Rates.Count: > 0 })
         {
-            JsonElement data = await AggregateAsync($"RoleCombat/Statistics?Last={last}", token).ConfigureAwait(false);
-            return data.ValueKind == JsonValueKind.Object ? System.Text.Encoding.UTF8.GetBytes(data.GetRawText()) : null;
+            PublicReport<TheaterSample> other = await ReadAsync(StatisticsProvider.Extended).ConfigureAwait(false);
+            if (report.Data is null || other.Data is { Records: > 0, Rates.Count: > 0 })
+            {
+                report = other;
+            }
+        }
+
+        return Current() ? report : new(null);
+
+        bool Current() => season == PublicStatistics.Season(clock.GetUtcNow(), true) - (last ? 1 : 0);
+
+        async Task<PublicReport<TheaterSample>> ReadAsync(StatisticsProvider provider)
+        {
+            bool kirara = provider == StatisticsProvider.Kirara;
+            string name = kirara ? $"kirara-theater-{season}" : $"theater-{season}";
+            PublicReport<TheaterSample> snapshot = await ReportAsync(cacheRoot, name, refresh, LoadAsync,
+                data => PublicStatistics.ReadTheater(data, season, clock.GetUtcNow()),
+                sample => sample is { Records: > 0, Rates.Count: 0 }, token).ConfigureAwait(false);
+            return snapshot with { Provider = snapshot.Data is null ? StatisticsProvider.None : provider };
+
+            async Task<byte[]?> LoadAsync()
+            {
+                // Kirara ignores Last and always serves the current season. A
+                // matching local snapshot is its only valid historical report.
+                if (kirara && last)
+                {
+                    return null;
+                }
+
+                JsonElement data = kirara
+                    ? await AggregateAsync("RoleCombat/Statistics", token, KiraraOrigin).ConfigureAwait(false)
+                    : await AggregateAsync($"RoleCombat/Statistics?Last={last}", token).ConfigureAwait(false);
+                return data.ValueKind == JsonValueKind.Object ? System.Text.Encoding.UTF8.GetBytes(data.GetRawText()) : null;
+            }
         }
     }
 
     // This response has no banner ID. Never cache and relabel it after a banner change.
-    internal async Task<GachaEventStatistics?> GetWishStatisticsAsync(CancellationToken token)
+    internal async Task<PublicReport<GachaEventStatistics>> GetWishStatisticsAsync(CancellationToken token)
     {
-        JsonElement data = await AggregateAsync("GachaLog/Statistics/CurrentEventStatistics", token).ConfigureAwait(false);
-        return PublicStatistics.ReadWishes(data);
+        const string route = "GachaLog/Statistics/CurrentEventStatistics";
+        GachaEventStatistics? first = PublicStatistics.ReadWishes(await AggregateAsync(route, token, KiraraOrigin).ConfigureAwait(false));
+        if (first is not null && PublicStatistics.PullCount(first) > 0)
+        {
+            return new(first, Provider: StatisticsProvider.Kirara);
+        }
+
+        GachaEventStatistics? second = PublicStatistics.ReadWishes(await AggregateAsync(route, token).ConfigureAwait(false));
+        if (second is not null && (first is null || PublicStatistics.PullCount(second) > 0))
+        {
+            return new(second, Provider: StatisticsProvider.Extended);
+        }
+
+        return first is null ? new(null) : new(first, Provider: StatisticsProvider.Kirara);
     }
 
-    private async Task<JsonElement> AggregateAsync(string endpoint, CancellationToken token)
+    private async Task<JsonElement> AggregateAsync(string endpoint, CancellationToken token, string origin = StatisticsOrigin)
     {
+        byte[]? bytes = await GetPublicBytesAsync(origin + endpoint, token).ConfigureAwait(false);
+        if (bytes is null)
+        {
+            return default;
+        }
+
         try
         {
-            using HttpResponseMessage response = await client.GetAsync(StatisticsOrigin + endpoint, token).ConfigureAwait(false);
-            response.EnsureSuccessStatusCode();
-            byte[] bytes = await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
             using JsonDocument document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 16 });
             return PublicStatistics.Payload(document.RootElement).Clone();
         }
-        catch (Exception ex) when (ex is HttpRequestException or IOException or JsonException or OperationCanceledException)
+        catch (JsonException)
+        {
+            return default;
+        }
+    }
+
+    private async Task<byte[]?> GetPublicBytesAsync(string url, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        try
+        {
+            using HttpResponseMessage response = await client.GetAsync(url, token).ConfigureAwait(false);
+            response.EnsureSuccessStatusCode();
+            return await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or IOException or OperationCanceledException)
         {
             token.ThrowIfCancellationRequested();
-            return default;
+            return null;
         }
     }
 
@@ -159,8 +237,15 @@ internal sealed partial class PublicFeedClient
 
         T? Parse(byte[] bytes)
         {
-            using JsonDocument document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 20 });
-            return parse(document.RootElement);
+            try
+            {
+                using JsonDocument document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 20 });
+                return parse(document.RootElement);
+            }
+            catch (JsonException)
+            {
+                return null;
+            }
         }
     }
 }

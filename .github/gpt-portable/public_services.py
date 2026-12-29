@@ -13,6 +13,7 @@ FILES = (
     'Service/Calendar/PublicFeedClient.Community.cs',
     'Service/Calendar/PublicFeedClient.Resources.cs',
     'Service/Calendar/PublicFeedClient.Statistics.cs',
+    'Service/Calendar/PublicFeedClient.Wishes.cs',
     'Service/DailyNote/DailyNoteTileImageCache.cs',
     'Service/GachaLog/GachaLogHutaoCloudService.cs',
     'Service/GachaLog/IGachaLogHutaoCloudService.cs',
@@ -93,15 +94,18 @@ def verify(app):
                     'GetWeaponCollocationsAsync(', 'GetGitRepositoryAsync('):
         assert removed not in code, removed
     public = '\n'.join((app / ('Service/Calendar/PublicFeedClient' + suffix + '.cs')).read_text(encoding='utf-8')
-                       for suffix in ('', '.Statistics', '.Resources', '.Community'))
+                       for suffix in ('', '.Statistics', '.Resources', '.Community', '.Wishes'))
     assert all(key in public for key in ('UseCookies = false', 'AllowAutoRedirect = false', 'Statistics/Overview',
                                         'Avatar/UtilizationRate', 'Avatar/AttendanceRate', 'Avatar/HoldingRate',
-                                        'Team/Combination', 'RoleCombat/Statistics', 'GetWishStatisticsAsync'))
+                                        'Team/Combination', 'RoleCombat/Statistics', 'GetWishStatisticsAsync', 'GetWishTalliesAsync'))
     assert not any(key in public for key in ('SetAccessToken', 'GetAccessTokenAsync', 'HutaoUserOptions', 'UploadRecord',
                                            'UserAndUid', 'PlayerUid', 'SendCookie', 'ServerCertificateCustomValidationCallback'))
     for filename in ('SpiralAbyssRecord', 'RoleCombat', 'GachaLog'):
         text = (pages / (filename + 'Page.xaml')).read_text(encoding='utf-8')
         assert 'StatisticsSummary' in text and 'RefreshStatisticsCommand' in text
+    wishes = (pages / 'GachaLogPage.xaml').read_text(encoding='utf-8')
+    assert 'GuestWishStatisticsTab' in wishes and wishes.count('ContentTemplate="{StaticResource PublicWishTemplate}"') == 2
+    assert 'WishTallySummary' in wishes and 'WishSwitchPeriod' in wishes and 'WishTallyPulls' in wishes
     assert 'PublicServiceRoutes.Static' in (app / 'Web/Endpoint/Hutao/StaticResourcesEndpoints.cs').read_text(encoding='utf-8')
     assert 'GetPlayerInfoAsync' in (app / 'Service/User/ProfilePictureService.cs').read_text(encoding='utf-8')
     assert 'GetPortableVersionAsync' in (app / 'ViewModel/Setting/SettingViewModel.cs').read_text(encoding='utf-8')
@@ -127,9 +131,12 @@ def apply(app):
     edit(app / 'Web/Endpoint/Hutao/StaticResourcesEndpoints.cs', [
         ('ServerDomainService.Current.GetApiRoot()', 'PublicServiceRoutes.Static'),
         ('{Root}/static/size', '{PublicServiceRoutes.Api}/static/size')])
-    edit(app / 'UI/Xaml/View/Page/GachaLogPage.xaml', [
-        ('Name=ViewPageGachaLogRecoverFromHutaoCloudDescription}', 'Name=ViewStatsLegacyTitle}')])
-    window(app, 'UI/Xaml/View/Page/GachaLogPage.xaml', '        <Flyout', '        </Flyout>')
+    path = 'UI/Xaml/View/Page/GachaLogPage.xaml'
+    window(app, path, '        <Flyout', '        </Flyout>')
+    page = (PUBLIC / path).read_text(encoding='utf-8')
+    templates = page[page.index('        </Flyout>'):page.index('        </DataTemplate>', page.index('<DataTemplate x:Key="PublicWishTemplate"')) + len('        </DataTemplate>')]
+    edit(app / path, [('        </Flyout>', templates)])
+    window(app, path, '        <shuxc:StandardView.EmptyContent>', '        </shuxc:StandardView.EmptyContent>')
     window(app, 'UI/Xaml/View/Page/GachaLogPage.xaml', '            <PivotItem x:Name="PivotStatistics"', '            </PivotItem>')
     path = 'UI/Xaml/View/Page/SettingPage.xaml'
     target = app / path
@@ -149,7 +156,7 @@ def apply(app):
         target = app / 'Resource/Localization' / source.name
         text = source.read_text(encoding='utf-8')
         labels = re.findall(r'<data name="ViewStats\w+".*?</data>', text, re.S)
-        assert len(labels) == 24
+        assert len(labels) == 34
         edits = [('</root>', '\n'.join(['  ' + label for label in labels] + ['</root>']))]
         for name in ('ViewSpiralAbyssAvatarUsageRankDescription', 'ViewSpiralAbyssAvatarAppearanceRankDescription',
                      'WebServerDomainModePrimary', 'WebServerDomainModeBackup'):

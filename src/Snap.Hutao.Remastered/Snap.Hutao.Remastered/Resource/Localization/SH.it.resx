@@ -6324,4 +6324,34 @@ L'avvio normale non è soggetto ai limiti di supporto della versione di Island; 
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>Seleziona un tasso per ordinare. Le costellazioni includono solo i personaggi schierati. Passa il puntatore per vedere C0–C6. Consulta Per piano per i dati separati.</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>Kirara Cloud</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>Possesso su {0} registri. I singoli piani possono averne meno.</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>Banner</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>Utenti</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>Desideri</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>Oggetti 5★</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>Media per 5★</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>Mediana per 5★</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>Aggiornato</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe raggruppa i due banner dei personaggi. Date dei banner in UTC+8 e aggiornamenti in ora locale. I dettagli degli oggetti provengono da un altro campione.</value>
+  </data>
 </root>

@@ -6406,4 +6406,34 @@ Ordinary launch does not require Island support. Compatibility is checked separa
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>Select a rate to sort. Constellations count only characters who appeared. Hover for C0–C6. See By floor for separate floor records.</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>Kirara Cloud</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>Ownership sample {0}. Individual floors may have fewer records.</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>Banner</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>Wishes</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>5★ items</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>Mean 5★ pity</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>Median 5★ pity</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe groups both character banners. Dates use UTC+8. Update times are local. Item counts below come from a separate sample.</value>
+  </data>
 </root>

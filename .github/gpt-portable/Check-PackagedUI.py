@@ -29,6 +29,7 @@ def verify(pri):
                    "CommunitySwitchPeriod", "CommunityRefreshStatistics", "CommunityCharacterFilter",
                    "AbyssStatisticsSummary", "AbyssSwitchPeriod", "AbyssRefreshStatistics", "AbyssOverview",
                    "AbyssUsage", "AbyssAppearance", "AbyssTeams", "AbyssOwnership", "TheaterStatisticsSummary",
+                   "GuestWishStatisticsTab", "WishTallySummary", "WishTallyPulls", "WishSwitchPeriod",
                    "WishStatisticsSummary", "LegacyCloudStatus", "PortableCheckUpdate", "WikiAvatarAbyss", "WikiWeaponAbyss"):
         assert marker.encode("utf-16le") in pri, f"Missing installed control {marker}"
     for marker in ("HutaoAnnouncementControl", "HutaoAnnouncementTemplate"):

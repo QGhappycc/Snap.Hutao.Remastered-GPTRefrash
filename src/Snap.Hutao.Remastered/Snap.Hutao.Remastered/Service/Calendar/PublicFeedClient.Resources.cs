@@ -17,7 +17,7 @@ namespace Snap.Hutao.Remastered.Service.Calendar;
 internal sealed record GuideIndex(uint Avatar, int Chinese, int International);
 internal sealed record PublicPicture(Uri Image, Uri Source, string Credit, string Publisher);
 internal sealed record PublicPairing(uint Id, Dictionary<uint, double> Avatars, Dictionary<uint, double> Weapons);
-internal sealed record PairingSample(OverviewInfo Info, List<PublicPairing> Entries);
+internal sealed record PairingSample(OverviewInfo Info, List<PublicPairing> Entries, StatisticsProvider Provider);
 internal sealed record OverviewInfo(int Season, int Total);
 
 internal sealed partial class PublicFeedClient
@@ -174,10 +174,18 @@ internal sealed partial class PublicFeedClient
     // is resolved locally, so scrolling never sends the selected character.
     internal async Task<PairingSample?> GetPairingsAsync(bool character, string cacheRoot, CancellationToken token)
     {
+        return await GetPairingsAsync(character, cacheRoot, StatisticsProvider.Kirara, token).ConfigureAwait(false)
+            ?? await GetPairingsAsync(character, cacheRoot, StatisticsProvider.Extended, token).ConfigureAwait(false);
+    }
+
+    private async Task<PairingSample?> GetPairingsAsync(bool character, string cacheRoot, StatisticsProvider provider, CancellationToken token)
+    {
+        string origin = provider == StatisticsProvider.Kirara ? KiraraOrigin : StatisticsOrigin;
+        string prefix = provider == StatisticsProvider.Kirara ? "kirara-" : string.Empty;
         int season = PublicStatistics.Season(clock.GetUtcNow());
         string rootPath = Path.Combine(cacheRoot, "PublicStatistics");
-        List<OverviewInfo> info = await ReadAsync(StatisticsOrigin + "Statistics/Overview?Last=False",
-            Path.Combine(rootPath, $"pairing-summary-{season}.json"), TimeSpan.FromHours(1), TimeSpan.FromDays(1),
+        List<OverviewInfo> info = await ReadAsync(origin + "Statistics/Overview?Last=False",
+            Path.Combine(rootPath, $"{prefix}pairing-summary-{season}.json"), TimeSpan.FromHours(1), TimeSpan.FromDays(1),
             (root, _) => PublicStatistics.ReadSummary(PublicStatistics.Payload(root), season, clock.GetUtcNow()) is { } summary
                 ? new List<OverviewInfo> { new(season, summary.SpiralAbyssTotal) } : [], token).ConfigureAwait(false);
         if (info.Count == 0 || info[0].Total == 0)
@@ -186,10 +194,10 @@ internal sealed partial class PublicFeedClient
         }
 
         string kind = character ? "Avatar" : "Weapon";
-        List<PublicPairing> rows = await ReadAsync(StatisticsOrigin + $"Statistics/{kind}/{kind}Collocation?Last=False",
-            Path.Combine(rootPath, $"pairs-{kind}-{season}.json"), TimeSpan.FromHours(1), TimeSpan.FromDays(1),
+        List<PublicPairing> rows = await ReadAsync(origin + $"Statistics/{kind}/{kind}Collocation?Last=False",
+            Path.Combine(rootPath, $"{prefix}pairs-{kind}-{season}.json"), TimeSpan.FromHours(1), TimeSpan.FromDays(1),
             (root, _) => ReadPairings(root, character), token).ConfigureAwait(false);
-        return rows.Count > 0 && season == PublicStatistics.Season(clock.GetUtcNow()) ? new(info[0], rows) : null;
+        return rows.Count > 0 && season == PublicStatistics.Season(clock.GetUtcNow()) ? new(info[0], rows, provider) : null;
     }
 
     internal static List<PublicPairing> ReadPairings(JsonElement root, bool character)

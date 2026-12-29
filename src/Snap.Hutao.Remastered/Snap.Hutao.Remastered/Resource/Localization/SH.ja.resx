@@ -6328,4 +6328,34 @@
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>列名を選んで並べ替えます。命ノ星座は出場したキャラのみが対象です。カーソルを合わせると C0～C6 が表示されます。各層の記録は「層別統計」で確認できます。</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>綺良々クラウド</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>所持率の集計対象は {0} 件。階層ごとの件数はこれより少ない場合があります</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>祈願</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>参加者数</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>祈願回数</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>★5 獲得数</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>★5 平均回数</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>★5 中央値</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>更新日時</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe は同期のキャラクター祈願を合算しています。開催日は UTC+8、更新日時は現地時間です。下のアイテム内訳は別のサンプルです。</value>
+  </data>
 </root>

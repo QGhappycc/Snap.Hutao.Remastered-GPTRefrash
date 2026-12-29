@@ -1,6 +1,6 @@
 # Capture only the signed-out app window in an isolated hosted test profile.
 using namespace System.Windows.Automation
-param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss,[switch]$Community,[switch]$Teams)
+param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss,[switch]$Community,[switch]$Teams,[switch]$Theater,[switch]$Wishes)
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
 $proc = Get-Process -Id $ApplicationId
@@ -34,6 +34,14 @@ if ($Community) {
 if ($Teams) {
     $greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'CommunityStatisticsSummary')
     $preview = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'CommunityTeams')
+}
+if ($Theater) {
+    $greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'TheaterStatisticsSummary')
+    $preview = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'TheaterOverview')
+}
+if ($Wishes) {
+    $greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'WishTallySummary')
+    $preview = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'WishTallyPulls')
 }
 $window = $null
 foreach ($win in [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $filter)) {
@@ -96,6 +104,14 @@ if ($Community) {
 }
 if ($Teams) {
     Save-AppWindow 'Teams'
+    return
+}
+if ($Theater) {
+    Save-AppWindow 'Theater'
+    return
+}
+if ($Wishes) {
+    Save-AppWindow 'Wishes'
     return
 }
 Save-AppWindow 'zh-CN'

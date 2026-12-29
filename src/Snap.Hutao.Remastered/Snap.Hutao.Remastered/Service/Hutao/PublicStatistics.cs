@@ -11,7 +11,15 @@ using static Snap.Hutao.Remastered.Service.Calendar.PublicCalendarData;
 
 namespace Snap.Hutao.Remastered.Service.Hutao;
 
-internal sealed record PublicReport<T>(T? Data, bool Cached = false) where T : class;
+internal enum StatisticsProvider
+{
+    None,
+    Kirara,
+    Extended,
+    Paimon,
+}
+
+internal sealed record PublicReport<T>(T? Data, bool Cached = false, StatisticsProvider Provider = StatisticsProvider.None) where T : class;
 internal sealed record FloorRates(int Floor, Dictionary<uint, double> Rates);
 internal sealed record Ownership(double Rate, double[] Constellations);
 internal sealed record Lineup(uint[] Members, int Count);
@@ -195,6 +203,10 @@ internal static class PublicStatistics
 
         return new() { AvatarEvent = first, AvatarEvent2 = second, WeaponEvent = weapons, Chronicled = chronicled };
     }
+
+    internal static long PullCount(GachaEventStatistics sample) =>
+        sample.AvatarEvent.Concat(sample.AvatarEvent2).Concat(sample.WeaponEvent).Concat(sample.Chronicled)
+            .Sum(item => (long)item.Count);
 
     internal static Dictionary<uint, double> ReadRates(JsonElement row, string key, bool weapons = false)
     {

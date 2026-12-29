@@ -6324,4 +6324,34 @@ Le lancement normal n'est pas limité par la prise en charge des versions d'Isla
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>Sélectionnez un taux pour trier. Seuls les personnages déployés comptent pour les constellations. Survolez une ligne pour voir C0–C6. Consultez « Par étage » pour les autres données.</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>Kirara Cloud</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>Possession sur {0} relevés. Certains étages en ont moins.</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>Bannière</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>Joueurs</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>Vœux</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>Objets 5★</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>Moyenne avant 5★</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>Médiane avant 5★</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>Mise à jour</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe regroupe les deux bannières de personnages. Dates en UTC+8 et mise à jour en heure locale. Les objets proviennent d’un autre échantillon.</value>
+  </data>
 </root>

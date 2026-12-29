@@ -2,8 +2,8 @@ import base64, hashlib, json, os, pathlib, shutil, subprocess, sys, time, urllib
 from pathlib import Path
 from portable_tools import current_script, prepare_launcher
 repo = 'QGhappycc/Snap.Hutao.Remastered-GPTRefrash'
-tag = 'v0.2.12.261228'
-api = 'repos/' + repo + '/releases/500374098'
+tag = 'v0.2.13.261228'
+api = 'repos/' + repo + '/releases/501757617'
 cmd = 'Update-Portable.cmd'
 exe = 'Snap.Hutao.Portable.exe'
 def sha(p):
@@ -12,7 +12,7 @@ def sha(p):
 
 def draft():
     obj=json.loads(subprocess.check_output(['gh','api',api]))
-    assert obj['draft'] and obj['tag_name']==tag and obj['target_commitish']=='b83aef128b3b7119ecf0c65ed4f7acf4ddd989ff'
+    assert obj['draft'] and obj['tag_name']==tag and obj['target_commitish']=='cfe96147db114cb8df962dd9e3aaaaa545bbbdfa'
     return obj
 
 def announce(body):
@@ -33,7 +33,7 @@ def receive():
             return
     raise TimeoutError('Waiting for release files')
 
-version = '0.2.12.261228'
+version = '0.2.13.261228'
 prev = '0.1.3.261225'
 base = 'Snap.Hutao.Remastered-{}-Portable-{}-win-x64.zip'
 source = Path(os.environ.get('RUNNER_TEMP', '.')) / 'gpt-src'
@@ -168,7 +168,7 @@ def run(*args, log='build.log'):
         print('::error::Build step failed: '+str(args[0:2])+' '+str(codes))
         # Only report locations of diagnostics in the release UI, never private logs.
         errors_seen = set()
-        for location in re.finditer(r'((?:PublicStatistics|PublicServiceRoutes|PublicFeedClient\.(?:Statistics|Resources|Community)|ServerDomainRedirectHandler|GachaLogHutaoCloudService|Hutao(?:WallpaperClient|InfrastructureClient|UserOptions|SpiralAbyssDatabaseViewModel|RoleCombatDatabaseViewModel|CloudStatisticsViewModel)|CommunityAbyssViewModel|FeedbackViewModel|SettingViewModel|BackgroundMediaPlayerService|StatisticsText|Team|TeamAppearanceView|ImageCacheDownloadOperation|AvatarStrategyService|SpiralAbyssViewModel|RoleCombatViewModel|Overview)\.cs|(?:GachaLog|SpiralAbyssRecord|RoleCombat|HutaoPassport|Feedback)Page\.xaml|AnnouncementPage\.xaml(?:\.cs)?|Public(?:FeedClient(?:\.Wiki|\.Home)?|CalendarData|GameData|WikiData)\.cs|LaunchGameCard\.xaml|LaunchGameViewModelSlim\.cs|SignInCard\.xaml|SignInViewModel\.cs|Wiki(?:Avatar|Weapon)Page\.xaml|Wiki(?:EquipmentGuide|AvatarStrategyComponent|AvatarViewModel|WeaponViewModel)\.cs|AnnouncementWebView2ContentProvider\.cs|Announcement\.cs|HomeActivity\.cs|AnnouncementViewModel\.cs|CalendarViewModel\.cs|CalendarDay\.cs|CalendarCard\.xaml|GuideViewModel\.cs|SettingHomeViewModel\.cs|GuideView\.xaml|SettingPage\.xaml|UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
+        for location in re.finditer(r'((?:PublicStatistics|PublicServiceRoutes|PublicFeedClient\.(?:Statistics|Resources|Community|Wishes)|ServerDomainRedirectHandler|GachaLogHutaoCloudService|Hutao(?:WallpaperClient|InfrastructureClient|UserOptions|SpiralAbyssDatabaseViewModel|RoleCombatDatabaseViewModel|CloudStatisticsViewModel)|CommunityAbyssViewModel|FeedbackViewModel|SettingViewModel|BackgroundMediaPlayerService|StatisticsText|Team|TeamAppearanceView|ImageCacheDownloadOperation|AvatarStrategyService|SpiralAbyssViewModel|RoleCombatViewModel|Overview)\.cs|(?:GachaLog|SpiralAbyssRecord|RoleCombat|HutaoPassport|Feedback)Page\.xaml|AnnouncementPage\.xaml(?:\.cs)?|Public(?:FeedClient(?:\.Wiki|\.Home)?|CalendarData|GameData|WikiData)\.cs|LaunchGameCard\.xaml|LaunchGameViewModelSlim\.cs|SignInCard\.xaml|SignInViewModel\.cs|Wiki(?:Avatar|Weapon)Page\.xaml|Wiki(?:EquipmentGuide|AvatarStrategyComponent|AvatarViewModel|WeaponViewModel)\.cs|AnnouncementWebView2ContentProvider\.cs|Announcement\.cs|HomeActivity\.cs|AnnouncementViewModel\.cs|CalendarViewModel\.cs|CalendarDay\.cs|CalendarCard\.xaml|GuideViewModel\.cs|SettingHomeViewModel\.cs|GuideView\.xaml|SettingPage\.xaml|UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
             if location.groups() not in errors_seen and len(errors_seen) < 8:
                 errors_seen.add(location.groups())
                 print(f'::error::{location[4]} in {location[1]} at {location[2]},{location[3]}')
@@ -187,7 +187,7 @@ def tests():
     calendar = [t for t in tests if t.get('testName', '').startswith('Public')]
     assert len(calendar) >= 16 and all(t.get('outcome') == 'Passed' for t in calendar)
     services = [t for t in calendar if t.get('testName', '').startswith(('PublicStatistics', 'PublicServices'))]
-    assert len(services) >= 16 and len(calendar) - len(services) >= 16
+    assert len(services) >= 20 and len(calendar) - len(services) >= 20
     print(f'::notice::Public statistics and service checks: {len(services)}. Home and wiki checks: {len(calendar) - len(services)}')
     fps_cases = [t for t in tests if any(key in t.get('testName', '') for key in
         ('MissingPresetMembersMatchFreshProfile', 'ExistingPresetKeepsValidChoices',
@@ -240,10 +240,10 @@ def pack():
     output.mkdir()
     # Copy only the unchanged offline data and MIT component from the public
     # GPTRefrash predecessor, never the updater or a legacy local component.
-    seed_version = '0.2.11.261227'
+    seed_version = '0.2.12.261228'
     name = base.format(seed_version,'Full')
     subprocess.run(['gh','release','download','v'+seed_version,'-R',repo,'-p',name],check=True)
-    assert sha(name) == '4085ce7c87fb9abce37ad9f59068d6eb94586c01373020dc86309473076b6f8c'
+    assert sha(name) == 'ae47b9bdf9938448e2c9743312aa7ede009b1e81c390c6aed8d8345207d5544b'
     with zipfile.ZipFile(name) as seed:
         note = Path('README-PORTABLE.txt').read_text(encoding='utf-8')
         assert version in note and '120 FPS' in note and '10–240 FPS' in note

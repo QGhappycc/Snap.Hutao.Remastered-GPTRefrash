@@ -105,7 +105,7 @@ public sealed partial class HutaoRoleCombatDatabaseViewModel : Abstraction.ViewM
             AvatarAppearances = sample is null ? [] : [.. sample.Rates.OrderByDescending(pair => pair.Value)
                 .Where(pair => context.IdAvatarMap.ContainsKey(pair.Key))
                 .Select(pair => new AvatarView(context.IdAvatarMap[pair.Key], pair.Value))];
-            Summary = StatisticsText.Report(season, sample?.Records, updated, report.Cached, last);
+            Summary = StatisticsText.Report(season, sample?.Records, updated, report.Cached, last, StatisticsText.Source(report.Provider));
             HasData = !AvatarAppearances.IsEmpty;
             if (RecordTotal > 0 && AvatarAppearances.IsEmpty)
             {

@@ -8,6 +8,7 @@ namespace Snap.Hutao.Remastered.Web.Endpoint.Hutao;
 // supplied to IHomaRootAccess, its token handlers or any upload/management route.
 internal static class PublicServiceRoutes
 {
+    internal const string Kirara = "https://homa.snapgenshin.cn";
     internal const string Api = "https://hutao.dakang233.com";
     internal const string Static = "https://static-hutao.dakang233.com";
     internal const string ImageMirror = "https://htserver.wdg12.work";
@@ -27,7 +28,8 @@ internal static class PublicServiceRoutes
 
     internal static bool IsPublicOrigin(Uri? uri) =>
         uri is { IsAbsoluteUri: true } && uri.IdnHost.TrimEnd('.') is
-            "hutao.dakang233.com" or "static-hutao.dakang233.com" or "htserver.wdg12.work";
+            "hutao.dakang233.com" or "static-hutao.dakang233.com" or "htserver.wdg12.work" or
+            "homa.snapgenshin.cn" or "api.paimon.moe";
 
     internal static bool IsPublicAsset(Uri uri)
     {

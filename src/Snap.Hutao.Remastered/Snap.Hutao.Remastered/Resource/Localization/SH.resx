@@ -6791,4 +6791,34 @@
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>点击列名排序。命座只统计出场角色，悬停可查看 C0–C6。各层数据见「分层统计」。</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>绮良良云</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>持有率样本 {0} 份，各层实际样本可能更少</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>卡池</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>参与人数</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>祈愿次数</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>五星数量</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>五星平均抽数</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>五星中位抽数</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>更新时间</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe 合并统计同期两个角色池。卡池日期按 UTC+8 显示，更新时间为本地时间。下方物品明细来自另一组样本。</value>
+  </data>
 </root>

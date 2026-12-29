@@ -6328,4 +6328,34 @@ Peluncuran biasa tidak dibatasi oleh dukungan versi Island; kompatibilitas akan 
   <data name="ViewStatsCommunityHint" xml:space="preserve">
     <value>Pilih persentase untuk mengurutkan. Konstelasi hanya mencakup karakter yang dipakai. Arahkan kursor untuk melihat C0–C6. Lihat Per lantai untuk data tiap lantai.</value>
   </data>
+  <data name="ViewStatsKirara" xml:space="preserve">
+    <value>Kirara Cloud</value>
+  </data>
+  <data name="ViewStatsOwnershipRecords" xml:space="preserve">
+    <value>Kepemilikan dari {0} catatan. Sampel per lantai bisa lebih kecil.</value>
+  </data>
+  <data name="ViewStatsTallyPool" xml:space="preserve">
+    <value>Banner</value>
+  </data>
+  <data name="ViewStatsTallyUsers" xml:space="preserve">
+    <value>Pengguna</value>
+  </data>
+  <data name="ViewStatsTallyPulls" xml:space="preserve">
+    <value>Permohonan</value>
+  </data>
+  <data name="ViewStatsTallyLegendary" xml:space="preserve">
+    <value>Item 5★</value>
+  </data>
+  <data name="ViewStatsTallyAverage" xml:space="preserve">
+    <value>Rerata ke 5★</value>
+  </data>
+  <data name="ViewStatsTallyMedian" xml:space="preserve">
+    <value>Median ke 5★</value>
+  </data>
+  <data name="ViewStatsTallyUpdated" xml:space="preserve">
+    <value>Diperbarui</value>
+  </data>
+  <data name="ViewStatsTallyHint" xml:space="preserve">
+    <value>Paimon.moe menggabungkan kedua banner karakter. Tanggal banner memakai UTC+8 dan waktu pembaruan memakai waktu setempat. Rincian item memakai sampel terpisah.</value>
+  </data>
 </root>
