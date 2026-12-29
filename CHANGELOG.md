@@ -8,6 +8,22 @@
 
 ---
 
+## [v0.2.13.261228](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.13.261228)
+
+### English
+
+- **Spiral Abyss and Theater** read [Kirara Cloud](https://homa.snapgenshin.cn/doc/index.html) first. This restored floor and Alternate Cast member statistics on a Windows network where Hutao Extended returned HTTP 403. Floor 9 and previous Theater data were unavailable during testing. The YShelper overview stays separate.
+- **Wish History** opens [Paimon.moe](https://paimon.moe/wish/tally) statistics without a local archive. Compare two periods by banner. Item counts come from a separate current-event sample. The app labels cached data and rejects mismatched periods. [Source guide](./docs/SERVICES.md#sources)
+- **Upgrade** by backing up `Snap.Hutao.Data` and running `Update-Portable.cmd`. [Build](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52435773319) · [Package checks](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52439245143) · [Public installs](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52441222367)
+
+### 简体中文
+
+- **深境螺旋和幻想真境剧诗**优先查询[绮良良云](https://homa.snapgenshin.cn/doc/index.html)。在 Hutao Extended 返回 HTTP 403 的 Windows 测试网络上，已能读取分层统计与待命角色比例。实测第 9 层和上期剧诗暂无数据。提瓦特小助手的汇总单独展示。
+- **祈愿记录**无需存档即可查看 [Paimon.moe](https://paimon.moe/wish/tally) 的本期、上期卡池统计。物品明细来自独立的当期样本。界面会标记缓存并排除期号不符的数据。[来源与口径](./docs/SERVICES.md#数据来源)
+- **升级**前请备份 `Snap.Hutao.Data`，再运行 `Update-Portable.cmd`。[构建](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52435773319) · [便携包验收](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52439245143) · [正式版安装验证](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52441222367)
+
+---
+
 ## [v0.2.12.261228](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.12.261228)
 
 ### English
