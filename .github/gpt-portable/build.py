@@ -187,9 +187,10 @@ def tests():
     calendar = [t for t in tests if t.get('testName', '').startswith('Public')]
     assert len(calendar) >= 16 and all(t.get('outcome') == 'Passed' for t in calendar)
     services = [t for t in calendar if t.get('testName', '').startswith(('PublicStatistics', 'PublicServices'))]
-    assert len(services) >= 20 and len(calendar) - len(services) >= 16
+    assert len(services) >= 21 and len(calendar) - len(services) >= 16
     assert {
         'PublicStatistics403FallbackPreservesSampleBoundaries',
+        'PublicStatisticsTallyDirectoryUsesValidatedMirrorAfterBlockedOrMalformedResponse',
         'PublicStatisticsPreviousTheaterUsesOnlyMatchingRecentSnapshot',
         'PublicStatisticsRejectsShiftedBannersAndImplausibleTallyTotals',
         'PublicStatisticsWishTalliesUseOnlyPublicBannerIdsAndKeepOtherPoolsOnFailure',

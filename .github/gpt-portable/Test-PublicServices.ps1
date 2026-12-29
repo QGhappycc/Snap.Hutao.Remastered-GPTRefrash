@@ -9,6 +9,7 @@ $targets = [ordered]@{
     KiraraTheater = 'https://homa.snapgenshin.cn/RoleCombat/Statistics'
     KiraraWishes = 'https://homa.snapgenshin.cn/GachaLog/Statistics/CurrentEventStatistics'
     PaimonIndex = 'https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/src/data/banners.js'
+    PaimonMirror = 'https://cdn.jsdelivr.net/gh/MadeBaruna/paimon-moe@main/src/data/banners.js'
     # Historical reference banners for the 7.3 contract test. App IDs come from the catalog.
     PaimonCharacters = 'https://api.paimon.moe/wish?banner=300110'
     PaimonWeapons = 'https://api.paimon.moe/wish?banner=400109'
@@ -37,12 +38,16 @@ try {
             if ($response.IsSuccessStatusCode -and $entry.Key -in 'Overview','Theater','KiraraAbyss','KiraraLast','KiraraTheater' -and $kind -eq 'application/json') {
                 $value = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult() | ConvertFrom-Json
                 $summary += " code $([int]$value.retcode), period $([int]$value.data.ScheduleId), records $([int]$value.data.RecordTotal)"
+                if ($entry.Key -in 'KiraraAbyss','KiraraLast','Overview') {
+                    $summary += ", Abyss records $([int]$value.data.SpiralAbyssTotal)"
+                }
             } elseif ($response.IsSuccessStatusCode -and $kind -eq 'application/json') {
                 $value = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult() | ConvertFrom-Json
                 if ($entry.Key -in 'PaimonCharacters','PaimonWeapons') {
                     $summary += " pulls $([long]$value.total.all), users $([int]$value.total.users)"
                 } elseif ($entry.Key -in 'KiraraUsage','KiraraTeams') {
-                    $summary += " code $([int]$value.retcode) floors $($value.data.Count)"
+                    $floors = @($value.data | Where-Object { $_.Ranks.Count -or $_.Up.Count -or $_.Down.Count } | ForEach-Object { [int]$_.Floor })
+                    $summary += " code $([int]$value.retcode) populated floors $($floors -join ',')"
                 } elseif ($entry.Key -in 'Wishes','KiraraWishes') {
                     $items = @($value.data.AvatarEvent) + @($value.data.AvatarEvent2) + @($value.data.WeaponEvent) + @($value.data.Chronicled)
                     $summary += " code $([int]$value.retcode) pulls $([long]($items | Measure-Object -Property Count -Sum).Sum)"

@@ -156,6 +156,10 @@ foreach ($page in 'Abyss','Theater') {
     if ($Scenario -eq 'Cached') {
         $phase = "$page sample rates"
         Confirm-ReadingState ($page + 'Overview') '50[.,]000\s*[%％]'
+        if ($page -eq 'Theater') {
+            Confirm-ReadingState 'TheaterCharacterCount' '2 / 4'
+            Write-Output '::notice::Alternate Cast counts matched the controlled Theater sample'
+        }
         if ($page -eq 'Abyss') {
             $phase = 'Appearance rate'
             Select-ReadingControl @('Character Appearance','角色出场','角色出場') 'AbyssAppearance' $true

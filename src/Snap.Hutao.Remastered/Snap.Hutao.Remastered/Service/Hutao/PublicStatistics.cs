@@ -139,8 +139,9 @@ internal static class PublicStatistics
             }
         }
 
-        bool partial = !new[] { "usage", "appearance", "holding", "teams" }.All(key =>
-            Property(root, key).ValueKind == JsonValueKind.Array);
+        // A positive summary with no usable rows for a metric should trigger
+        // a fallback just like a failed subrequest. An empty individual floor is valid.
+        bool partial = usage.Count == 0 || appearance.Count == 0 || owners.Count == 0 || teams.Count == 0;
         return new(overview, usage, appearance, owners, teams, partial);
     }
 

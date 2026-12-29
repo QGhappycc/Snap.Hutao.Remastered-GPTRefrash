@@ -612,7 +612,7 @@
                     </mxi:Interaction.Behaviors>
 
                     <Grid.Resources>
-                        <DataTemplate x:Key="RatedAvatarTemplate" x:DataType="shvcom:AvatarView">
+                        <DataTemplate x:Key="RatedAvatarTemplate" x:DataType="shvcom:TheaterCharacterView">
                             <!-- A framework root keeps the Native AOT binding connector on a XAML type. -->
                             <Grid>
                                 <shuxcc:HorizontalCard>
@@ -624,12 +624,21 @@
                                             Quality="{x:Bind Quality, Mode=OneTime}"/>
                                     </shuxcc:HorizontalCard.Left>
                                     <shuxcc:HorizontalCard.Right>
-                                        <TextBlock
-                                            Width="64"
-                                            Margin="8"
-                                            HorizontalAlignment="Center"
-                                            HorizontalTextAlignment="Center"
-                                            Text="{x:Bind Rate, Mode=OneTime}"/>
+                                        <StackPanel Width="96" Margin="8,2" VerticalAlignment="Center" ToolTipService.ToolTip="{x:Bind Name, Mode=OneTime}">
+                                            <TextBlock
+                                                HorizontalTextAlignment="Center"
+                                                Text="{x:Bind Name, Mode=OneTime}"
+                                                TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock
+                                                HorizontalTextAlignment="Center"
+                                                Text="{x:Bind Rate, Mode=OneTime}"/>
+                                            <TextBlock
+                                                AutomationProperties.AutomationId="TheaterCharacterCount"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                HorizontalTextAlignment="Center"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Text="{x:Bind Count, Mode=OneTime}"/>
+                                        </StackPanel>
                                     </shuxcc:HorizontalCard.Right>
                                 </shuxcc:HorizontalCard>
                             </Grid>
@@ -701,7 +710,7 @@
                                     </Button.Flyout>
                                 </Button>
                         </Pivot.RightHeader>
-                        <PivotItem AutomationProperties.AutomationId="TheaterAppearance" Header="{shuxm:ResourceString Name=ViewPageHutaoDatabaseOverviewAvatarAppearanceRank}">
+                        <PivotItem AutomationProperties.AutomationId="TheaterAppearance" Header="{shuxm:ResourceString Name=ViewPageRoleCombatBackupAvatars}">
                             <Border Margin="16" cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
                                 <Grid Style="{ThemeResource AcrylicGridCardStyle}">
                                     <GridView

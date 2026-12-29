@@ -1,6 +1,6 @@
-# Online features and troubleshooting · GPTRefrash 0.2.12.261228
+# Online features and troubleshooting · GPTRefrash 0.2.13.261228
 
-[简体中文](#中文说明) · [Download the portable edition](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.12.261228) · [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
+[简体中文](#中文说明) · [Download the portable edition](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.13.261228) · [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
 
 ### Sources
 
@@ -9,17 +9,28 @@ Open **Spiral Abyss → Public statistics** to see the provider, period, sample 
 | Feature | Data source and fallback |
 | --- | --- |
 | Abyss characters and teams | [YShelper](https://www.yshelper.com/#/pages/rank/rank) publishes aggregate counts at `api.yshelper.com`. Only character names, counts and constellation shares are shown. |
-| Abyss by floor, Theater, current wish event and optional equipment pairings | The [Hutao Extended server](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server) at `hutao.dakang233.com` provides community aggregates. Availability varies by period. |
+| Abyss by floor, Theater, current wish items and equipment pairings | [Kirara Cloud](https://homa.snapgenshin.cn/doc/index.html) at `homa.snapgenshin.cn`. A matching [Hutao Extended](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server) report at `hutao.dakang233.com` can fill in if Kirara cannot supply a usable report. |
+| Public wish totals | [Paimon.moe Wish Tally](https://paimon.moe/wish/tally) at `api.paimon.moe`. The app reads the dates from the [public banner list](https://github.com/MadeBaruna/paimon-moe/blob/main/src/data/banners.js) on GitHub as text, with [jsDelivr](https://cdn.jsdelivr.net/gh/MadeBaruna/paimon-moe@main/src/data/banners.js) as a mirror. It never runs the script. |
 | Game data, images and guides | `static-hutao.dakang233.com` serves game metadata and assets. The [wangdage12 server](https://github.com/wangdage12/Snap.Server) at `htserver.wdg12.work` is a fallback for individual game PNG files. The metadata catalog includes community GitHub mirrors. |
 | Home | miHoYo and HoYoverse supply game news and monthly check-in rewards. Ennead supplies event dates, and Yatta supplements birthdays and names. |
 | Characters and weapons | Local game metadata, [Genshin Impact BWIKI](https://wiki.biligame.com/ys/), community pairings and guide links. |
 | Backgrounds and portraits | Bing and HoYoPlay provide wallpapers. The daily selection rotates through launcher images. Public showcase lookups use Enka directly. |
 
-#### Source checks on 28 December 2026
+#### Source checks on 28–29 December 2026
 
 We tested the public API used by [wangdage12’s client](https://github.com/wangdage12/Snap.Hutao/blob/699623204f830095c9760ebf2158f024ec112a69/src/Snap.Hutao/Snap.Hutao/Core/IO/Http/HutaoHostHandler.cs). Game images loaded. On the same server, `Statistics/Overview`, the character rates, team combinations and Theater statistics returned HTTP 404. Character and weapon pairings returned empty lists. This edition uses that server as an image fallback and checks each statistics provider separately. The portable updater still reads releases from this repository.
 
-YShelper supplied 67,431 valid records for the period starting 16 December and 55,386 for 16 November. Hutao Extended had one record for the December period and none for November. Its Theater reports had no samples for either period. These figures describe the checks on that date. The app shows the provider’s latest available counts.
+On our [Windows test network](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52432032015), Hutao Extended still returned HTTP 403. Kirara Cloud and Paimon.moe both responded with public data. The client leaves HTTPS certificate and server access checks in place. Availability varies by network.
+
+| Source | Observed coverage at the time of the check |
+| --- | --- |
+| YShelper | 67,431 valid records for 16 December and 55,386 for 16 November. These are overall samples. |
+| Kirara Cloud · Abyss | Period #126 had 36 Abyss records out of 52 ownership records. Period #125 had 34 out of 47. Floors 10–12 had entries in both periods. The API listed floor 9 with empty rankings. |
+| Kirara Cloud · Theater | 21 records and 48 Alternate Cast members for period #32. No separate previous period was available. |
+| Paimon.moe | 13,523,625 wishes from 109,165 contributors on the character banners and 4,136,578 from 66,201 on the weapon banner. The same person may appear in both groups. |
+| Kirara Cloud · wish items | 265 current-event pulls. The service also reports a much larger all-time count, which the app excludes. |
+
+Counts change over time. The app cannot recover floor-level results from a global leaderboard or a missing season from an older ranking. It keeps the two Abyss views separate.
 
 ### Abyss
 
@@ -33,9 +44,9 @@ YShelper supplied 67,431 valid records for the period starting 16 December and 5
 
 The client calculates the displayed percentages from counts. Rounding can differ from the provider's website. Team icons in the feed are matched as identifiers. The app uses local portraits and omits lineups it cannot identify.
 
-**By floor** opens Hutao Extended. This separate community sample has its own summary, floor rankings, team counts, ownership and constellations. Usage and appearance on a floor use the owners and records on that floor. Missing rows cannot support a comparison with the previous period. The app never combines denominators from these two providers.
+**By floor** checks Kirara Cloud first. The summary, usage, appearances, ownership, constellation breakdown and teams all come from one provider for that period. Team numbers are battle counts. For each floor the provider calculates usage among owners and appearances among records for that floor. Its overall ownership figure includes records without a matching Abyss run. The app only shows a change when it can match the same provider, consecutive periods, floor and character.
 
-The period changes on the 16th at 04:00 UTC+8. **Previous** switches the period and **Refresh statistics** requests a new report. The app checks the reported start date for YShelper and the schedule ID for Hutao Extended. Reports with fewer than 30 positive samples carry a warning. Neither source represents the entire player base.
+The period changes on the 16th at 04:00 UTC+8. **Previous** switches the period and **Refresh statistics** requests a new report. The app checks the reported start date for YShelper and schedule IDs for Kirara Cloud and Hutao Extended. Reports with 1–29 records carry a small-sample warning. None of these samples covers every player.
 
 A local summary on By floor counts characters in your selected personal record, at most once per battle. It lists up to four characters and identifies the record's own period.
 
@@ -43,11 +54,17 @@ The app can reuse a report for 20 minutes. When a request fails, it can show a l
 
 ### Theater
 
-The period starts on the 1st at 04:00 UTC+8. The same refresh and cache rules apply to public backup character rates. The local summary counts appearances by round. Your own records still require the appropriate game account.
+The period starts on the 1st at 04:00 UTC+8. Kirara Cloud returns the current period even when asked for a previous one. **Previous** checks the snapshot you saved by opening this page last month. It checks the schedule and timestamp, and only shows that snapshot during the immediately following period. Check the timestamp for how far the period had progressed. Otherwise the app checks Hutao Extended. Without the requested period it shows an empty or unavailable status. The personal summary counts appearances by round in your selected local record.
 
 ### Wishes
 
-Import, refresh and export your personal history from Wish History. Keep a private copy in UIGF format. The public statistics tab can be empty even when your own history is complete. Current-event statistics have no reliable banner identifier, so the app does not reuse an older result after reopening the view. The retired cloud service cannot restore a missing local archive. The old pull predictor needs a compatible distribution of past pulls. All six tested pools on the alternative server reported zero valid pulls. The app leaves that prediction unavailable.
+Open **Wish History → Public statistics** with or without a local archive. The [Paimon.moe table](https://paimon.moe/wish/tally) shows the number of contributors, pulls and five-star items, plus the average and median pull count for a five-star. Both concurrent character banners share one row. The weapon and Chronicled rows have separate totals. Each row shows its own dates in UTC+8 and update time in your local time.
+
+**Previous** selects the last banner in each category that ended within the past 45 days. This can include a recent Chronicled Wish even if none is currently open. The app checks the banner dates against the daily series. Only the matching banner ID can reuse a cached tally for up to 48 hours. An unavailable pool cannot silently take another pool's place.
+
+Kirara Cloud or Hutao Extended supplies current item details in a separate section. This response has no reliable banner ID. The app fetches it live and hides it when you select the previous period. The samples may overlap. They cannot predict your next pull. The old personal pull predictor still lacks a compatible distribution.
+
+Import, refresh and export personal history separately. Keep a private UIGF backup. The retired cloud service cannot restore a lost archive.
 
 ### Accounts
 
@@ -111,7 +128,7 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 ## 中文说明
 
-[回到英文说明](#sources) · [下载便携版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.12.261228) · [讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
+[回到英文说明](#sources) · [下载便携版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.13.261228) · [讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
 
 ### 数据来源
 
@@ -120,17 +137,28 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 | 功能 | 来源与备用方案 |
 | --- | --- |
 | 深境螺旋的角色与配队汇总 | [提瓦特小助手](https://www.yshelper.com/#/pages/rank/rank)通过 `api.yshelper.com` 提供社区样本统计。 |
-| 深境螺旋分层统计、幻想真境剧诗、当期祈愿与部分装备搭配 | [Hutao Extended 服务端](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server)的 `hutao.dakang233.com` 提供社区汇总数据，各期样本量会有差异。 |
+| 深境螺旋分层统计、幻想真境剧诗、当期祈愿物品与装备搭配 | 优先查询[绮良良云](https://homa.snapgenshin.cn/doc/index.html)（`homa.snapgenshin.cn`）。需要备用报告时再查询 [Hutao Extended](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server)（`hutao.dakang233.com`）。 |
+| 祈愿汇总 | [Paimon.moe Wish Tally](https://paimon.moe/wish/tally)（`api.paimon.moe`）。客户端从 GitHub [公开卡池目录](https://github.com/MadeBaruna/paimon-moe/blob/main/src/data/banners.js)中提取日期，可回退到 [jsDelivr](https://cdn.jsdelivr.net/gh/MadeBaruna/paimon-moe@main/src/data/banners.js) 镜像。只按文本读取，不执行脚本。 |
 | 游戏数据、图片与攻略 | `static-hutao.dakang233.com` 提供元数据和静态资源。单张游戏 PNG 可从 [wangdage12 的服务端](https://github.com/wangdage12/Snap.Server) `htserver.wdg12.work` 补取，元数据目录也收录了 GitHub 社区镜像。 |
 | 首页 | 米哈游和 HoYoverse 提供游戏公告及月度签到奖励，Ennead 提供活动日历，Yatta 补充生日和名称。 |
 | 角色与武器资料 | 本地元数据、[原神 BWIKI](https://wiki.biligame.com/ys/)、社区搭配样本与攻略链接。 |
 | 背景与头像 | 必应和米哈游启动器提供壁纸，每日图片从启动器图片中轮换。查询公开角色展柜时直连 Enka。 |
 
-#### 2026 年 12 月 28 日换源验证
+#### 2026 年 12 月 28 日至 29 日换源验证
 
 我们按 [wangdage12 客户端的配置](https://github.com/wangdage12/Snap.Hutao/blob/699623204f830095c9760ebf2158f024ec112a69/src/Snap.Hutao/Snap.Hutao/Core/IO/Http/HutaoHostHandler.cs)查询了它使用的公开接口。游戏图片可以下载，同一服务的 `Statistics/Overview`、角色比例、队伍组合和剧诗统计均返回 HTTP 404，角色与武器搭配返回空列表。本版保留它作为图片备用源，统计数据按功能单独选源。便携版仍从本仓库检查更新。
 
-提瓦特小助手在 12 月 16 日和 11 月 16 日两期分别提供了 67,431 和 55,386 份有效样本。Hutao Extended 的深渊分层统计在这两期分别只有 1 份和 0 份，剧诗两期都没有样本。以上是验证当天的结果，实际样本量以页面标注为准。
+[Windows 测试机](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/runs/52432032015)访问 Hutao Extended 时仍收到 HTTP 403，同一网络能正常读取绮良良云和 Paimon.moe。客户端保留 HTTPS 证书校验并遵守服务器访问限制。不同网络上的实际可用情况可能不同。
+
+| 数据源 | 验证时的覆盖情况 |
+| --- | --- |
+| 提瓦特小助手 | 12 月 16 日、11 月 16 日开始的两期分别有 67,431 和 55,386 份有效记录，覆盖整体汇总。 |
+| 绮良良云 · 深渊 | 第 126 期有 36 份深渊记录、52 份持有率样本，第 125 期分别为 34 份和 47 份。两期都有第 10 至 12 层数据。接口列出了第 9 层，但排行为空。 |
+| 绮良良云 · 剧诗 | 第 32 期有 21 份记录、48 名待命角色。没有单独的上期统计。 |
+| Paimon.moe | 同期角色双池有 109,165 名参与者、13,523,625 抽。武器池有 66,201 名参与者、4,136,578 抽。同一人可以同时参与两组统计。 |
+| 绮良良云 · 祈愿物品 | 当期合计 265 抽。接口还返回了更大的历史总抽数，程序只统计当期物品数量。 |
+
+以上是查询时的快照，数字会随时间变化。客户端将两种深渊统计分开展示，不从全服排行推算单层数据，也不会用其他期数填补缺失的报告。
 
 ### 深境螺旋
 
@@ -144,9 +172,9 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 程序按原始次数计算百分比，四舍五入后可能和原站略有差异。配队中的头像地址仅用来匹配角色，展示时使用本机图标，无法识别的队伍会跳过。
 
-**分层统计**来自 Hutao Extended，单独提供概览、各层排行、配队次数、持有率和命座分布。分层使用率的分母为该层的持有记录数，分层出场率的分母为该层总记录数。上期没有可比数据时不计算涨跌。两个来源的样本量独立显示，不能合并计算。
+**分层统计**优先查询绮良良云。每一期的概览、使用率、出场率、持有率、命座分布和配队来自同一来源。配队数字表示上场次数。分层使用率的分母为该层的角色持有记录数，分层出场率的分母为该层总记录数。整体持有率样本还包括没有相应深渊战绩的记录。只有数据源相同、期数相邻且楼层和角色能对应时，才显示分层比例的变化。
 
-统计期数按北京时间每月 16 日 04:00 切换。点击「上期」可比较不同期数，点击「刷新统计」重新获取。提瓦特小助手按返回的起始日期核对期数，Hutao Extended 按期数编号核对。有数据但不足 30 份时会提示样本较少。两个来源都不能代表全服玩家。
+统计期数按北京时间每月 16 日 04:00 切换。点击「上期」可比较不同期数，点击「刷新统计」重新获取。提瓦特小助手按起始日期核对期数，绮良良云和 Hutao Extended 按期号核对。样本量在 1 至 29 份之间时会显示提示。各组统计均无法代表全部玩家。
 
 分层统计页的本机摘要按所选个人战绩单独计算，标有对应期数，最多显示四名角色。每名角色每场战斗最多计一次。
 
@@ -154,11 +182,17 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 ### 幻想真境剧诗
 
-每月 1 日北京时间 04:00 切换统计期数。公开的后备角色统计沿用深渊的刷新和缓存规则。本机摘要按幕统计出场次数。查看自己的战绩仍需选择对应游戏账号。
+每月 1 日北京时间 04:00 切换统计期数。绮良良云收到上期查询时仍会返回本期。点击「上期」时，会先检查上月打开此页面时自动保存的快照。快照的期号和时间必须同时匹配，且只在紧接着的下一期作为历史数据展示。请留意时间戳，近期保存的快照也可能缺少后续记录。若没有可用快照，再尝试 Hutao Extended。未取得对应报告时会显示空样本或暂时不可用。本机摘要按所选战绩的每一幕统计角色出场次数。
 
 ### 祈愿记录
 
-在祈愿记录页导入、刷新或导出个人记录，建议单独保存 UIGF 备份。即便个人记录完整，公开统计也可能暂无样本。当期统计缺少可靠的卡池标识，重新进入后不会复用旧卡池的缓存。旧云端无法恢复丢失的本机存档。原抽卡预测需要兼容的历史抽数分布，本次查到的备用服务六类卡池均为零有效样本，因此暂不提供该预测。
+无论是否已有本地存档，都可以打开「祈愿记录 → 公开统计」。[Paimon.moe 表格](https://paimon.moe/wish/tally)展示参与人数、祈愿总次数、五星数量，以及获得五星所需抽数的平均值和中位数。同期角色双池共用一行，武器与集录祈愿分别统计。卡池日期按 UTC+8 显示，更新时间使用电脑本地时间。
+
+「上期」分别选择各类卡池在最近 45 天内结束的最后一期。即便当前没有集录祈愿，上期仍可能显示最近的集录祈愿。程序会对照每日统计检查卡池日期，只复用同一卡池编号的缓存，最长 48 小时。部分卡池不可用时，其他卡池仍可单独显示。
+
+当期物品明细单独来自绮良良云或 Hutao Extended。该接口没有可靠的卡池标识，程序只实时查询，切到上期即隐藏。两组样本的参与者可能重叠，不能据此推算下次出货概率。原有的个人抽卡预测仍然缺少兼容的抽数分布。
+
+个人记录的导入、刷新和导出独立进行。请妥善保管 UIGF 备份，停用的旧云服务无法恢复本机丢失的存档。
 
 ### 账号与云服务
 

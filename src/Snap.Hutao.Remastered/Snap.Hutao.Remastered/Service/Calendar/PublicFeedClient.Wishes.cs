@@ -21,6 +21,7 @@ internal sealed record WishTallies(List<WishTally> Rows, bool Partial);
 internal sealed partial class PublicFeedClient
 {
     private const string BannerDirectory = "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/src/data/banners.js";
+    private const string BannerMirror = "https://cdn.jsdelivr.net/gh/MadeBaruna/paimon-moe@main/src/data/banners.js";
     private const string TallyEndpoint = "https://api.paimon.moe/wish?banner=";
 
     internal async Task<PublicReport<WishTallies>> GetWishTalliesAsync(string cacheRoot, bool last, bool refresh, CancellationToken token)
@@ -56,8 +57,22 @@ internal sealed partial class PublicFeedClient
 
         async Task<byte[]?> LoadCalendarAsync()
         {
-            byte[]? bytes = await GetPublicBytesAsync(BannerDirectory, token).ConfigureAwait(false);
-            return bytes is null ? null : NormalizeBannerDirectory(Encoding.UTF8.GetString(bytes));
+            // Both hosts publish the same public file. Only the normalized and
+            // validated dates enter the cache, even on an HTTP 200 block page.
+            foreach (string endpoint in new[] { BannerDirectory, BannerMirror })
+            {
+                byte[]? bytes = await GetPublicBytesAsync(endpoint, token).ConfigureAwait(false);
+                if (bytes is not null && NormalizeBannerDirectory(Encoding.UTF8.GetString(bytes)) is { } json)
+                {
+                    using JsonDocument dates = JsonDocument.Parse(json);
+                    if (ReadBannerDirectory(dates.RootElement) is not null)
+                    {
+                        return json;
+                    }
+                }
+            }
+
+            return null;
         }
 
         List<WishBanner> Select(DateTimeOffset now)

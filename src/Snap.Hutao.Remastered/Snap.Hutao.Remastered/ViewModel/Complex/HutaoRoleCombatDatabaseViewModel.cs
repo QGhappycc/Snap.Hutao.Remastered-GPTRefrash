@@ -3,6 +3,7 @@
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using Snap.Hutao.Remastered.Core;
+using Snap.Hutao.Remastered.Model.Metadata.Avatar;
 using Snap.Hutao.Remastered.Service.Calendar;
 using Snap.Hutao.Remastered.Service.Hutao;
 using Snap.Hutao.Remastered.Service.Metadata;
@@ -26,7 +27,7 @@ public sealed partial class HutaoRoleCombatDatabaseViewModel : Abstraction.ViewM
     public partial int RecordTotal { get; set; }
 
     [ObservableProperty]
-    public partial ImmutableArray<AvatarView> AvatarAppearances { get; set; } = [];
+    public partial ImmutableArray<TheaterCharacterView> AvatarAppearances { get; set; } = [];
 
     [ObservableProperty]
     public partial bool HasData { get; set; }
@@ -104,7 +105,7 @@ public sealed partial class HutaoRoleCombatDatabaseViewModel : Abstraction.ViewM
             RecordTotal = sample?.Records ?? 0;
             AvatarAppearances = sample is null ? [] : [.. sample.Rates.OrderByDescending(pair => pair.Value)
                 .Where(pair => context.IdAvatarMap.ContainsKey(pair.Key))
-                .Select(pair => new AvatarView(context.IdAvatarMap[pair.Key], pair.Value))];
+                .Select(pair => new TheaterCharacterView(context.IdAvatarMap[pair.Key], pair.Value, sample.Records))];
             Summary = StatisticsText.Report(season, sample?.Records, updated, report.Cached, last, StatisticsText.Source(report.Provider));
             HasData = !AvatarAppearances.IsEmpty;
             if (RecordTotal > 0 && AvatarAppearances.IsEmpty)
@@ -118,4 +119,18 @@ public sealed partial class HutaoRoleCombatDatabaseViewModel : Abstraction.ViewM
             Busy = false;
         }
     }
+}
+
+[WinRT.GeneratedBindableCustomProperty]
+public sealed partial class TheaterCharacterView : AvatarView
+{
+    internal TheaterCharacterView(Avatar avatar, double rate, int total)
+        : base(avatar, rate)
+    {
+        // Rounded source rates are insufficient to recover an exact count.
+        double numerator = rate * total;
+        Count = Math.Abs(numerator - Math.Round(numerator)) < 0.0000001 ? $"{numerator:0} / {total}" : string.Empty;
+    }
+
+    public string Count { get; }
 }

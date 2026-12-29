@@ -110,10 +110,25 @@ internal sealed partial class PublicFeedClient
         {
             bool kirara = provider == StatisticsProvider.Kirara;
             string name = kirara ? $"kirara-theater-{season}" : $"theater-{season}";
+            // A Kirara snapshot from the season just ended is historical.
+            // Only for that view, retain it throughout the following month.
+            bool history = kirara && last;
             PublicReport<TheaterSample> snapshot = await ReportAsync(cacheRoot, name, refresh, LoadAsync,
-                data => PublicStatistics.ReadTheater(data, season, clock.GetUtcNow()),
-                sample => sample is { Records: > 0, Rates.Count: 0 }, token).ConfigureAwait(false);
+                Parse, sample => sample is { Records: > 0, Rates.Count: 0 }, token,
+                history ? TimeSpan.FromDays(62) : null).ConfigureAwait(false);
             return snapshot with { Provider = snapshot.Data is null ? StatisticsProvider.None : provider };
+
+            TheaterSample? Parse(JsonElement data)
+            {
+                TheaterSample? sample = PublicStatistics.ReadTheater(data, season, clock.GetUtcNow());
+                if (history && (sample is not { Records: > 0, Rates.Count: > 0 } ||
+                    PublicStatistics.Season(DateTimeOffset.FromUnixTimeMilliseconds(sample.Timestamp), true) != season))
+                {
+                    return null;
+                }
+
+                return sample;
+            }
 
             async Task<byte[]?> LoadAsync()
             {
@@ -187,7 +202,7 @@ internal sealed partial class PublicFeedClient
     }
 
     private async Task<PublicReport<T>> ReportAsync<T>(string cacheRoot, string name, bool refresh,
-        Func<Task<byte[]?>> load, Func<JsonElement, T?> parse, Func<T, bool> partial, CancellationToken token) where T : class
+        Func<Task<byte[]?>> load, Func<JsonElement, T?> parse, Func<T, bool> partial, CancellationToken token, TimeSpan? maxAge = null) where T : class
     {
         token.ThrowIfCancellationRequested();
         string path = Path.Combine(cacheRoot, "PublicStatistics", name + ".json");
@@ -198,7 +213,7 @@ internal sealed partial class PublicFeedClient
             if (file.Exists && file.Length is > 0 and <= MaxReportBytes && !file.Attributes.HasFlag(FileAttributes.ReparsePoint))
             {
                 TimeSpan age = clock.GetUtcNow().UtcDateTime - file.LastWriteTimeUtc;
-                if (age >= TimeSpan.Zero && age <= TimeSpan.FromHours(48))
+                if (age >= TimeSpan.Zero && age <= (maxAge ?? TimeSpan.FromHours(48)))
                 {
                     using FileStream stream = file.OpenRead();
                     byte[] bytes = new byte[file.Length];

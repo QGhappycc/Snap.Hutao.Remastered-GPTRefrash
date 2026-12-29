@@ -365,7 +365,15 @@ public sealed class PublicStatisticsTest
         Assert.AreEqual(0, handler.Calls.Count);
         Assert.IsNull((await client.GetTheaterAsync(folder.Path, false, true, default)).Data);
         handler.Fail = "Statistics";
-        clock.Value = clock.Value.AddHours(49);
+        clock.Value = clock.Value.AddDays(22);
+        Assert.IsTrue((await client.GetTheaterAsync(folder.Path, true, true, default)).Cached);
+        string valid = await File.ReadAllTextAsync(file);
+        await File.WriteAllTextAsync(file, valid.Replace("1798430700037", "1795430700037"));
+        File.SetLastWriteTimeUtc(file, Now.UtcDateTime);
+        Assert.IsNull((await client.GetTheaterAsync(folder.Path, true, true, default)).Data);
+        await File.WriteAllTextAsync(file, valid);
+        File.SetLastWriteTimeUtc(file, Now.UtcDateTime);
+        clock.Value = clock.Value.AddMonths(1);
         Assert.IsNull((await client.GetTheaterAsync(folder.Path, true, true, default)).Data);
     }
 
@@ -470,6 +478,21 @@ public sealed class PublicStatisticsTest
         await Assert.ThrowsAsync<OperationCanceledException>(() => client.GetWishTalliesAsync(folder.Path, false, false, cancel.Token));
     }
 
+    [TestMethod]
+    public async Task PublicStatisticsTallyDirectoryUsesValidatedMirrorAfterBlockedOrMalformedResponse()
+    {
+        foreach (string issue in new[] { "blocked", "malformed", "wrong-date" })
+        {
+            using Folder folder = new();
+            TallyHandler handler = new() { DirectoryFailure = issue, IncludeWeapon = true };
+            using PublicFeedClient client = new(handler, new Clock());
+            var snapshot = await client.GetWishTalliesAsync(folder.Path, false, true, default);
+            Assert.AreEqual(2, snapshot.Data!.Rows.Count);
+            Assert.AreEqual(1, handler.MirrorCalls);
+            CollectionAssert.AreEqual(new[] { "?banner=300002", "?banner=400001" }, handler.Queries);
+        }
+    }
+
     private sealed class TallyHandler : HttpMessageHandler
     {
         public List<string> Queries { get; } = [];
@@ -478,6 +501,10 @@ public sealed class PublicStatisticsTest
 
         public bool IncludeWeapon { get; set; }
 
+        public string? DirectoryFailure { get; init; }
+
+        public int MirrorCalls { get; private set; }
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Assert.AreEqual(HttpMethod.Get, request.Method);
@@ -485,7 +512,29 @@ public sealed class PublicStatisticsTest
             Assert.IsFalse(request.Headers.Any());
             Uri uri = request.RequestUri!;
             string text = Banners;
-            if (uri.AbsoluteUri != "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/src/data/banners.js")
+            if (uri.AbsoluteUri == "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/src/data/banners.js")
+            {
+                if (DirectoryFailure == "blocked")
+                {
+                    return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Forbidden));
+                }
+
+                if (DirectoryFailure == "malformed")
+                {
+                    text = "<html>Not available</html>";
+                }
+
+                if (DirectoryFailure == "wrong-date")
+                {
+                    text = Banners.Replace("2026-12-15", "2026-12-21");
+                }
+            }
+            else if (uri.AbsoluteUri == "https://cdn.jsdelivr.net/gh/MadeBaruna/paimon-moe@main/src/data/banners.js")
+            {
+                Assert.IsTrue(Offline || DirectoryFailure is not null);
+                MirrorCalls++;
+            }
+            else
             {
                 Assert.AreEqual("https://api.paimon.moe/wish", uri.GetLeftPart(UriPartial.Path));
                 Queries.Add(uri.Query);

@@ -28,7 +28,7 @@ def verify(pri):
                    "CommunityStatisticsSummary", "CommunityOrderUsage", "CommunityCharacters", "CommunityTeams",
                    "CommunitySwitchPeriod", "CommunityRefreshStatistics", "CommunityCharacterFilter",
                    "AbyssStatisticsSummary", "AbyssSwitchPeriod", "AbyssRefreshStatistics", "AbyssOverview",
-                   "AbyssUsage", "AbyssAppearance", "AbyssTeams", "AbyssOwnership", "TheaterStatisticsSummary",
+                   "AbyssUsage", "AbyssAppearance", "AbyssTeams", "AbyssOwnership", "TheaterStatisticsSummary", "TheaterCharacterCount",
                    "GuestWishStatisticsTab", "WishTallySummary", "WishTallyPulls", "WishSwitchPeriod",
                    "WishStatisticsSummary", "LegacyCloudStatus", "PortableCheckUpdate", "WikiAvatarAbyss", "WikiWeaponAbyss"):
         assert marker.encode("utf-16le") in pri, f"Missing installed control {marker}"
