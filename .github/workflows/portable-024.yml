@@ -1,94 +1,19 @@
-name: Validate GPTRefrash 0.2.12.261228 public Windows installs
+name: Check anonymous statistics sources for GPTRefrash 0.2.13.261228
 on:
   push:
-    branches: [release/0.2.12.261228]
+    branches: [release/0.2.13.261228]
 permissions:
   contents: read
 jobs:
-  release:
-    if: github.repository_id == '1508607949'
+  sources:
+    if: github.repository_id == '1508607949' && github.ref == 'refs/heads/release/0.2.13.261228'
     runs-on: windows-latest
-    timeout-minutes: 12
-    outputs:
-      current: ${{ steps.feed.outputs.current }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-          sparse-checkout: .github/ci
-      - name: Verify the archived updater if another version has become Latest
-        id: feed
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $tag = gh api "repositories/$env:GITHUB_REPOSITORY_ID/releases/latest" --jq '.tag_name'
-          if ($LASTEXITCODE -or $tag -cnotmatch '^v0\.2\.[0-9]+\.[0-9]{6}$') { throw 'Unknown stable release' }
-          if ($tag -ceq 'v0.2.12.261228') {
-            'current=true' >> $env:GITHUB_OUTPUT
-          } else {
-            'current=false' >> $env:GITHUB_OUTPUT
-            ./.github/ci/Test-ArchivedUpdater.ps1 -Version '0.2.12.261228' -ManifestHash 'a2e40768bbe586160ba60c06e4ae4dc66ac07dfc0a36b370c53a3ead7bcf3b33'
-          }
-  check:
-    needs: release
-    if: needs.release.outputs.current == 'true'
-    runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: .github/gpt-portable
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: '11'
-      - name: Install full package from the public release with the new updater
-        shell: powershell
-        run: ./.github/gpt-portable/Test-Live.ps1 -Mode Full
-      - name: Read all three signed-out game announcement tabs in the published full ZIP
-        shell: powershell
-        run: ./.github/gpt-portable/Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Full" -Scenario Default -Explore
-      - name: Check launcher and updater handling of a two-digit revision
+      - name: Check read-only endpoints from a clean Windows network
         shell: pwsh
-        run: |
-          ./.github/gpt-portable/repair/Test-Repository.ps1 -Path ./.github/gpt-portable/Update-Portable.cmd
-          dotnet run -c Release --project ./.github/gpt-portable/repair/feed-test
-      - name: Check that the current launcher skips an unnecessary update prompt
-        shell: powershell
-        run: ./.github/gpt-portable/repair/Test-Launcher.ps1 -Version '0.2.12.261228' -Path "$env:RUNNER_TEMP/Hutao Full"
-      - name: Confirm first-launch game selection and saved startup options on a clean machine
-        shell: powershell
-        run: ./.github/gpt-portable/Test-AdministratorUI.ps1 -Mode Full
-      - name: Exercise standalone FPS and the separate master switch on a clean machine
-        shell: powershell
-        run: ./.github/gpt-portable/Test-FrameRateUI.ps1 -Mode Full
-      - name: Use the 0.2.11 updater to upgrade the previous portable installation
-        shell: powershell
-        run: ./.github/gpt-portable/Test-Live.ps1 -Mode Update
-      - name: Check both installed frame rate inputs and overlay sliders
-        shell: pwsh
-        run: python ./.github/gpt-portable/Check-PackagedUI.py "$env:RUNNER_TEMP/Hutao Update/App/resources.pri"
-      - name: Confirm a 0.2.11 opt-out remains off after the update
-        shell: powershell
-        run: ./.github/gpt-portable/Test-AdministratorUI.ps1 -Mode Update
-      - name: Check the updated application and frame rate controls
-        shell: powershell
-        run: ./.github/gpt-portable/Test-FrameRateUI.ps1 -Mode Update
-      - name: Read the published release title in the actual startup WebView2 window
-        shell: powershell
-        run: ./.github/gpt-portable/Test-ReleaseWindow.ps1 -Mode Update
-  previous:
-    needs: release
-    if: needs.release.outputs.current == 'true'
-    runs-on: windows-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-          sparse-checkout: .github/gpt-portable
-      - name: Check both package choices and install via nine archived portable builds and verify Home after each upgrade
-        shell: powershell
-        run: |
-          ./.github/gpt-portable/repair/Test-PublishedUpdaters.ps1 -AppHash 'f18b55a952863ac1f8c10fc4ed43227c01e92c3f149f9905daee4eab6d7bafff' -ResourceHash '122239422b82ddf3a510877398074e13a2ab42a613fafcbacac5caf23818ef70' -LauncherHash 'b3d4b3c22c1c11aca96a97c961e285be1157f6df5d4f6ec4c7845411e73a386f' -ScriptHash 'f5c9b9946b8852872ecab0a3707410326e4f51bc59a16e0590bdad51d4f8568a' -ArchiveHash '7e25a4ab44c6d05195ad18417352e9d9c4c19d3e1b7b31fb5b30a6ddc7d6c1ad' -FullHash 'ae47b9bdf9938448e2c9743312aa7ede009b1e81c390c6aed8d8345207d5544b'
+        run: ./.github/gpt-portable/Test-PublicServices.ps1
