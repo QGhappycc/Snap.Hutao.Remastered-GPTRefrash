@@ -6358,5 +6358,5 @@
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe は同期のキャラクター祈願を合算しています。開催日は UTC+8、更新日時は現地時間です。下のアイテム内訳は別のサンプルです。</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3 を試すには、Releases から完全版をダウンロードして別のフォルダーに展開してください。</value></data>
 </root>

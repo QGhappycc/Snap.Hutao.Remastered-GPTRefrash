@@ -6358,5 +6358,5 @@ Khởi động thông thường không bị giới hạn bởi khả năng hỗ 
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe gộp hai kỳ cầu nguyện nhân vật cùng đợt. Ngày theo UTC+8, cập nhật theo giờ địa phương. Chi tiết vật phẩm dùng mẫu khác.</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Dùng thử Hutao GPT MD3. Tải gói đầy đủ từ mục Releases và giải nén vào một thư mục riêng.</value></data>
 </root>

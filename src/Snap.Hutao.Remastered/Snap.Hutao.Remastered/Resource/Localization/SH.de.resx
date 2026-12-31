@@ -6354,5 +6354,5 @@ Der normale Start ist nicht durch die Island-Versionsunterstützung eingeschrän
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe fasst beide Figurenbanner zusammen. Bannerzeiten in UTC+8, Aktualisierungen in Ortszeit. Die Objektdetails stammen aus einer anderen Stichprobe.</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Neu bei Hutao GPT MD3? Lade die Vollversion unter „Releases“ herunter und entpacke sie in einen eigenen Ordner.</value></data>
 </root>

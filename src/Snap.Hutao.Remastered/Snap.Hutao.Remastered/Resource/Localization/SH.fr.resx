@@ -6354,5 +6354,5 @@ Le lancement normal n'est pas limité par la prise en charge des versions d'Isla
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe regroupe les deux bannières de personnages. Dates en UTC+8 et mise à jour en heure locale. Les objets proviennent d’un autre échantillon.</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Envie d’essayer Hutao GPT MD3 ? Téléchargez la version complète dans Releases et décompressez-la dans un dossier séparé.</value></data>
 </root>

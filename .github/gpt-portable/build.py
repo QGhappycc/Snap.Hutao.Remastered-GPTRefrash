@@ -127,6 +127,21 @@ def prepare():
         dest = app/'Resource/Localization'/path.name
         entry = next(line for line in path.read_text(encoding='utf-8').splitlines() if '<data name="EditionBanner"' in line)
         replace(dest,b'</root>',(entry+'\n</root>').encode())
+    # Keep extra language strings for the actual portable XAML in sync with the public files.
+    from xml.etree import ElementTree as ET
+    keys = {key for page in (app/'UI/Xaml/View/Page').glob('*Page.xaml')
+            for key in re.findall(r'\{shuxm:ResourceString Name=(\w+)\}', page.read_text(encoding='utf-8'))}
+    for name in ('SH.resx', 'SH.en.resx', 'SH.zh-Hant.resx'):
+        relative = 'Resource/Localization/' + name
+        existing = {value.get('name') for value in ET.parse(app/relative).findall('data')}
+        missing = keys - existing
+        translations = [ET.tostring(value, encoding='unicode').strip()
+                        for value in ET.parse(public/relative).findall('data') if value.get('name') in missing]
+        assert len(translations) == len(missing), name
+        if translations:
+            replace(app/relative,b'</root>', ('\n'.join(translations)+'\n</root>').encode())
+        assert keys <= {value.get('name') for value in ET.parse(app/relative).findall('data')}
+    print(f'::notice::Verified {len(keys)} page strings in English and Simplified and Traditional Chinese')
 
 
 def run(*args, log='build.log'):

@@ -6359,5 +6359,29 @@
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe 合併計算同期的兩個角色池。卡池日期以 UTC+8 顯示，更新時間為本機時間。下方物品明細來自另一組樣本。</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>想体验全新界面？前往 Releases 下载 Hutao GPT MD3重构版，解压到独立文件夹即可试用。</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>想體驗全新介面？前往 Releases 下載 Hutao GPT MD3重构版，解壓縮到獨立資料夾即可試用。</value></data>
+  <data name="ViewControlStatisticsCardUnknownText" xml:space="preserve"><value>未知（尚未收錄於中繼資料）</value></data>
+  <data name="ViewPageDailyNotePinTileToolTip" xml:space="preserve"><value>更新動態磚</value></data>
+  <data name="ViewPageDailyNoteTileBackgroundDescription" xml:space="preserve"><value>選取角色後，將使用該角色的名片作為開始功能表動態磚的背景。</value></data>
+  <data name="ViewPageDailyNoteTileBackgroundHeader" xml:space="preserve"><value>動態磚背景</value></data>
+  <data name="ViewPageDailyNoteTileBackgroundRefresh" xml:space="preserve"><value>在背景更新動態磚</value></data>
+  <data name="ViewPageDailyNoteTileBackgroundRefreshDescription" xml:space="preserve"><value>排程定時更新動態磚，即使胡桃未執行也能更新。僅適用於 MSIX 安裝版。</value></data>
+  <data name="ViewPageDailyNoteTileBackgroundRefreshScriptHint" xml:space="preserve"><value>動態磚更新需要應用程式資料夾中的 TileRefresh.ps1 和 TileRefresh.vbs。若檔案遭封鎖，動態磚將無法更新。</value></data>
+  <data name="ViewPageDailyNoteTileBackgroundSearchPlaceholder" xml:space="preserve"><value>搜尋角色（拼音或英文）</value></data>
+  <data name="ViewPageDailyNoteUnpinTileToolTip" xml:space="preserve"><value>清除動態磚</value></data>
+  <data name="ViewPageLaunchGameBackgroundFpsDescription" xml:space="preserve"><value>開啟後，切換到其他應用程式時會套用背景幀率，返回遊戲後會恢復原本的目標幀率。</value></data>
+  <data name="ViewPageLaunchGameBackgroundFpsHeader" xml:space="preserve"><value>背景目標幀率</value></data>
+  <data name="ViewPageLaunchGameBackgroundFpsToggleHeader" xml:space="preserve"><value>限制背景幀率</value></data>
+  <data name="ViewPageLaunchGameIslandLegacyPaimonMenuDescription" xml:space="preserve"><value>還原「千星商城」和「人氣奇域」在派蒙選單中的位置。</value></data>
+  <data name="ViewPageLaunchGameIslandLegacyPaimonMenuHeader" xml:space="preserve"><value>舊版派蒙選單</value></data>
+  <data name="ViewPageLaunchGamePresetConfigure" xml:space="preserve"><value>管理預設組態</value></data>
+  <data name="ViewPageLaunchGamePresetHeader" xml:space="preserve"><value>啟動預設組態</value></data>
+  <data name="ViewPageLaunchGamePresetPlaceholder" xml:space="preserve"><value>目前設定</value></data>
+  <data name="ViewPagePluginApplyUpdateButton" xml:space="preserve"><value>套用已暫存的更新</value></data>
+  <data name="ViewPagePluginMoreActions" xml:space="preserve"><value>更多外掛程式操作</value></data>
+  <data name="ViewPagePluginRollbackButton" xml:space="preserve"><value>還原上一版外掛程式</value></data>
+  <data name="ViewPagePluginUpdateButton" xml:space="preserve"><value>更新外掛程式</value></data>
+  <data name="ViewPageSettingMigrateDataFolderDescription" xml:space="preserve"><value>將資料複製到新資料夾，重新啟動後改用新位置。原資料夾會保留。</value></data>
+  <data name="ViewPageSettingUserDataBackupDescription" xml:space="preserve"><value>將資料庫和資料檔案打包成 ZIP，儲存到指定資料夾。</value></data>
+  <data name="ViewPageSettingUserDataBackupHeader" xml:space="preserve"><value>建立本機資料備份</value></data>
 </root>
