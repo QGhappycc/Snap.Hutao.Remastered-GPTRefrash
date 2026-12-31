@@ -102,6 +102,12 @@ function Confirm-ReadingState([string]$Id, [string]$NamePattern) {
     throw "Expected $Id ($NamePattern). $diagnostic Main=$($app.MainWindowTitle)"
 }
 
+function Save-ReadingWorkspace([string]$Page, [string]$Marker) {
+    try {
+        & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $ApplicationId -Version $Version -Workspace $Page -Marker $Marker
+    } catch { Write-Host "Image unavailable for $Page. $($_.Exception.Message)" }
+}
+
 function Invoke-ReadingButton([string]$AutomationId) {
     $elements = @(Get-ApplicationPeers)
     foreach ($row in $elements) {
@@ -167,9 +173,12 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
     Write-Output '::notice::Selected the Home setup card and reached the path picker without opening a file or starting a game'
     $phase = 'MD3 launcher to Settings'
     Start-Sleep -Seconds 2
+    Save-ReadingWorkspace 'Launcher' 'GamePathPicker'
     Invoke-ReadingButton 'RelatedSetting'
     Confirm-ReadingState 'RelatedAnnouncement' 'Settings|设置|設定'
     Start-Sleep -Seconds 2
+    Confirm-ReadingState 'Md3WallpaperSource' '.'
+    Save-ReadingWorkspace 'Settings' 'Md3WallpaperSource'
     $phase = 'MD3 Settings to Home'
     Invoke-ReadingButton 'RelatedAnnouncement'
     Confirm-ReadingState 'Md3Launch' 'HUTAO'
@@ -190,6 +199,7 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
             $phase = "MD3 navigation $route"
             Select-ReadingControl @("Nav$route") "Nav$route" $false
             Confirm-ReadingState $routes[$route] '.'
+            Save-ReadingWorkspace $route $routes[$route]
             Write-Output "::notice::Verified $route in the signed-out UI"
         }
     }

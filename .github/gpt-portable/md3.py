@@ -58,8 +58,17 @@ def workspace(page, text):
         a = text.index('                    <Border cw:Effects.Shadow=', text.index('x:Name="ScrollViewerTopPanel"'))
         b = text.index('                    <Border cw:Effects.Shadow=', a + 24)
         c = text.index('                    <Border cw:Effects.Shadow=', b + 24)
-        if 'DataContext.Geetest' in text[a:b] and 'DataContext.Appearance' in text[b:c]:
-            text = text[:a] + text[b:c] + text[a:b] + text[c:]
+        assert 'DataContext.Geetest' in text[a:b] and 'DataContext.Appearance' in text[b:c]
+        text = text[:a] + text[b:c] + text[a:b] + text[c:]
+        # Keep wallpaper & theme within easy reach at the top of Appearance.
+        start = text.index('                                <cwc:SettingsCard', a)
+        mode = text.rindex('                                <cwc:SettingsCard', start, text.index('Name=ViewPageSettingThemeHeader}', start))
+        after = text.index('                                <cwc:SettingsCard', mode + 1)
+        picture = text.rindex('                                <cwc:SettingsExpander', after, text.index('Name=ViewPageSettingBackgroundImageHeader}', after))
+        end = text.index('</cwc:SettingsExpander>', picture) + len('</cwc:SettingsExpander>\n')
+        text = text[:start] + text[mode:after] + text[picture:end] + text[start:mode] + text[after:picture] + text[end:]
+        text = text.replace('SelectedItem="{x:Bind DataContext.Appearance.SelectedBackgroundImageType,',
+                            'AutomationProperties.AutomationId="Md3WallpaperSource" SelectedItem="{x:Bind DataContext.Appearance.SelectedBackgroundImageType,')
         text = text.replace('Width="400"', 'Width="360"').replace('Padding="48,28,48,28" ColumnSpacing="48"', 'Padding="24" ColumnSpacing="24"')
     if page.startswith('Wiki') or page in ('AvatarProperty', 'Cultivation'):
         text = text.replace(' Width="600"', ' Width="420"').replace('ColumnSpacing="4"', 'ColumnSpacing="8"')
@@ -82,8 +91,7 @@ def workspace(page, text):
                 <TextBlock Text="{caption(target)}" MaxWidth="138" TextTrimming="CharacterEllipsis"/>
             </Button>
 '''
-    return text[:start] + f'''    <Grid>
-        <Grid.RowDefinitions>
+    header = f'''        <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
@@ -97,7 +105,23 @@ def workspace(page, text):
             <TextBlock VerticalAlignment="Center" FontSize="22" FontWeight="SemiBold"
                        Foreground="{{ThemeResource Md3Ink}}" Text="{caption(page)}" TextTrimming="CharacterEllipsis"/>
 {controls}        </Grid>
-        <Grid Grid.Row="1">
+'''
+    if page == 'Setting':
+        # WinUI realizes state triggers on the first visual child of the Page.
+        # A wrapper would leave the compiled x:Bind target of ControlSizeTrigger
+        # unconnected during Loading, even though the XAML compiles.
+        grid = '    <Grid x:Name="SettingPageGrid">\n'
+        assert text[start:].startswith(grid)
+        body = text[start + len(grid):]
+        body = body.replace('<ScrollViewer x:Name="RootScrollViewer"', '<ScrollViewer Grid.Row="1" x:Name="RootScrollViewer"')
+        body = body.replace('<dev:GotoTop\n', '<dev:GotoTop Grid.Row="1"\n')
+        output = text[:start] + grid + header + body
+        root = ET.fromstring(output).find('{*}Grid')
+        assert root is not None and root.find('{*}VisualStateManager.VisualStateGroups') is not None
+        assert root.find('{*}ScrollViewer').get('Grid.Row') == root.find('{*}GotoTop').get('Grid.Row') == '1'
+        assert 'Md3WallpaperSource' in output
+        return output
+    return text[:start] + '    <Grid>\n' + header + '''        <Grid Grid.Row="1">
 ''' + text[start:end] + '''        </Grid>
     </Grid>
 ''' + text[end:]

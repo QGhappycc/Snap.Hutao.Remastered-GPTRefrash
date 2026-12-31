@@ -275,9 +275,23 @@ def upload():
     assert len(files) == 4 and tag == 'v' + version
     payload = dict(tag_name=tag, target_commitish=os.environ['GITHUB_SHA'],
                    name=os.environ['DISPLAY_TITLE'] + ' ' + tag, draft=True, make_latest='false')
-    draft = json.loads(subprocess.check_output(['gh','api',api,'--input','-'],input=json.dumps(payload).encode()))
-    assert draft['draft'] and draft['tag_name']==tag and not draft['assets']
-    subprocess.run(['gh','release','upload',tag,'-R',repo,*map(str,files)],check=True)
+    args = ['gh','api',api]
+    upload_args = []
+    if previous := os.environ.get('REPLACE_BUILD'):
+        # Only replace our own unpublished failed candidate, pinned to its source and complete asset list.
+        draft_id, expected = previous.split(':')
+        assert draft_id.isdecimal() and re.fullmatch('[a-f0-9]{40}',expected)
+        endpoint = api + '/' + draft_id
+        prior = json.loads(subprocess.check_output(['gh','api',endpoint]))
+        assert prior['draft'] and prior['tag_name'] == tag and prior['target_commitish'] == expected
+        assert prior['name'] == payload['name'] and not prior['body']
+        assert {a['name'] for a in prior['assets']} == {p.name for p in files}
+        args = ['gh','api',endpoint,'-X','PATCH']
+        upload_args = ['--clobber']
+    draft = json.loads(subprocess.check_output([*args,'--input','-'],input=json.dumps(payload).encode()))
+    assert draft['draft'] and draft['tag_name']==tag and draft['target_commitish']==payload['target_commitish']
+    assert upload_args or not draft['assets']
+    subprocess.run(['gh','release','upload',tag,'-R',repo,*upload_args,*map(str,files)],check=True)
     check = json.loads(subprocess.check_output(['gh','api',api+'/'+str(draft['id'])]))
     assert check['draft'] and check['target_commitish']==payload['target_commitish']
     assert {a['name']:a['digest'] for a in check['assets']}=={p.name:'sha256:'+sha(p) for p in files}

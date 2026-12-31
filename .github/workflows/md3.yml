@@ -46,10 +46,11 @@ jobs:
         run: python build.py pack
       - name: Check first launch and offline recovery
         run: ./Test-Startup.ps1
-      - name: Attach verified assets to a new draft only
+      - name: Stage verified packages in the unpublished draft
         env:
           GH_TOKEN: ${{ github.token }}
           DISPLAY_TITLE: Hutao GPT MD3重构版
+          REPLACE_BUILD: "505121272:b566848027ed2de5db3224eea485af3ff1fdcb66"
         run: python build.py upload
       - name: Verify signed-out Home and navigation
         shell: powershell

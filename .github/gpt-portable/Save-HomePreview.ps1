@@ -1,6 +1,6 @@
 # Capture only the signed-out app window in an isolated hosted test profile.
 using namespace System.Windows.Automation
-param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss,[switch]$Community,[switch]$Teams,[switch]$Theater,[switch]$Wishes,[string]$WallpaperTest,[switch]$Diagnostic)
+param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss,[switch]$Community,[switch]$Teams,[switch]$Theater,[switch]$Wishes,[string]$WallpaperTest,[switch]$Diagnostic,[ValidatePattern('^[a-zA-Z]+$')][string]$Workspace,[string]$Marker)
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
 $proc = Get-Process -Id $ApplicationId
@@ -43,10 +43,14 @@ if ($Wishes) {
     $greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'WishTallySummary')
     $preview = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, 'WishTallyPulls')
 }
+if ($Workspace) {
+    $greeting = [PropertyCondition]::new([AutomationElement]::AutomationIdProperty, $Marker)
+    $preview = $greeting
+}
 $window = $null
 foreach ($win in [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $filter)) {
     try {
-        if (!$Diagnostic -and !$win.Current.Name.Contains($Version)) { continue }
+        if (!$Diagnostic -and !$Workspace -and !$win.Current.Name.Contains($Version)) { continue }
         $item = [AutomationElement]::FromHandle([IntPtr]$win.Current.NativeWindowHandle)
         if ($Diagnostic -and $win.Current.Name -eq 'Snap Hutao Exception Report' -and $item.Current.ProcessId -eq $ApplicationId) {
             $window = $item
@@ -93,6 +97,7 @@ function Save-AppWindow([string]$Photo) {
     } finally { $image.Dispose() }
 }
 if ($Diagnostic) { Save-AppWindow 'Diagnostic'; return }
+if ($Workspace) { Save-AppWindow $Workspace; return }
 # Restore before sizing. A fresh profile can be maximized on a small test monitor.
 $null = [HomeWindowPreview]::ShowWindowAsync($handle,9)
 Start-Sleep 1
