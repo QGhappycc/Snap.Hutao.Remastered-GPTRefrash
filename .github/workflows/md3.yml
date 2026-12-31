@@ -112,10 +112,13 @@ jobs:
         shell: powershell
         run: |
           $root = Join-Path $env:RUNNER_TEMP 'Review'
+          ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Preview
+          if ($LASTEXITCODE) { throw 'Could not seed a signed-out profile' }
           ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -Explore -WallpaperTest Dark
-          if ($LASTEXITCODE) { throw 'Dark theme checks failed' }
+          $darkExit = $LASTEXITCODE
           $env:HUTAO_MD3_TOUR = '1'
           ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -Explore -WallpaperTest Light
+          if ($LASTEXITCODE -or $darkExit) { throw 'Appearance or navigation check failed' }
       - name: Save isolated theme previews
         if: always()
         uses: actions/upload-artifact@v6

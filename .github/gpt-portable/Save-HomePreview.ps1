@@ -48,7 +48,7 @@ foreach ($win in [AutomationElement]::RootElement.FindAll([TreeScope]::Children,
     try {
         if (!$Diagnostic -and !$win.Current.Name.Contains($Version)) { continue }
         $item = [AutomationElement]::FromHandle([IntPtr]$win.Current.NativeWindowHandle)
-        if ($Diagnostic -and $item.Current.BoundingRectangle.Width -gt 400 -and $item.Current.ProcessId -eq $ApplicationId) {
+        if ($Diagnostic -and $win.Current.Name -eq 'Snap Hutao Exception Report' -and $item.Current.ProcessId -eq $ApplicationId) {
             $window = $item
             break
         }
@@ -70,7 +70,7 @@ Confirm-Window
 function Save-AppWindow([string]$Photo) {
     Confirm-Window
     $box = $window.Current.BoundingRectangle
-    if ($box.Width -lt 640 -or $box.Width -gt 4096 -or $box.Height -lt 400 -or $box.Height -gt 3000) { throw 'Unexpected preview size' }
+    if (($box.Width -lt 640 -and !$Diagnostic) -or $box.Width -gt 4096 -or ($box.Height -lt 400 -and !$Diagnostic) -or $box.Height -gt 3000) { throw 'Unexpected preview size' }
     $image = [Drawing.Bitmap]::new([int]$box.Width,[int]$box.Height,[Drawing.Imaging.PixelFormat]::Format24bppRgb)
     try {
         $graphics = [Drawing.Graphics]::FromImage($image)
@@ -84,7 +84,7 @@ function Save-AppWindow([string]$Photo) {
         for ($x=240; $x -lt ($box.Width-20); $x+=13) {
             for ($y=60; $y -lt ($box.Height-20); $y+=13) { $null = $colors.Add($image.GetPixel($x,$y).ToArgb()) }
         }
-        if ($colors.Count -gt 80) {
+        if ($Diagnostic -or $colors.Count -gt 80) {
             $image.Save("$env:RUNNER_TEMP\Home-$Photo.png",[Drawing.Imaging.ImageFormat]::Png)
             Write-Output "::notice::Rendered the signed-out $Photo view at $($box.Width) x $($box.Height)"
         } else {

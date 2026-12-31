@@ -45,9 +45,6 @@ if ($upgraded) {
     if ($WallpaperTest) {
         Add-Type -AssemblyName System.Drawing
         $folder = (New-Item -ItemType Directory -Path "$root\Wallpaper").FullName
-        $state['Snap::Hutao::UI::BackgroundImage::Type'] = 1
-        $state['Snap::Hutao::UI::BackgroundImage::Path'] = $folder
-        $state['Snap::Hutao::UI::ElementTheme'] = if ($WallpaperTest -eq 'Light') { 1 } else { 2 }
         $image = [Drawing.Bitmap]::new(1600,900)
         $brush = [Drawing.Drawing2D.LinearGradientBrush]::new([Drawing.Rectangle]::new(0,0,1600,900),[Drawing.Color]::MidnightBlue,[Drawing.Color]::White,25.0)
         $graphics = [Drawing.Graphics]::FromImage($image)
@@ -64,6 +61,22 @@ if ($upgraded) {
         }
     }
     [IO.File]::WriteAllText("$profile\settings.json", ($state | ConvertTo-Json -Depth 6), $utf8)
+    if ($WallpaperTest) {
+        python "$PSScriptRoot\Prepare-HomeLocale.py" $profile 'os_usa'
+        if ($LASTEXITCODE) { throw 'Missing disposable database' }
+        @"
+import sqlite3, sys
+with sqlite3.connect(sys.argv[1]) as db:
+    assert db.execute('SELECT count(*) FROM users').fetchone()[0] == 0
+    db.executemany('INSERT INTO settings (Key, Value) VALUES (?, ?) ON CONFLICT(Key) DO UPDATE SET Value=excluded.Value', [
+        ('Snap::Hutao::UI::BackgroundImage::Type', 'LocalFolder'),
+        ('Snap::Hutao::UI::BackgroundImage::Path', sys.argv[2]),
+        ('Snap::Hutao::Globalization::Region::Announcement', 'cn_gf01'),
+        ('Snap::Hutao::UI::ElementTheme', sys.argv[3]),
+    ])
+"@ | python - "$profile\Userdata.db" $folder $WallpaperTest
+        if ($LASTEXITCODE) { throw 'Could not configure wallpaper in app database' }
+    }
     if ($Scenario -eq 'Live') {
         python "$PSScriptRoot\Prepare-HomeLocale.py" $profile $Region
         if ($LASTEXITCODE) { throw 'Unable to prepare a signed-out regional profile' }

@@ -84,6 +84,16 @@ function Confirm-ReadingState([string]$Id, [string]$NamePattern) {
     foreach ($window in [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $filter)) {
         try {
             $nodes = $window.FindAll([TreeScope]::Descendants, [Condition]::TrueCondition)
+            if ($window.Current.Name -eq 'Snap Hutao Exception Report') {
+                foreach ($node in $nodes) {
+                    $pattern = $null
+                    if ($node.TryGetCurrentPattern([ValuePattern]::Pattern, [ref]$pattern) -and $pattern.Current.IsReadOnly) {
+                        Write-Host ($pattern.Current.Value -split "\r?\n" | Select-Object -First 35 | Out-String)
+                    } elseif ($node.TryGetCurrentPattern([TextPattern]::Pattern, [ref]$pattern)) {
+                        Write-Host ($pattern.DocumentRange.GetText(4000))
+                    }
+                }
+            }
             $summary = @($nodes | ForEach-Object { $_.Current.Name } | Where-Object { $_ } | Select-Object -First 12)
             Write-Host "Owned window $($window.Current.Name) $($window.Current.ClassName) $($nodes.Count) $($summary -join ' / ')"
         } catch [ElementNotAvailableException] { continue }
