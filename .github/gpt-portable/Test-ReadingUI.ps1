@@ -106,6 +106,9 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
     Invoke-ReadingButton $button
     Write-Output "::notice::Selected $button once after a public feed was unavailable"
 } elseif ($Scenario -eq 'Default') {
+    $phase = 'Restore Event after preview'
+    Select-ReadingControl @('Event') 'HomeEventsTab' $true
+    Confirm-ReadingState '' '^Official Event (title|banner)$'
     $phase = 'Default card order'
     # Restrict the search to the content between the greeting and the Event card.
     # Several labels are duplicated by the side navigation pane.

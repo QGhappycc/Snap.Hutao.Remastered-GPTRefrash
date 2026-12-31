@@ -334,6 +334,7 @@
                 <Border Background="{ThemeResource NativeHomeCardBackgroundBrush}" Padding="12,4" CornerRadius="12">
                     <HyperlinkButton HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                         AutomationProperties.AutomationId="EditionBanner"
+                        AutomationProperties.Name="{shuxm:ResourceString Name=EditionBanner}"
                         NavigateUri="https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231">
                         <TextBlock Text="{shuxm:ResourceString Name=EditionBanner}" TextWrapping="Wrap"/>
                     </HyperlinkButton>

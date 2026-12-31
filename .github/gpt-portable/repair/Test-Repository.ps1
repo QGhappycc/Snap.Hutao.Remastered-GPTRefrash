@@ -23,13 +23,13 @@ function Assert-Stops([scriptblock]$Operation) {
     throw 'Invalid feed accepted'
 }
 function Test-Api {
-    $suffix = 'v0.2.13.261228'
+    $suffix = 'v0.2.14.261231'
     $newName = 'Moved-Owner/Renamed.Repo'
     $answer = @{
         tag_name = $suffix; html_url = "https://github.com/$newName/releases/tag/$suffix"
         assets = @(
             foreach ($item in 'Full','Update') {
-                @{name="Snap.Hutao.Remastered-0.2.13.261228-Portable-$item-win-x64.zip";size=7;state='uploaded';browser_download_url='https://invalid.example/package'}
+                @{name="Snap.Hutao.Remastered-0.2.14.261231-Portable-$item-win-x64.zip";size=7;state='uploaded';browser_download_url='https://invalid.example/package'}
             }
             @{name='SHA256SUMS.txt';size=3;state='uploaded'}
             @{name='untrusted-Portable-Full-win-x64.zip';size=9;state='uploaded'}
@@ -39,6 +39,9 @@ function Test-Api {
     Assert-Release (Get-LatestReleaseInfo) 'api' $newName $suffix
     $answer.tag_name = 'v2.0.200.261231'
     $answer.html_url = "https://github.com/$newName/releases/tag/v2.0.200.261231"
+    Assert-Stops { Get-LatestReleaseInfo }
+    $answer.tag_name = 'v0.2.15.261232'
+    $answer.html_url = "https://github.com/$newName/releases/tag/v0.2.15.261232"
     Assert-Stops { Get-LatestReleaseInfo }
     $answer.tag_name = $suffix
     $answer.html_url = "https://github.com/$newName/releases/tag/$suffix"
@@ -50,6 +53,9 @@ function Test-Api {
     $answer.prerelease = $false
     $answer.tag_name = 'v0.2.8.261226'
     Assert-Stops { Get-LatestReleaseInfo }
+    $answer.tag_name = 'v0.2.15.261232'
+    $answer.html_url = "https://github.com/$newName/releases/tag/v0.2.15.261232"
+    Assert-Stops { Get-LatestReleaseInfo }
     $answer.tag_name = $suffix
     $answer.html_url = "https://invalid.example/$newName/releases/tag/$suffix"
     Assert-Stops { Get-LatestReleaseInfo }
@@ -58,7 +64,7 @@ function Test-Redirect {
     function Invoke-RestMethod { throw 'Simulated API throttling' }
     function Test-RemoteAssetUrl { return @{Exists=$true; Size=10} }
     $first = 'https://github.com/Moved/Renamed/releases/latest'
-    $locations = @{ $WebLatestUrl = $first; $first = 'tag/v0.2.13.261228' }
+    $locations = @{ $WebLatestUrl = $first; $first = 'tag/v0.2.14.261231' }
     function Get-ReleaseLocation([Uri]$Uri) {
         if (!$locations.ContainsKey($Uri.AbsoluteUri)) { throw "Unexpected request $Uri" }
         return [Uri]::new($Uri, $locations[$Uri.AbsoluteUri])
@@ -67,16 +73,16 @@ function Test-Redirect {
     function Invoke-WebRequest {
         return @{Content='<html><head><meta name="octolytics-dimension-repository_id" content="' + $identity + '" /></head></html>'}
     }
-    Assert-Release (Get-LatestReleaseInfo) 'redirect' 'Moved/Renamed' 'v0.2.13.261228'
+    Assert-Release (Get-LatestReleaseInfo) 'redirect' 'Moved/Renamed' 'v0.2.14.261231'
     $locations[$first] = 'tag/v2.0.200.261231'
     Assert-Stops { Get-LatestReleaseInfo }
-    $locations[$first] = 'tag/v0.2.13.261228'
+    $locations[$first] = 'tag/v0.2.14.261231'
     $identity = '12345'
     Assert-Stops { Resolve-ReleaseRedirect }
     $identity = '1508607949'
-    foreach ($bad in $WebLatestUrl, $first, 'tag/latest', 'tag/v1.2', 'tag/v0.2.13.261228-rc',
-             'http://github.com/Moved/Renamed/releases/tag/v0.2.13.261228', 'https://github.com.example/Moved/Renamed/releases/tag/v0.2.13.261228',
-             'https://other@github.com/Moved/Renamed/releases/tag/v0.2.13.261228', 'https://github.com:9443/Moved/Renamed/releases/tag/v0.2.13.261228') {
+    foreach ($bad in $WebLatestUrl, $first, 'tag/latest', 'tag/v1.2', 'tag/v0.2.14.261231-rc',
+             'http://github.com/Moved/Renamed/releases/tag/v0.2.14.261231', 'https://github.com.example/Moved/Renamed/releases/tag/v0.2.14.261231',
+             'https://other@github.com/Moved/Renamed/releases/tag/v0.2.14.261231', 'https://github.com:9443/Moved/Renamed/releases/tag/v0.2.14.261231') {
         $locations[$first] = $bad
         Assert-Stops { Resolve-ReleaseRedirect }
     }
@@ -93,12 +99,12 @@ Test-Redirect
 Write-Output '::notice::Verified repository ID, renamed paths, relative redirects, loop limits, bad hosts and malformed releases'
 if ($Live) {
     $latest = Get-LatestReleaseInfo
-    Assert-Release $latest $latest.Source $RepoFull 'v0.2.13.261228'
+    Assert-Release $latest $latest.Source $RepoFull 'v0.2.14.261231'
     Write-Output "Live release check via $($latest.Source)"
     function Test-RealFallback {
         function Invoke-RestMethod { throw 'Simulated rate limit' }
         if ($PreviousName) { $WebLatestUrl = $WebLatestUrl.Replace('QGhappycc/', 'QGhappyChenCheng/') }
-        Assert-Release (Get-LatestReleaseInfo) 'redirect' $RepoFull 'v0.2.13.261228'
+        Assert-Release (Get-LatestReleaseInfo) 'redirect' $RepoFull 'v0.2.14.261231'
     }
     Test-RealFallback
     Write-Output '::notice::Live fallback resolved all three assets in the current repository'

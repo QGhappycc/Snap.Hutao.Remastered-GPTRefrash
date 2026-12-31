@@ -1,6 +1,6 @@
-# Online features and troubleshooting · GPTRefrash 0.2.13.261228
+# Online features and troubleshooting · GPTRefrash 0.2.14.261231
 
-[简体中文](#中文说明) · [Download the portable edition](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.13.261228) · [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
+[简体中文](#中文说明) · [Download the portable edition](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.14.261231) · [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
 
 ### Sources
 
@@ -128,7 +128,7 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 ## 中文说明
 
-[回到英文说明](#sources) · [下载便携版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.13.261228) · [讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
+[回到英文说明](#sources) · [下载便携版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.14.261231) · [讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
 
 ### 数据来源
 

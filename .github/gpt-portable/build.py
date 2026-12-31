@@ -2,14 +2,14 @@ import hashlib, json, os, shutil, subprocess, sys, zipfile
 from pathlib import Path
 from portable_tools import current_script, prepare_launcher
 repo = 'QGhappycc/Snap.Hutao.Remastered-GPTRefrash'
-tag = 'v0.2.13.261228'
+tag = 'v0.2.14.261231'
 cmd = 'Update-Portable.cmd'
 exe = 'Snap.Hutao.Portable.exe'
 def sha(p):
     with open(p,'rb') as f:
         return hashlib.file_digest(f,'sha256').hexdigest()
 
-version = '0.2.13.261228'
+version = '0.2.14.261231'
 # Original: 0.2.x.YYMMDD. MD3: 2.0.2xx.YYMMDD. Only the original may own Latest.
 import datetime, re
 channel = 'original'
@@ -203,6 +203,7 @@ def validate():
                 z.extract(item,app)
     binary = (app/'Snap.Hutao.Remastered.exe').read_bytes()
     assert f'https://github.com/{repo}/releases/latest'.encode('utf-16le') in binary
+    assert f'https://github.com/{repo}/releases/tag/v2.0.200.261231'.encode('utf-16le') in (app/'resources.pri').read_bytes()
     assert '/statements/latest.html'.encode('utf-16le') not in binary
     print('::notice::Verified GitHub release URL in Native AOT executable and absence of legacy changelog path')
     subprocess.run([sys.executable, 'Check-PackagedUI.py', str(app/'resources.pri')], check=True)
@@ -271,7 +272,7 @@ def upload():
     files = list(output.iterdir())
     assert len(files) == 4 and tag == 'v' + version
     payload = dict(tag_name=tag, target_commitish=os.environ['GITHUB_SHA'],
-                   name=os.environ['DISPLAY_TITLE'] + ' ' + tag, draft=True, make_latest='false')
+                   name=f'Snap Hutao Remastered GPTRefrash {version} · Windows x64 Portable | Windows x64 便携版', draft=True, make_latest='false')
     draft = json.loads(subprocess.check_output(['gh','api',api,'--input','-'],input=json.dumps(payload).encode()))
     assert draft['draft'] and draft['tag_name']==tag and not draft['assets']
     subprocess.run(['gh','release','upload',tag,'-R',repo,*map(str,files)],check=True)

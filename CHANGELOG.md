@@ -4,6 +4,22 @@
 
 ---
 
+## [v0.2.14.261231](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.14.261231) · [Hutao GPT MD3](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231)
+
+### English
+
+GPTRefrash keeps the original interface and remains the recommended download. The Home banner opens the optional MD3 release. The launcher, Settings and portable update script check for updates for the installed edition.
+
+Hutao GPT MD3 introduces a dashboard with shortcuts, grouped navigation, related tools on each page and light or dark surfaces over custom wallpapers. Extract it into a separate folder and use its own updater.
+
+### 简体中文
+
+GPTRefrash 原版保留熟悉的布局，仍为推荐下载版本。首页公告可打开 MD3 版下载页。启动器、设置页和便携更新脚本会检查当前版本对应的更新。
+
+Hutao GPT MD3重构版带来首页快捷操作、分组导航、功能页间快速跳转，以及适配明暗主题和自定义背景的界面。请单独解压，使用各自目录中的更新脚本。
+
+---
+
 ## [v0.2.13.261228](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.13.261228)
 
 ### English

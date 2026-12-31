@@ -1,4 +1,4 @@
-Snap Hutao Remastered · GPTRefrash 0.2.13.261228
+Snap Hutao Remastered · GPTRefrash 0.2.14.261231
 Windows x64 portable edition
 English / 简体中文
 
@@ -15,7 +15,7 @@ The administrator preference is under Settings → Administrator Mode → Auto R
 Snap.Hutao.Data holds personal data. Close the app and back up this folder before an upgrade, move or rollback. Keep the original GPT 0.2.0 archive separate and extract the new Full package into another directory.
 
 Home and reference pages
-The welcome banner and dashboard come first. Event, Game and Miliastra Wonderland news come from the official miHoYo or HoYoverse PC feed for the server in Home settings. Select a banner to read it. To try the MD3 edition, use the Home link and install the full package in a separate directory. The GitHub release notes still open separately after an upgrade.
+The welcome banner and dashboard come first. Event, Game and Miliastra Wonderland news come from the official miHoYo or HoYoverse PC feed for the server in Home settings. Select a banner to read it. To try the MD3 edition, use the Home link and install the full package in a separate directory. This launcher and update script stay on GPTRefrash. Release notes open separately after an upgrade.
 Without a selected character, Daily Check-in previews the official monthly rewards. Sign in and choose a character to see personal progress or claim a reward. The preview cannot perform a check-in.
 Character and weapon pages show locally compatible items first. After a short pause, the app reads the selected public guide and team links from the Genshin Impact BWIKI community (https://wiki.biligame.com/ys/). The names are matched to local metadata and grouped by category. Follow BWIKI on the card for the original guide and its contributors (CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/). Suggestions are not player usage rates. If the wiki is unavailable, the local list or recent cached data remains available.
 The calendar uses Ennead (api.ennead.cc) for events, challenges and wishes. Times follow the Asia schedule (UTC+8) and can differ on other servers. This public feed has no personal progress. Turn on previews in Home settings to include events without dates.
@@ -26,7 +26,7 @@ Open Spiral Abyss → Public statistics for YShelper character and team samples.
 Wish History → Public statistics works without an archive. Switch between current and previous Paimon.moe banners to see contributor counts, wishes, five-star pulls and pity statistics. Both character banners share a total. Current item details come from Kirara Cloud or Hutao Extended. The samples overlap in unknown ways. Never add their totals or interpret them as an individual probability.
 Refresh checks the sources again. Current reports can use a labeled cache for 48 hours. The previous Theater period also accepts a saved snapshot from last month. The Paimon.moe banner calendar uses GitHub with a jsDelivr fallback. Current item details are fetched live. Local appearances use only the selected record on your PC. No automatic uploads or account migration occur. Settings → Check for updates reads stable releases from this GitHub repository. Run Update-Portable.cmd to install an update.
 The original Hutao Passport, remote wish backups and record uploads are unavailable. Export your wish history to UIGF. Do not send passwords, cookies, UID, database files or private logs to Discussions.
-https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.13.261228/docs/SERVICES.md
+https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.14.261231/docs/SERVICES.md
 
 Frame rate
 Open Game Launcher → Frame rate and enable Unlock frame rate before starting the game. Injection Options can remain off. Both switches start off on a fresh profile. Existing profiles and presets keep the previously effective FPS setting. Changing one switch leaves the other alone.
@@ -61,7 +61,7 @@ https://github.com/34736384/genshin-fps-unlock/releases/tag/v3.6.1
 个人数据位于 Snap.Hutao.Data。升级、迁移或回退前请先退出程序并备份此目录。从 GPT 归档版 0.2.0 迁移时，请保留原目录并在新目录解压完整包。
 
 首页和资料页
-首页先显示欢迎语和功能卡片，下方的活动公告、游戏公告和千星奇域由米哈游或 HoYoverse 官方提供。可在首页设置中选择服务器，点击横幅查看详情。如需体验 MD3 重构版，可点击首页公告，在新目录中解压完整包。升级后的 GitHub 更新日志仍在独立窗口中打开。
+首页先显示欢迎语和功能卡片，下方的活动公告、游戏公告和千星奇域由米哈游或 HoYoverse 官方提供。可在首页设置中选择服务器，点击横幅查看详情。如需体验 MD3 重构版，可点击首页公告，在新目录中解压完整包。原版启动器和更新脚本会继续获取 GPTRefrash 原版更新。升级后可在独立窗口查看更新日志。
 未选角色时，签到卡会预览官方本月奖励。登录并选择角色后，才能查看个人进度、签到或补签。预览不会自动签到。
 角色和武器资料页先按本地武器类型显示可装备组合。停留片刻后，程序从哔哩哔哩原神 Wiki 社区（https://wiki.biligame.com/ys/）读取当前攻略的搭配与队友信息，匹配本地名称和图标后分类展示。点击卡片中的 BWIKI 可查原文和作者。攻略采用 CC BY-NC-SA 4.0 许可（https://creativecommons.org/licenses/by-nc-sa/4.0/）。搭配推荐不代表玩家使用率。网络不可用时会保留本地匹配结果或近期缓存。
 活动、挑战和祈愿日程来自 Ennead（api.ennead.cc），按亚洲服时间（UTC+8）显示。其他服务器的开放时间可能不同。公开日历不包含个人挑战进度。需要查看未公布日期的活动时，可在首页设置中打开预告。
@@ -72,7 +72,7 @@ https://github.com/34736384/genshin-fps-unlock/releases/tag/v3.6.1
 无需存档即可在「祈愿记录 → 公开统计」查看 Paimon.moe 的本期和上期数据，包括参与人数、总抽数、五星数量、五星平均和中位抽数。同期角色双池合并统计。本期物品明细来自绮良良云或 Hutao Extended。不同来源的参与者可能重叠，请勿将样本相加或据此推算个人出货概率。
 「刷新统计」会重新查询公开数据源。本期报告的缓存最长使用 48 小时。上期剧诗还可读取上个月保存的公开快照。Paimon.moe 卡池日历从 GitHub 读取，必要时回退至 jsDelivr。祈愿物品明细仅实时查询。本机出场次数只统计所选战绩，不会自动上传或迁移账号。「设置 → 检查更新」可查询本仓库的正式版，安装更新请运行 Update-Portable.cmd。
 旧版胡桃通行证、祈愿云备份和战绩上传不可用。请导出 UIGF 文件备份祈愿记录。切勿在讨论区发布密码、Cookie、UID、数据库或私人日志。
-https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.13.261228/docs/SERVICES.md
+https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.14.261231/docs/SERVICES.md
 
 独立帧率解锁
 在「启动游戏 → 帧率解锁」开启独立帧率解锁，再启动游戏。无需打开「注入」总开关。全新配置默认关闭两个开关。升级后，旧配置和预设沿用原先实际生效的帧率状态。此后两个开关各自保存，互不影响。

@@ -234,6 +234,10 @@ function Get-LatestReleaseInfo {
     }
 
     if ($target.Tag -cnotmatch '^v0\.2\.[0-9]+\.[0-9]{6}$') { throw '此版本不属于原版更新通道。' }
+    $day = [datetime]::MinValue
+    if (![datetime]::TryParseExact($target.Tag.Substring($target.Tag.Length-6),'yyMMdd',[cultureinfo]::InvariantCulture,'None',[ref]$day)) {
+        throw '无法识别发布版本。'
+    }
     $verStr = $target.Version
     $baseUrl = "https://github.com/$($target.Repo)/releases"
     $candidates = @(

@@ -219,7 +219,7 @@ public sealed class PublicStatisticsTest
             """;
         Assert.AreEqual(new Version(0, 2, 13, 261228), PublicFeedClient.ReadPortableVersion(Json(release)));
         foreach (string invalid in new[] { "{}", "null", release.Replace("false", "true"), release.Replace("261228", "261232"),
-            release.Replace("v0.2.", "v0.1."), release.Replace("uploaded", "processing"), release.Replace("Full", "Update"),
+            release.Replace("0.2.13.", "2.0.200."), release.Replace("v0.2.", "v0.1."), release.Replace("uploaded", "processing"), release.Replace("Full", "Update"),
             release.Replace("123}", "0}"), release.Replace("261228", "26122") })
         {
             Assert.IsNull(PublicFeedClient.ReadPortableVersion(Json(invalid)));

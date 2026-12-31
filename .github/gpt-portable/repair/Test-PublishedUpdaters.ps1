@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory)][string]$ArchiveHash, [Parameter(Mandatory)][string]$FullHash,
     [Parameter(Mandatory)][string]$AppHash, [Parameter(Mandatory)][string]$ResourceHash,
     [Parameter(Mandatory)][string]$LauncherHash, [Parameter(Mandatory)][string]$ScriptHash,
-    [string]$DraftDirectory
+    [string]$DraftDirectory, [switch]$PreviousOnly
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -13,7 +13,7 @@ if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hoste
 $catalog = Get-Content -LiteralPath "$PSScriptRoot/published.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $root = Join-Path $env:RUNNER_TEMP 'Update from earlier releases'
 $base = 'https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download'
-$latest = '0.2.13.261228'
+$latest = '0.2.14.261231'
 $output = "Snap.Hutao.Remastered-$latest-Portable-Update-win-x64.zip"
 $complete = "Snap.Hutao.Remastered-$latest-Portable-Full-win-x64.zip"
 New-Item -ItemType Directory -Path $root | Out-Null
@@ -43,12 +43,12 @@ function Invoke-RestMethod {
     $files = foreach ($f in Get-ChildItem -LiteralPath $env:HUTAO_TEST_DRAFT -File) {
         [pscustomobject]@{name=$f.Name; size=$f.Length; state='uploaded'}
     }
-    return [pscustomobject]@{tag_name='v0.2.13.261228'; html_url='https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.13.261228'; draft=$false; prerelease=$false; assets=$files}
+    return [pscustomobject]@{tag_name='v0.2.14.261231'; html_url='https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.14.261231'; draft=$false; prerelease=$false; assets=$files}
 }
 function Invoke-FileDownload {
     param([string]$Url, [string]$Destination, [bool]$AllowResume)
     $file = [IO.Path]::GetFileName($Url)
-    if ($Url -cne "https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.13.261228/$file") { throw 'Wrong candidate address' }
+    if ($Url -cne "https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.14.261231/$file") { throw 'Wrong candidate address' }
     [IO.File]::Copy((Join-Path $env:HUTAO_TEST_DRAFT $file), $Destination, $true)
 }
 '@
@@ -72,6 +72,7 @@ if ($LASTEXITCODE) { throw 'Cannot extract verified offline resources' }
 $tested = 0
 foreach ($entry in $catalog.PSObject.Properties) {
     $version = $entry.Name
+    if ($PreviousOnly -and $version -ne "0.2.13.261228") { continue }
     $work = Join-Path $root $version
     New-Item -ItemType Directory -Path $work | Out-Null
     Push-Location $work
@@ -123,4 +124,5 @@ foreach ($entry in $catalog.PSObject.Properties) {
         Pop-Location
     }
 }
-if ($tested -ne 10) { throw "Expected ten preceding installations, saw $tested" }
+$expectedCount = if ($PreviousOnly) { 1 } else { 11 }
+if ($tested -ne $expectedCount) { throw "Expected $expectedCount preceding installations, saw $tested" }

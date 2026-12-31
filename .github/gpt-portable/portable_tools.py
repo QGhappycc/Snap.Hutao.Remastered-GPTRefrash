@@ -26,8 +26,8 @@ def prepare_launcher(folder, version, script):
         shutil.copyfile(here / 'launcher' / name, folder / name)
     shutil.copyfile(icon, folder / 'Logo.ico')
     project = (here / 'launcher' / 'Portable.csproj').read_text(encoding='utf-8')
-    project = project.replace('<Version>0.2.13</Version>', f'<Version>{short}</Version>')
-    project = project.replace('<InformationalVersion>0.2.13.261228</', f'<InformationalVersion>{product}</')
+    project = project.replace('<Version>0.2.14</Version>', f'<Version>{short}</Version>')
+    project = project.replace('<InformationalVersion>0.2.14.261231</', f'<InformationalVersion>{product}</')
     if f'<Version>{short}</Version>' not in project or f'<InformationalVersion>{product}</' not in project:
         raise ValueError('Launcher project version template changed')
     (folder / 'Portable.csproj').write_text(project, encoding='utf-8')
