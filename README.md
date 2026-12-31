@@ -9,18 +9,18 @@ Launch Genshin Impact, check daily tasks, review wish history and achievements, 
 | Choose an edition | What you get |
 | --- | --- |
 | **[GPTRefrash · Recommended](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest)** | The original interface and standard updates. Start here if you already use Snap Hutao. |
-| **[Hutao GPT MD3](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases?q=MD3)** | An alternative layout with grouped navigation, a new dashboard and light or dark panels over your wallpaper. |
+| **[Hutao GPT MD3](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231)** | An alternative layout with grouped navigation, a new dashboard and light or dark panels over your wallpaper. |
 
 ### Get started
 
 1. Open **Assets** and download the ZIP ending in `Portable-Full-win-x64.zip` and `SHA256SUMS.txt` from the same release. Compare the ZIP's SHA-256 with the listed value using PowerShell `Get-FileHash`. These builds are unsigned.
 2. Extract everything into a writable folder. **Keep each edition in its own folder.** Run `Snap.Hutao.Portable.exe` from the top level. Windows may ask for administrator access on first launch.
 3. In **Game Launcher → Game Path**, select `YuanShen.exe` (mainland China) or `GenshinImpact.exe` (international).
-4. In MD3, use the top of the side menu for launching and daily tasks. Expand the menu to see labels. Open **Settings → Appearance → Background image** to select Bing, official artwork or a local folder. Put a single picture in that folder for a fixed background.
+4. In MD3, use the top of the side menu for launching and daily tasks. Expand the menu to see labels. Open **Settings → Appearance → Wallpaper Image** to select Bing Daily Wallpaper, Genshin Official Launcher Wallpaper or Local Random Image. Put a single picture in that folder for a fixed background.
 
 ### Updates and backups
 
-Close the app, back up `Snap.Hutao.Data`, then run the `Update-Portable.cmd` in that edition's folder. To switch editions, open the other folder's launcher. Keep private UIGF exports of your wishes. Legacy cloud backups are unavailable.
+Close the app, back up `Snap.Hutao.Data`, then run the `Update-Portable.cmd` in that edition's folder. To switch editions, close the running instance and open the other folder's launcher. Keep private UIGF exports of your wishes. Legacy cloud backups are unavailable.
 
 This independent fork is unaffiliated with the original team. Third-party tools can affect game compatibility and account safety.
 
@@ -35,18 +35,18 @@ This independent fork is unaffiliated with the original team. Third-party tools 
 | 选择版本 | 适合谁 |
 | --- | --- |
 | **[GPTRefrash 原版 · 推荐](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest)** | 保留熟悉的操作布局，适合日常使用和原版用户升级。 |
-| **[Hutao GPT MD3重构版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases?q=MD3)** | 想体验分组导航、新首页和随明暗主题变化的壁纸衬底，可以选择这个版本。 |
+| **[Hutao GPT MD3重构版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231)** | 想体验分组导航、新首页和随明暗主题变化的壁纸衬底，可以选择这个版本。 |
 
 ### 初次使用
 
 1. 展开发布页的 **Assets**，下载文件名以 `Portable-Full-win-x64.zip` 结尾的完整包和同页的 `SHA256SUMS.txt`。程序未签名，请先用 PowerShell 的 `Get-FileHash` 核对压缩包的 SHA-256。
 2. 将完整包解压到可写目录，**两个版本请分开存放**。双击根目录的 `Snap.Hutao.Portable.exe`。首次运行时，Windows 可能会询问是否授予管理员权限。
 3. 打开「启动游戏 → 游戏路径」，国服选择 `YuanShen.exe`，国际服选择 `GenshinImpact.exe`。
-4. 在 MD3 版中，侧栏顶部可以进入游戏启动和实时便笺，展开侧栏可查看完整名称。进入「设置 → 外观 → 背景图片」选择必应壁纸、官方图片或本地文件夹。想固定一张图，只需在所选文件夹中放入这一张图片。
+4. 在 MD3 版中，侧栏顶部可以进入游戏启动和实时便笺，展开侧栏可查看完整名称。进入「设置 → 外观 → 背景图片」选择「必应每日一图」「官方启动器壁纸」或「本地随机图片」。想固定一张图，只需在所选文件夹中放入这一张图片。
 
 ### 更新和备份
 
-退出程序，备份 `Snap.Hutao.Data`，再运行对应目录里的 `Update-Portable.cmd`。要切换版本，直接打开另一目录的启动器。旧云备份服务已停用，建议单独导出并妥善保管 UIGF 祈愿记录。
+退出程序，备份 `Snap.Hutao.Data`，再运行对应目录里的 `Update-Portable.cmd`。要切换版本，先退出当前程序，再打开另一目录的启动器。旧云备份服务已停用，建议单独导出并妥善保管 UIGF 祈愿记录。
 
 本项目由社区独立维护，与原胡桃团队无隶属关系。第三方工具可能影响游戏兼容性和账号安全，请自行评估。
 

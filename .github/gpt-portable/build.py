@@ -144,10 +144,11 @@ def run(*args, log='build.log'):
         # Only report locations of diagnostics in the release UI, never private logs.
         errors_seen = set()
         for location in re.finditer(r'((?:PublicStatistics|PublicServiceRoutes|PublicFeedClient\.(?:Statistics|Resources|Community|Wishes)|ServerDomainRedirectHandler|GachaLogHutaoCloudService|Hutao(?:WallpaperClient|InfrastructureClient|UserOptions|SpiralAbyssDatabaseViewModel|RoleCombatDatabaseViewModel|CloudStatisticsViewModel)|CommunityAbyssViewModel|FeedbackViewModel|SettingViewModel|BackgroundMediaPlayerService|StatisticsText|Team|TeamAppearanceView|ImageCacheDownloadOperation|AvatarStrategyService|SpiralAbyssViewModel|RoleCombatViewModel|Overview)\.cs|(?:GachaLog|SpiralAbyssRecord|RoleCombat|HutaoPassport|Feedback)Page\.xaml|AnnouncementPage\.xaml(?:\.cs)?|Public(?:FeedClient(?:\.Wiki|\.Home)?|CalendarData|GameData|WikiData)\.cs|LaunchGameCard\.xaml|LaunchGameViewModelSlim\.cs|SignInCard\.xaml|SignInViewModel\.cs|Wiki(?:Avatar|Weapon)Page\.xaml|Wiki(?:EquipmentGuide|AvatarStrategyComponent|AvatarViewModel|WeaponViewModel)\.cs|AnnouncementWebView2ContentProvider\.cs|Announcement\.cs|HomeActivity\.cs|AnnouncementViewModel\.cs|CalendarViewModel\.cs|CalendarDay\.cs|CalendarCard\.xaml|GuideViewModel\.cs|SettingHomeViewModel\.cs|GuideView\.xaml|SettingPage\.xaml|UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
-            if location.groups() not in errors_seen and len(errors_seen) < 8:
+            if ' error ' in location[0] and location.groups() not in errors_seen and len(errors_seen) < 8:
                 errors_seen.add(location.groups())
                 print(f'::error::{location[4]} in {location[1]} at {location[2]},{location[3]}')
         diagnostics = [line for line in errors.splitlines() if ' error ' in line.lower()]
+        diagnostics.sort(key=lambda line: 'error CS' not in line)
         for line in diagnostics[:25]:
             print(line[:450])
         raise RuntimeError(log)

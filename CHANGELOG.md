@@ -1,7 +1,5 @@
 # Changelog | 更新日志
 
->
-
 [Latest release](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest) · [Portable guide](./docs/PORTABLE.md#english) · [最新发布](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest) · [便携指南](./docs/PORTABLE.md#简体中文)
 
 ---

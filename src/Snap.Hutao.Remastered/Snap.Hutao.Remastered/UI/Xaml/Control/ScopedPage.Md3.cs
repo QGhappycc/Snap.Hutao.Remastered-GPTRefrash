@@ -1,6 +1,5 @@
 // Licensed under the MIT license.
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using Snap.Hutao.Remastered.Service.Navigation;
 using Snap.Hutao.Remastered.UI.Xaml.View.Page;
 
@@ -11,7 +10,7 @@ public partial class ScopedPage
     [WinRT.DynamicWindowsRuntimeCast(typeof(global::Microsoft.UI.Xaml.Controls.Button))]
     public void OnMd3Navigate(object sender, RoutedEventArgs args)
     {
-        if (scope is null || CancellationToken.IsCancellationRequested || sender is not Button { Tag: string route })
+        if (scope is null || CancellationToken.IsCancellationRequested || sender is not global::Microsoft.UI.Xaml.Controls.Button { Tag: string route })
         {
             return;
         }
