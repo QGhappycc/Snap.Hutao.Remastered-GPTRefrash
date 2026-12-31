@@ -6234,5 +6234,5 @@
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>현재 Island 계정 확인 서비스에 연결할 수 없어 이번 확인이 완료되지 않았으며, 게임은 계속 실행됩니다. 네트워크가 복구된 후 다시 시도하세요.</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3를 사용해 보세요. Releases에서 전체 패키지를 내려받아 별도 폴더에 압축을 푸세요.</value></data>
 </root>

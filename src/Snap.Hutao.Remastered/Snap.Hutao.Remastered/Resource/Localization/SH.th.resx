@@ -6234,5 +6234,5 @@
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>ไม่สามารถเชื่อมต่อบริการตรวจสอบบัญชี Island ได้ในขณะนี้ การตรวจสอบครั้งนี้จึงไม่เสร็จสมบูรณ์ เกมจะทำงานต่อไป กรุณาลองใหม่เมื่อเครือข่ายกลับมาปกติ</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>ลองใช้ Hutao GPT MD3 โดยดาวน์โหลดแพ็กเกจเต็มจาก Releases แล้วแตกไฟล์ลงในโฟลเดอร์แยกต่างหาก</value></data>
 </root>

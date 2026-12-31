@@ -6234,5 +6234,5 @@ Der normale Start ist nicht durch die Island-Versionsunterstützung eingeschrän
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Der Dienst zur Prüfung des Island-Kontos ist vorübergehend nicht erreichbar. Diese Prüfung wurde nicht abgeschlossen, das Spiel wird weiter ausgeführt. Bitte versuchen Sie es erneut, sobald die Netzwerkverbindung wiederhergestellt ist.</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Neu bei Hutao GPT MD3? Lade die Vollversion unter „Releases“ herunter und entpacke sie in einen eigenen Ordner.</value></data>
 </root>

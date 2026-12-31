@@ -6238,5 +6238,5 @@
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>一時的に Island アカウント確認サービスに接続できないため、今回のチェックは完了しませんでした。ゲームは引き続き実行されます。ネットワークが復旧してから再試行してください。</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3 を試すには、Releases から完全版をダウンロードして別のフォルダーに展開してください。</value></data>
 </root>

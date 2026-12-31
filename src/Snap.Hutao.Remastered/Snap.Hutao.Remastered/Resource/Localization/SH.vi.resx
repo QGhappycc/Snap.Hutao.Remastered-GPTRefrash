@@ -6238,5 +6238,5 @@ Khởi động thông thường không bị giới hạn bởi khả năng hỗ 
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Tạm thời không thể kết nối dịch vụ kiểm tra tài khoản Island, lần kiểm tra này chưa hoàn thành, game sẽ tiếp tục chạy. Vui lòng thử lại sau khi mạng được khôi phục.</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Dùng thử Hutao GPT MD3. Tải gói đầy đủ từ mục Releases và giải nén vào một thư mục riêng.</value></data>
 </root>
