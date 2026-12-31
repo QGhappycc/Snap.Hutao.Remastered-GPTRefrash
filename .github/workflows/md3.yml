@@ -50,7 +50,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DISPLAY_TITLE: Hutao GPT MD3重构版
-          REPLACE_BUILD: "505121272:fdc76d24cd820a5af819918d5322807f5a16181c"
         run: python build.py upload
       - name: Verify signed-out Home and navigation
         shell: powershell
@@ -99,9 +98,16 @@ jobs:
           }
           $parent = git rev-parse HEAD
           $commit = $release.target_commitish
+          if ($commit -ceq '0194682041712e61e95a70368db177da21d6edf7') {
+            $publishedSource = $commit
+            $built = 'beb0ec20e95b9854dc95fb10db2cb1ad10436a5c'
+            $diff = gh api "repos/$env:GITHUB_REPOSITORY/compare/$built...$publishedSource" | ConvertFrom-Json
+            if ($LASTEXITCODE -or $diff.status -cne 'ahead' -or $diff.ahead_by -ne 1 -or $diff.behind_by -ne 0 -or
+                $diff.files.Count -ne 2 -or (Compare-Object @('README.md','docs/PORTABLE.md') $diff.files.filename)) { throw 'Expected only documentation after the verified package build' }
+          }
           if ($commit -notmatch '^[a-f0-9]{40}$') { throw 'Expected exact build source' }
           $compare = gh api "repos/$env:GITHUB_REPOSITORY/compare/$commit...$parent" | ConvertFrom-Json
-          if ($compare.status -ne 'ahead' -or ($compare.files.filename | Where-Object { $_ -notmatch '^\.github/(workflows/md3\.yml|gpt-portable/(Test-[^/]+|Save-HomePreview|repair/Test-Launcher)\.ps1)$' })) { throw 'Expected only verification edits' }
+          if ($compare.status -ne 'ahead' -or ($compare.files.filename | Where-Object { $_ -notmatch '^\.github/(workflows/md3\.yml|gpt-portable/(Test-[^/]+|Save-HomePreview|repair/Test-Launcher|Publish-Portable)\.ps1)$' })) { throw 'Expected only verification or publishing script edits' }
           $files = Join-Path $env:RUNNER_TEMP 'Verified'
           gh release download $tag -R $env:GITHUB_REPOSITORY -D $files
           if ($LASTEXITCODE) { throw 'Release download failed' }
@@ -124,15 +130,17 @@ jobs:
           $root = Join-Path $env:RUNNER_TEMP 'Review'
           ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Preview
           if ($LASTEXITCODE) { throw 'Could not seed a signed-out profile' }
+          $env:HUTAO_MD3_CAPTURE = 'Chinese'
           ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -Explore -WallpaperTest Dark
           $darkExit = $LASTEXITCODE
+          $env:HUTAO_MD3_CAPTURE = 'English'
           $env:HUTAO_MD3_TOUR = '1'
           ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -Explore -WallpaperTest Light
           $lightExit = $LASTEXITCODE
           ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -WallpaperTest Bing
           $bingExit = $LASTEXITCODE
           $env:HUTAO_MD3_TOUR = '0'
-          $env:HUTAO_MD3_CAPTURE = 'Chinese'
+          $env:HUTAO_MD3_CAPTURE = 'Official'
           ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -Explore -WallpaperTest Official
           if ($LASTEXITCODE -or $bingExit -or $lightExit -or $darkExit) { throw 'Appearance or navigation check failed' }
       - uses: actions/setup-dotnet@v6

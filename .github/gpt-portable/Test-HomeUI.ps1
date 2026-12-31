@@ -62,7 +62,7 @@ if ($upgraded) {
     }
     [IO.File]::WriteAllText("$profile\settings.json", ($state | ConvertTo-Json -Depth 6), $utf8)
     if ($WallpaperTest) {
-        $locale = if ($WallpaperTest -in 'Bing','Official') { 'cn_gf01' } else { 'os_usa' }
+        $locale = if ($WallpaperTest -in 'Bing','Official' -or $env:HUTAO_MD3_CAPTURE -eq 'Chinese') { 'cn_gf01' } else { 'os_usa' }
         python "$PSScriptRoot\Prepare-HomeLocale.py" $profile $locale
         if ($LASTEXITCODE) { throw 'Missing disposable database' }
         @"

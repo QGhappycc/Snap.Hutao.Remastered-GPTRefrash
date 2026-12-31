@@ -104,7 +104,7 @@ function Confirm-ReadingState([string]$Id, [string]$NamePattern) {
 
 function Save-ReadingWorkspace([string]$Page, [string]$Marker) {
     try {
-        if ($env:HUTAO_MD3_CAPTURE -eq 'Chinese') { $Page += 'Chinese' }
+        if ($env:HUTAO_MD3_CAPTURE -in 'Chinese','Official') { $Page += $env:HUTAO_MD3_CAPTURE }
         & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $ApplicationId -Version $Version -Workspace $Page -Marker $Marker
     } catch { Write-Host "Image unavailable for $Page. $($_.Exception.Message)" }
 }
@@ -125,6 +125,63 @@ function Invoke-ReadingButton([string]$AutomationId) {
         }
     }
     throw "No selectable button for $AutomationId"
+}
+
+function New-ReadingArchive([string]$Page) {
+    # The host and process were checked at script entry. Never interact with another window or an account.
+    if ($Page -notin 'Achievement','Backpack' -or $Scenario -ne 'Default' -or $env:HUTAO_MD3_TOUR -ne '1') { throw 'Unexpected archive check' }
+    $create = if ($Page -eq 'Achievement') { 'Create New Archive' } else { 'Create Archive' }
+    $title = if ($Page -eq 'Achievement') { 'Set the name of the achievement archive' } else { 'Name your backpack archive' }
+    $opened = $false
+    for ($attempt=0; !$opened -and $attempt -lt 12; $attempt++) {
+        $controls = @(Get-ApplicationPeers)
+        foreach ($row in $controls) {
+            if ($row.Name -cne $create -or !$row.Peer.Current.IsEnabled -or $row.Peer.Current.ControlType -ne [ControlType]::Button) { continue }
+            $action = $null
+            if ($row.Peer.TryGetCurrentPattern([InvokePattern]::Pattern, [ref]$action)) {
+                $action.Invoke()
+                $opened = $true
+                break
+            }
+        }
+        Start-Sleep -Milliseconds 450
+    }
+    if (!$opened) { throw "Could not select $create" }
+    $owner = [PropertyCondition]::new([AutomationElement]::ProcessIdProperty, $ApplicationId)
+    $label = "MD3 $Page"
+    for ($attempt=0; $attempt -lt 16; $attempt++) {
+        Start-Sleep -Milliseconds 450
+        foreach ($window in [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $owner)) {
+            try {
+                $nodes = $window.FindAll([TreeScope]::Descendants, [Condition]::TrueCondition)
+                $valid = $false
+                $confirm = $null
+                $field = $null
+                foreach ($node in $nodes) {
+                    $info = $node.Current
+                    if ($info.ProcessId -ne $ApplicationId) { continue }
+                    if ($info.Name -ceq $title) { $valid = $true }
+                    if (!$info.IsEnabled -or $info.IsOffscreen) { continue }
+                    if ($info.Name -ceq 'Confirm' -and $info.ControlType -eq [ControlType]::Button) { $confirm = $node }
+                    if ($info.ControlType -eq [ControlType]::Edit -and !$info.IsPassword) {
+                        $v = $null
+                        if ($node.TryGetCurrentPattern([ValuePattern]::Pattern, [ref]$v) -and !$v.Current.IsReadOnly) { $field = $v }
+                    }
+                }
+                if (!$valid -or !$confirm -or !$field) { continue }
+                $field.SetValue($label)
+                Start-Sleep -Milliseconds 350
+                $click = $null
+                if ($field.Current.Value -cne $label -or !$confirm.TryGetCurrentPattern([InvokePattern]::Pattern, [ref]$click)) { throw "Archive dialog $Page did not accept the test name" }
+                $click.Invoke()
+                Confirm-ReadingState '' $label
+                Start-Sleep 2
+                Write-Output "::notice::Created a disposable $Page archive from the new dialog and verified its selection"
+                return
+            } catch [ElementNotAvailableException] { continue }
+        }
+    }
+    throw "Could not inspect owned $Page dialog"
 }
 
 if ($Scenario -in 'RetryNews','RetryRewards') {
@@ -227,6 +284,11 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
             # The feedback page includes a diagnostic device identifier.
             if ($route -ne 'Feedback') { Save-ReadingWorkspace $route $routes[$route] }
             Write-Output "::notice::Verified $route in the signed-out UI"
+            if ($route -in 'Achievement','Backpack') {
+                $phase = "MD3 new $route archive"
+                New-ReadingArchive $route
+                Save-ReadingWorkspace ($route + 'Archive') $routes[$route]
+            }
         }
     }
 } elseif ($Scenario -in 'Cached','Offline') {
