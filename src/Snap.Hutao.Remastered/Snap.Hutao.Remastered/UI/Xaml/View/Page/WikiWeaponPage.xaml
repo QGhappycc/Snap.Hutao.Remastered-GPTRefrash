@@ -305,11 +305,10 @@
                                                                             <shuxc:ItemIcon Icon="{x:Bind DataContext.Weapons.CurrentItem.Icon, Converter={StaticResource EquipIconConverter}, Mode=OneWay}" Quality="{x:Bind DataContext.Weapons.CurrentItem.RankLevel, Mode=OneWay}"/>
                                                                         </shuxcc:VerticalCard.Top>
                                                                         <shuxcc:VerticalCard.Bottom>
-                                                                            <TextBlock
-                                                                                MaxWidth="80"
-                                                                                Text="{shuxm:ResourceString Name=ViewPageWiKiWeaponBeforeAscensionTitle}"
-                                                                                TextTrimming="CharacterEllipsis"
-                                                                                TextWrapping="NoWrap"/>
+                                                                            <TextBlock MaxWidth="80" FontSize="12" TextAlignment="Center"
+                                                                                 Text="{shuxm:ResourceString Name=ViewPageWiKiWeaponBeforeAscensionTitle}" ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageWiKiWeaponBeforeAscensionTitle}"
+                                                                                 MaxLines="2" TextTrimming="CharacterEllipsis"
+                                                                                 TextWrapping="Wrap"/>
                                                                         </shuxcc:VerticalCard.Bottom>
                                                                     </shuxcc:VerticalCard>
                                                                     <shuxcc:VerticalCard>
@@ -317,11 +316,10 @@
                                                                             <shuxc:ItemIcon Icon="{x:Bind DataContext.Weapons.CurrentItem.AwakenIcon, Converter={StaticResource EquipIconConverter}, Mode=OneWay}" Quality="{x:Bind DataContext.Weapons.CurrentItem.RankLevel, Mode=OneWay}"/>
                                                                         </shuxcc:VerticalCard.Top>
                                                                         <shuxcc:VerticalCard.Bottom>
-                                                                            <TextBlock
-                                                                                MaxWidth="80"
-                                                                                Text="{shuxm:ResourceString Name=ViewPageWiKiWeaponAfterAscensionTitle}"
-                                                                                TextTrimming="CharacterEllipsis"
-                                                                                TextWrapping="NoWrap"/>
+                                                                            <TextBlock MaxWidth="80" FontSize="12" TextAlignment="Center"
+                                                                                 Text="{shuxm:ResourceString Name=ViewPageWiKiWeaponAfterAscensionTitle}" ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageWiKiWeaponAfterAscensionTitle}"
+                                                                                 MaxLines="2" TextTrimming="CharacterEllipsis"
+                                                                                 TextWrapping="Wrap"/>
                                                                         </shuxcc:VerticalCard.Bottom>
                                                                     </shuxcc:VerticalCard>
                                                                 </StackPanel>

@@ -133,6 +133,33 @@ def launcher(text):
     return text
 
 
+def backpack_filter(text):
+    # Use the remaining width of the star column after the sort action is measured.
+    start = text.index('<shuxca:AutoSuggestTokenBox', text.index('<!--  Filter bar  -->'))
+    end = text.index('AvailableTokens=', start)
+    assert 'Width="800"' in text[start:end]
+    return text[:start] + """<shuxca:AutoSuggestTokenBox
+                            Height="44"
+                            Margin="6,-2,6,6"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.AutomationId="Md3BackpackFilter"
+                            """ + text[end:]
+
+
+def weapon_captions(text):
+    # Make the two ascension states readable beside the weapon preview.
+    for state in ('Before', 'After'):
+        label = '{shuxm:ResourceString Name=ViewPageWiKiWeapon'+state+'AscensionTitle}'
+        i = text.index(label)
+        a, b = text.rindex('<TextBlock', 0, i), text.index('/>', i) + 2
+        assert 'MaxWidth="80"' in text[a:b]
+        text = text[:a] + f"""<TextBlock MaxWidth="80" FontSize="12" TextAlignment="Center"
+                                                                                 Text="{label}" ToolTipService.ToolTip="{label}"
+                                                                                 MaxLines="2" TextTrimming="CharacterEllipsis"
+                                                                                 TextWrapping="Wrap"/>""" + text[b:]
+    return text
+
+
 def wiki(text):
     # A dedicated icon column keeps long localized names out of item artwork.
     icon = '<shuxc:ItemIcon\n                            Width="40"'
@@ -200,6 +227,10 @@ def plugins(text):
 
 def layout(page, text):
     old = text
+    if page == 'Backpack':
+        text = backpack_filter(text)
+    if page == 'WikiWeapon':
+        text = weapon_captions(text)
     if page.startswith('Wiki'):
         text = wiki(text)
     if page in DOCKS:
