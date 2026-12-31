@@ -39,10 +39,10 @@ You can read these reports while signed out. They use voluntary community sample
 
 | Page | What you can check |
 | --- | --- |
-| Spiral Abyss → Public statistics | [YShelper](https://www.yshelper.com/#/pages/rank/rank) shows characters and teams. Sort by rate, filter both tables by name or hover over a character to see C0–C6 among appearances. [View the table](screenshots/0.2.14.261231/community.png) |
-| Spiral Abyss → By floor | Kirara Cloud supplies floor rankings, team counts and ownership. Switch periods to compare. The floor list omits empty results. The ownership sample can include more records than the Abyss total. [View the floor report](screenshots/0.2.14.261231/abyss.png) |
-| Imaginarium Theater | Check Alternate Cast member rates. Kirara Cloud only reports the current period. A snapshot you viewed in the previous period remains available through the next period. Otherwise the app checks the fallback. [View Theater](screenshots/0.2.14.261231/theater.png) |
-| Wish History → Public statistics | Compare current and previous [Paimon.moe](https://paimon.moe/wish/tally) banners before importing any records. Both character banners share one total. Current item counts use a separate sample. [View the tally](screenshots/0.2.14.261231/wishes.png) |
+| Spiral Abyss → Public statistics | [YShelper](https://www.yshelper.com/#/pages/rank/rank) shows characters and teams. Sort by rate, filter both tables by name or hover over a character to see C0–C6 among appearances. [View the table](screenshots/0.2.13.261228/community.png) |
+| Spiral Abyss → By floor | Kirara Cloud supplies floor rankings, team counts and ownership. Switch periods to compare. The floor list omits empty results. The ownership sample can include more records than the Abyss total. [View the floor report](screenshots/0.2.13.261228/abyss.png) |
+| Imaginarium Theater | Check Alternate Cast member rates. Kirara Cloud only reports the current period. A snapshot you viewed in the previous period remains available through the next period. Otherwise the app checks the fallback. [View Theater](screenshots/0.2.13.261228/theater.png) |
+| Wish History → Public statistics | Compare current and previous [Paimon.moe](https://paimon.moe/wish/tally) banners before importing any records. Both character banners share one total. Current item counts use a separate sample. [View the tally](screenshots/0.2.13.261228/wishes.png) |
 
 **Refresh statistics** requests a new report. Kirara Cloud can fall back to Hutao Extended. The app reuses current reports for 20 minutes and can display a labeled cache for up to 48 hours if the network fails. The current item breakdown is live only. Personal appearances count the selected local record separately. [Data sources and interpretation](SERVICES.md#sources)
 
@@ -99,7 +99,6 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 ### Help and development
 
 - [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions) · [Report a problem or contribute](../CONTRIBUTING.md#english) · [Security](../SECURITY.md#english) · [Community guidelines](../CODE_OF_CONDUCT.md#english)
-- [Plugin SDK, templates and examples](../src/Snap.Hutao.Plugin.SDK/README.md#english) · [Native AOT database tools](../src/Snap.Hutao.Remastered/AOT.md#english) · [Metadata format](../src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Proto/README.md#english)
 - The [original project](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered) is a historical reference. See [current data sources](SERVICES.md#sources) and use [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions) for this edition.
 
 ---
@@ -141,10 +140,10 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 
 | 页面 | 可以查看的内容 |
 | --- | --- |
-| 深境螺旋 → 公开统计 | [提瓦特小助手](https://www.yshelper.com/#/pages/rank/rank)提供角色与配队汇总。点击比例列排序，输入角色名同时筛选两张表，悬停可查看出场角色的 C0–C6 分布。 [查看汇总](screenshots/0.2.14.261231/community.png) |
-| 深境螺旋 → 分层统计 | 绮良良云提供各层排行、配队次数和持有率。可以切换期数。缺少记录的楼层会留空，持有率样本可能多于深渊挑战记录。 [查看分层统计](screenshots/0.2.14.261231/abyss.png) |
-| 幻想真境剧诗 | 可查看待命角色比例。绮良良云只提供本期统计，上期可以读取本机在上个月保存的统计，也可查询备用来源。 [查看剧诗](screenshots/0.2.14.261231/theater.png) |
-| 祈愿记录 → 公开统计 | 无需导入存档，即可对比 [Paimon.moe](https://paimon.moe/wish/tally) 的本期与上期卡池。同期角色双池合并统计。当期物品明细来自另一组样本。 [查看祈愿统计](screenshots/0.2.14.261231/wishes.png) |
+| 深境螺旋 → 公开统计 | [提瓦特小助手](https://www.yshelper.com/#/pages/rank/rank)提供角色与配队汇总。点击比例列排序，输入角色名同时筛选两张表，悬停可查看出场角色的 C0–C6 分布。 [查看汇总](screenshots/0.2.13.261228/community.png) |
+| 深境螺旋 → 分层统计 | 绮良良云提供各层排行、配队次数和持有率。可以切换期数。缺少记录的楼层会留空，持有率样本可能多于深渊挑战记录。 [查看分层统计](screenshots/0.2.13.261228/abyss.png) |
+| 幻想真境剧诗 | 可查看待命角色比例。绮良良云只提供本期统计，上期可以读取本机在上个月保存的统计，也可查询备用来源。 [查看剧诗](screenshots/0.2.13.261228/theater.png) |
+| 祈愿记录 → 公开统计 | 无需导入存档，即可对比 [Paimon.moe](https://paimon.moe/wish/tally) 的本期与上期卡池。同期角色双池合并统计。当期物品明细来自另一组样本。 [查看祈愿统计](screenshots/0.2.13.261228/wishes.png) |
 
 点击「刷新统计」可重新查询。绮良良云不可用时会尝试 Hutao Extended。本期报告 20 分钟内可复用。网络异常时最多读取 48 小时内的本期缓存并显示标记。当期祈愿物品明细只实时查询。本机出场次数只统计选中的个人战绩。[来源与口径说明](SERVICES.md#数据来源)
 
@@ -201,7 +200,6 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 ### 求助与开发
 
 - [讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions) · [问题反馈与贡献指南](../CONTRIBUTING.md#简体中文) · [安全政策](../SECURITY.md#简体中文) · [社区行为准则](../CODE_OF_CONDUCT.md#简体中文)
-- [插件 SDK、模板和示例](../src/Snap.Hutao.Plugin.SDK/README.md#简体中文) · [Native AOT 数据库工具](../src/Snap.Hutao.Remastered/AOT.md#简体中文) · [元数据格式](../src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Proto/README.md#简体中文)
 - [原项目](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered)保留作历史参考。本版的联网说明见[数据来源](SERVICES.md#数据来源)，问题请发到[本仓库讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)。
 
 [返回英文版](#english)
