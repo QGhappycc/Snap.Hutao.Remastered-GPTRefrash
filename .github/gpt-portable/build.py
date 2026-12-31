@@ -78,9 +78,15 @@ def prepare():
         raise ValueError('Unexpected portable source snapshot')
     with zipfile.ZipFile('source.zip') as z:
         assert z.comment == b'89b2d3ce6f22aa0e49a3cf3824c8ec9941267091'
-        temp = source.parent / 'snapshot'
-        z.extractall(temp)
-        (temp / z.namelist()[0]).rename(source)
+        prefix = 'Snap.Hutao.AGY-' + commit + '/'
+        source.mkdir()
+        for member in z.infolist():
+            if not member.filename.startswith(prefix):
+                raise ValueError('Unexpected archive root')
+            if member.is_dir():
+                continue
+            member.filename = member.filename[len(prefix):]
+            z.extract(member, source)
     Path('source.zip').unlink()
     app = source / 'src/Snap.Hutao.Remastered/Snap.Hutao.Remastered'
     launcher = source / '.github/portable'
@@ -122,7 +128,7 @@ def prepare():
     for path in (public/'Resource/Localization').glob('SH.*resx'):
         dest = app/'Resource/Localization'/path.name
         entry = next(line for line in path.read_text(encoding='utf-8').splitlines() if '<data name="EditionBanner"' in line)
-        replace(dest,b'</root>',(entry+'\\n</root>').encode())
+        replace(dest,b'</root>',(entry+'\n</root>').encode())
 
 
 def run(*args, log='build.log'):
@@ -141,9 +147,9 @@ def run(*args, log='build.log'):
             if location.groups() not in errors_seen and len(errors_seen) < 8:
                 errors_seen.add(location.groups())
                 print(f'::error::{location[4]} in {location[1]} at {location[2]},{location[3]}')
-        for line in errors.splitlines():
-            if ' error ' in line.lower():
-                print(line[:450])
+        diagnostics = [line for line in errors.splitlines() if ' error ' in line.lower()]
+        for line in diagnostics[:25]:
+            print(line[:450])
         raise RuntimeError(log)
 
 def tests():

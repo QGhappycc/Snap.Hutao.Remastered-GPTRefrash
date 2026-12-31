@@ -31,7 +31,7 @@ try {
         }
         $window.Refresh()
         $hasWindow = $window.MainWindowHandle -ne 0
-        $correct = $hasWindow -and $window.MainWindowTitle.Contains('2.0.200.261231')
+        $correct = $hasWindow -and $window.MainWindowTitle.Contains('Hutao GPT MD3') -and $window.MainWindowTitle.Contains('2.0.200.261231')
         $responsive = $hasWindow -and $window.Responding
         $hasDb = Test-Path "$root/Snap.Hutao.Data/Userdata.db"
         $next = "PID=$($window.Id) window=$hasWindow version=$correct responding=$responsive profile=$hasDb"

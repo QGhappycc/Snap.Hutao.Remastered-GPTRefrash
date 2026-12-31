@@ -105,9 +105,17 @@ def workspace(page, text):
 
 def apply(app):
     for name in ['App.xaml','UI/Xaml/View/MainView.xaml','UI/Xaml/Control/ScopedPage.Md3.cs',
-                 'UI/Xaml/Behavior/ServiceRecipientBackgroundImagePresenterBehavior.cs',
                  *['UI/Xaml/Control/Theme/'+key+'.xaml' for key in ('Md3','CornerRadius','SettingsStyle','PivotOverride','Card')]]:
         shutil.copyfile(PUBLIC/name,app/name)
+    # The portable snapshot uses LoadedDependentBehavior instead of BehaviorBase.
+    # Preserve its load/unload lifecycle and only transplant the opacity expression.
+    behavior = Path('UI/Xaml/Behavior/ServiceRecipientBackgroundImagePresenterBehavior.cs')
+    pattern = r'double targetOpacity = backgroundImage is null[^;]+;'
+    expression = re.search(pattern, (PUBLIC/behavior).read_text(encoding='utf-8'))[0]
+    source = (app/behavior).read_text(encoding='utf-8')
+    adjusted, count = re.subn(pattern, expression, source)
+    assert count == 1 and 'LoadedDependentBehavior<Image>' in adjusted
+    (app/behavior).write_text(adjusted, encoding='utf-8')
     for path in (app/'Resource/Localization').glob('SH.*resx'):
         text = path.read_text(encoding='utf-8')
         def brand(match):
@@ -133,4 +141,3 @@ def apply(app):
     for destination in {p for links in ROUTES.values() for p in links}:
         assert f'"{destination}" =>' in (app/'UI/Xaml/Control/ScopedPage.Md3.cs').read_text()
     print('::notice::MD3 Home, 20 workspaces, localized resources and all related destinations checked')
-

@@ -141,6 +141,14 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
     Invoke-ReadingButton 'HomeGamePathPrompt'
     Confirm-ReadingState 'GamePathPicker' 'Select Game Path|选择游戏路径|選擇遊戲路徑'
     Write-Output '::notice::Selected the Home setup card and reached the path picker without opening a file or starting a game'
+    $phase = 'MD3 launcher to Settings and back Home'
+    Invoke-ReadingButton 'RelatedSetting'
+    Confirm-ReadingState 'RelatedAnnouncement' 'Settings|设置|設定'
+    Invoke-ReadingButton 'RelatedAnnouncement'
+    Confirm-ReadingState 'Md3Launch' 'HUTAO'
+    Invoke-ReadingButton 'Md3Launch'
+    Confirm-ReadingState 'GamePathPicker' 'Select Game Path|选择游戏路径|選擇遊戲路徑'
+    Write-Output '::notice::Verified MD3 contextual actions and Home launch shortcut'
 } elseif ($Scenario -in 'Cached','Offline') {
     $phase = 'Character wiki'
     Select-ReadingControl @('Character WIKI','角色资料','角色資料') '' $false

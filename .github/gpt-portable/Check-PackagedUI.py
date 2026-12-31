@@ -21,6 +21,10 @@ def count_limits(data, high, low):
     return len(re.findall(constant(high) + constant(low), data, re.S))
 
 def verify(pri):
+    from md3 import ROUTES
+    for marker in ["Md3Launch", "EditionBanner", "Md3PrimaryAction", *(f"Md3{page}Header" for page in ROUTES)]:
+        assert marker.encode("utf-16le") in pri, f"Missing MD3 control {marker}"
+    print("::notice::Verified compiled MD3 Home, route strip in every workspace and launch action")
     for marker in ("HomeGamePathPrompt", "HomeActivityCalendar", "HomeDashboard", "HomeBirthdayCalendar", "HomeBirthdayName", "HomeRedeemCodes",
                    "HomeGreeting", "GameAnnouncementPivot", "GameAnnouncementCard", "HomeEventsTab", "HomeGameNewsTab",
                    "HomeMiliastraTab", "HomeSignInStatus", "HomeSignInSummary", "HomeSignInGuest", "HomeSignInRetry",
