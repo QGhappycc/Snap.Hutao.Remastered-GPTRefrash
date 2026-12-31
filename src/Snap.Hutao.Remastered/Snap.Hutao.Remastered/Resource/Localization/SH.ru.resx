@@ -6240,4 +6240,5 @@
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Временно не удаётся подключиться к службе проверки учётной записи Island, проверка не завершена, игра продолжит работу. Повторите попытку после восстановления сети.</value>
   </data>
+  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
 </root>

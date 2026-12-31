@@ -6238,4 +6238,5 @@ Normal başlatma Island sürüm desteğiyle sınırlı değildir; Island gelişt
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Island hesap denetim hizmetine geçici olarak bağlanılamıyor, bu denetim tamamlanmadı; oyun çalışmaya devam edecek. Lütfen ağ bağlantısı geri geldiğinde tekrar deneyin.</value>
   </data>
+  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
 </root>

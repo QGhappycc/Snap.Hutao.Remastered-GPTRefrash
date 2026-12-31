@@ -6238,4 +6238,5 @@ Peluncuran biasa tidak dibatasi oleh dukungan versi Island; kompatibilitas akan 
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Tidak dapat terhubung ke layanan pemeriksaan akun Island untuk sementara. Pemeriksaan ini tidak selesai dan game akan terus berjalan. Silakan coba lagi setelah jaringan pulih.</value>
   </data>
+  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
 </root>

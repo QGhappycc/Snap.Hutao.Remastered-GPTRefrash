@@ -6234,4 +6234,5 @@ Le lancement normal n'est pas limité par la prise en charge des versions d'Isla
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Impossible de se connecter temporairement au service de vérification du compte Island ; cette vérification n'a pas abouti et le jeu continuera de s'exécuter. Veuillez réessayer une fois le réseau rétabli.</value>
   </data>
+  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
 </root>

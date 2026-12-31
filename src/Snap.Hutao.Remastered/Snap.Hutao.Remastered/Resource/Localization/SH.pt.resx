@@ -6234,4 +6234,5 @@ A inicialização normal não é limitada pelo suporte de versão do Island; a c
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>No momento, não é possível conectar ao serviço de verificação de conta do Island. Esta verificação não foi concluída e o jogo continuará em execução. Tente novamente quando a rede for restaurada.</value>
   </data>
+  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
 </root>

@@ -6234,4 +6234,5 @@ L'avvio normale non è soggetto ai limiti di supporto della versione di Island; 
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Al momento non è possibile connettersi al servizio di verifica dell'account Island, quindi questa verifica non è stata completata e il gioco continuerà a essere eseguito. Riprova quando la rete sarà di nuovo disponibile.</value>
   </data>
+  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
 </root>
