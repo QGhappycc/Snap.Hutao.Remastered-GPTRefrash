@@ -66,3 +66,60 @@ jobs:
           path: ${{ runner.temp }}/Home-*.png
           if-no-files-found: ignore
           retention-days: 3
+  review:
+    if: github.repository_id == '1508607949' && startsWith(github.event.head_commit.message, 'verify-md3:')
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: .github/gpt-portable
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Validate the draft and retrieve the exact assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = 'v2.0.200.261231'
+          $draft = @(gh api "repos/$env:GITHUB_REPOSITORY/releases" | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object { $_.tag_name -eq $tag -and $_.draft })
+          if ($draft.Count -ne 1 -or $draft[0].assets.Count -ne 4) { throw 'Expected one complete draft' }
+          $parent = git rev-parse HEAD
+          $commit = $draft[0].target_commitish
+          if ($commit -notmatch '^[a-f0-9]{40}$') { throw 'Expected exact build source' }
+          $compare = gh api "repos/$env:GITHUB_REPOSITORY/compare/$commit...$parent" | ConvertFrom-Json
+          if ($compare.status -ne 'ahead' -or ($compare.files.filename | Where-Object { $_ -notmatch '^\.github/(workflows/md3\.yml|gpt-portable/(Test-[^/]+|Save-HomePreview)\.ps1)$' })) { throw 'Expected only verification edits' }
+          $files = Join-Path $env:RUNNER_TEMP 'Verified'
+          gh release download $tag -R $env:GITHUB_REPOSITORY -D $files
+          if ($LASTEXITCODE) { throw 'Draft download failed' }
+          foreach ($asset in $draft[0].assets) {
+            $path = Join-Path $files $asset.name
+            if ('sha256:'+(Get-FileHash $path).Hash -ne $asset.digest) { throw 'Unexpected asset digest' }
+          }
+          $lines = Get-Content "$files/SHA256SUMS.txt"
+          if ($lines.Count -ne 3) { throw 'Invalid checksum list' }
+          foreach ($asset in $draft[0].assets) {
+            if ($asset.name -ne 'SHA256SUMS.txt' -and $lines -notcontains ($asset.digest.Substring(7)+'  '+$asset.name)) { throw 'Checksum list mismatch' }
+          }
+          $root = Join-Path $env:RUNNER_TEMP 'Review'
+          7z.exe x -y "-o$root" (Resolve-Path "$files/*-Portable-Full-win-x64.zip").Path | Out-Null
+          if ($LASTEXITCODE) { throw 'Failed to unpack the release' }
+          if ((Get-FileHash "$root/Update-Portable.cmd").Hash -ne (Get-FileHash "$files/Update-Portable.cmd").Hash) { throw 'Updater mismatch' }
+      - name: Exercise wallpaper, adaptive rail and related destinations
+        shell: powershell
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP 'Review'
+          ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -Explore -WallpaperTest Dark
+          $env:HUTAO_MD3_TOUR = '1'
+          ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -Explore -WallpaperTest Light
+      - name: Save isolated theme previews
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: md3-themes
+          path: ${{ runner.temp }}/Home-*.png
+          if-no-files-found: ignore
+          retention-days: 3
