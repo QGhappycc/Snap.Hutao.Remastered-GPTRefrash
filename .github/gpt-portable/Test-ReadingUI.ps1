@@ -22,7 +22,7 @@ function Get-ApplicationPeers {
     $largest = @()
     foreach ($window in [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $owned)) {
         try {
-            if (!$window.Current.Name.Contains($Version)) { continue }
+            if (!$window.Current.Name.Contains($Version) -and $window.Current.NativeWindowHandle -ne $app.MainWindowHandle.ToInt32()) { continue }
             $screen = [AutomationElement]::FromHandle([IntPtr]$window.Current.NativeWindowHandle)
             if (!$screen -or $screen.Current.ProcessId -ne $ApplicationId) { continue }
             $elements = $screen.FindAll([TreeScope]::Descendants, [Condition]::TrueCondition)
@@ -72,14 +72,24 @@ function Select-ReadingControl([string[]]$Names, [string]$AutomationId, [bool]$I
 
 function Confirm-ReadingState([string]$Id, [string]$NamePattern) {
     $diagnostic = ''
+    Write-Host "Testing $phase for $Id"
     for ($attempt=0; $attempt -lt 16; $attempt++) {
         Start-Sleep -Milliseconds 650
         $rows = @(Get-ApplicationPeers)
-        $markers = @($rows.Id | Where-Object { $_ -match '^(Community|Abyss|Theater|LegacyCloud|Wish|Wiki|Home|GameAnnouncement|Exception|AvatarSuggest|WeaponSuggest)' } | Sort-Object -Unique)
+        $markers = @($rows.Id | Where-Object { $_ -match '^(Related|Md3|Nav|Community|Abyss|Theater|LegacyCloud|Wish|Wiki|Home|GameAnnouncement|Exception|AvatarSuggest|WeaponSuggest)' } | Sort-Object -Unique)
         $diagnostic = "elements=$($rows.Count) markers=$($markers -join ',')"
         if ((!$Id -or $rows.Id -contains $Id) -and ($rows.Name -match $NamePattern).Count -gt 0) { return }
     }
-    throw "Expected rendered content not found. $diagnostic"
+    $filter = [PropertyCondition]::new([AutomationElement]::ProcessIdProperty, $ApplicationId)
+    foreach ($window in [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $filter)) {
+        try {
+            $nodes = $window.FindAll([TreeScope]::Descendants, [Condition]::TrueCondition)
+            $summary = @($nodes | ForEach-Object { $_.Current.Name } | Where-Object { $_ } | Select-Object -First 12)
+            Write-Host "Owned window $($window.Current.Name) $($window.Current.ClassName) $($nodes.Count) $($summary -join ' / ')"
+        } catch [ElementNotAvailableException] { continue }
+    }
+    $app.Refresh()
+    throw "Expected $Id ($NamePattern). $diagnostic Main=$($app.MainWindowTitle)"
 }
 
 function Invoke-ReadingButton([string]$AutomationId) {
@@ -145,14 +155,16 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
     Invoke-ReadingButton 'HomeGamePathPrompt'
     Confirm-ReadingState 'GamePathPicker' 'Select Game Path|选择游戏路径|選擇遊戲路徑'
     Write-Output '::notice::Selected the Home setup card and reached the path picker without opening a file or starting a game'
-    $phase = 'MD3 launcher to Settings and back Home'
+    $phase = 'MD3 launcher to Settings'
     Start-Sleep -Seconds 2
     Invoke-ReadingButton 'RelatedSetting'
     Confirm-ReadingState 'RelatedAnnouncement' 'Settings|设置|設定'
     Start-Sleep -Seconds 2
+    $phase = 'MD3 Settings to Home'
     Invoke-ReadingButton 'RelatedAnnouncement'
     Confirm-ReadingState 'Md3Launch' 'HUTAO'
     Start-Sleep -Seconds 2
+    $phase = 'MD3 launch shortcut'
     Invoke-ReadingButton 'Md3Launch'
     Confirm-ReadingState 'GamePathPicker' 'Select Game Path|选择游戏路径|選擇遊戲路徑'
     Write-Output '::notice::Verified MD3 contextual actions and Home launch shortcut'

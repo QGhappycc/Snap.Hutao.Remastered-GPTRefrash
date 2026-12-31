@@ -113,6 +113,7 @@ jobs:
         run: |
           $root = Join-Path $env:RUNNER_TEMP 'Review'
           ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -Explore -WallpaperTest Dark
+          if ($LASTEXITCODE) { throw 'Dark theme checks failed' }
           $env:HUTAO_MD3_TOUR = '1'
           ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -Explore -WallpaperTest Light
       - name: Save isolated theme previews

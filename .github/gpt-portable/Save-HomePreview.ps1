@@ -1,6 +1,6 @@
 # Capture only the signed-out app window in an isolated hosted test profile.
 using namespace System.Windows.Automation
-param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss,[switch]$Community,[switch]$Teams,[switch]$Theater,[switch]$Wishes,[string]$WallpaperTest)
+param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss,[switch]$Community,[switch]$Teams,[switch]$Theater,[switch]$Wishes,[string]$WallpaperTest,[switch]$Diagnostic)
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
 $proc = Get-Process -Id $ApplicationId
@@ -46,8 +46,12 @@ if ($Wishes) {
 $window = $null
 foreach ($win in [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $filter)) {
     try {
-        if (!$win.Current.Name.Contains($Version)) { continue }
+        if (!$Diagnostic -and !$win.Current.Name.Contains($Version)) { continue }
         $item = [AutomationElement]::FromHandle([IntPtr]$win.Current.NativeWindowHandle)
+        if ($Diagnostic -and $item.Current.BoundingRectangle.Width -gt 400 -and $item.Current.ProcessId -eq $ApplicationId) {
+            $window = $item
+            break
+        }
         if ($item.FindFirst([TreeScope]::Descendants, $greeting) -and $item.FindFirst([TreeScope]::Descendants, $preview)) {
             $window = $item
             break
@@ -88,6 +92,7 @@ function Save-AppWindow([string]$Photo) {
         }
     } finally { $image.Dispose() }
 }
+if ($Diagnostic) { Save-AppWindow 'Diagnostic'; return }
 # Restore before sizing. A fresh profile can be maximized on a small test monitor.
 $null = [HomeWindowPreview]::ShowWindowAsync($handle,9)
 Start-Sleep 1

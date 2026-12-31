@@ -285,7 +285,18 @@ try {
     if ($Explore -or $Scenario -eq 'Live') {
         if ($upgraded -or $Scenario -notin 'Default','Offline','Cached','Live') { throw 'Unexpected exploration scenario' }
         powershell.exe -NonInteractive -NoProfile -File "$PSScriptRoot\Test-ReadingUI.ps1" -ApplicationId $proc.Id -Version $version -Scenario $Scenario -Region $Region
-        if ($LASTEXITCODE) { throw "In-app reading check failed for $Scenario" }
+        if ($LASTEXITCODE) {
+            $proc.Refresh()
+            if (!$proc.HasExited) {
+                try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $proc.Id -Version $version -Diagnostic }
+                catch { Write-Host $_.Exception.Message }
+            }
+            foreach ($log in (Get-ChildItem $profile -Recurse -Filter '*.log' | Select-Object -Last 3)) {
+                Select-String -LiteralPath $log.FullName -Pattern 'Exception|HRESULT|at Snap.Hutao.Remastered.UI.Xaml' |
+                    Select-Object -Last 12 | ForEach-Object { Write-Host ($_.Line.Substring(0,[Math]::Min(260,$_.Line.Length))) }
+            }
+            throw "In-app reading check failed for $Scenario"
+        }
     }
     if ($upgraded) {
         $saved = Get-Content "$profile\settings.json" -Raw -Encoding UTF8 | ConvertFrom-Json
