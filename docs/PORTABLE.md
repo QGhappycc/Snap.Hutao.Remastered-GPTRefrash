@@ -100,7 +100,6 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 ### Help and development
 
 - [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions) · [Report a problem or contribute](../CONTRIBUTING.md#english) · [Security](../SECURITY.md#english) · [Community guidelines](../CODE_OF_CONDUCT.md#english)
-- [Plugin SDK, templates and examples](../src/Snap.Hutao.Plugin.SDK/README.md#english) · [Native AOT database tools](../src/Snap.Hutao.Remastered/AOT.md#english) · [Metadata format](../src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Proto/README.md#english)
 - The [original project](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered) is a historical reference. See [current data sources](SERVICES.md#sources) and use [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions) for this edition.
 
 ---
@@ -203,7 +202,6 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 ### 求助与开发
 
 - [讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions) · [问题反馈与贡献指南](../CONTRIBUTING.md#简体中文) · [安全政策](../SECURITY.md#简体中文) · [社区行为准则](../CODE_OF_CONDUCT.md#简体中文)
-- [插件 SDK、模板和示例](../src/Snap.Hutao.Plugin.SDK/README.md#简体中文) · [Native AOT 数据库工具](../src/Snap.Hutao.Remastered/AOT.md#简体中文) · [元数据格式](../src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Proto/README.md#简体中文)
 - [原项目](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered)保留作历史参考。本版的联网说明见[数据来源](SERVICES.md#数据来源)，问题请发到[本仓库讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)。
 
 [返回英文版](#english)
