@@ -33,7 +33,7 @@
         <Grid
             Margin="12"
             RowSpacing="6"
-            Visibility="{x:Bind DataContext.IsInitialized, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+            Visibility="{x:Bind DataContext.HasLaunchScheme, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
 
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto"/>
@@ -147,6 +147,26 @@
                 </StackPanel>
             </wl:LiquidGlassButton>
         </Grid>
+
+        <StackPanel
+            Margin="12"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Spacing="8"
+            Visibility="{x:Bind DataContext.HasLaunchScheme, Converter={StaticResource BoolToVisibilityRevertConverter}, Mode=OneWay}">
+            <FontIcon FontSize="48" Glyph="{StaticResource FontIconContentGame}"/>
+            <TextBlock
+                HorizontalAlignment="Center"
+                Style="{StaticResource SubtitleTextBlockStyle}"
+                Text="{shuxm:ResourceString Name=ViewLaunchGameHeader}"/>
+            <TextBlock
+                HorizontalAlignment="Center"
+                AutomationProperties.AutomationId="HomeGamePathPrompt"
+                Opacity="0.7"
+                Text="{shuxm:ResourceString Name=ViewPageLaunchGameSelectGamePath}"
+                TextAlignment="Center"
+                TextWrapping="Wrap"/>
+        </StackPanel>
 
         <shuxc:Loading IsLoading="{x:Bind DataContext.IsInitialized, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}" Style="{ThemeResource DefaultLoadingCardStyle}"/>
     </Grid>

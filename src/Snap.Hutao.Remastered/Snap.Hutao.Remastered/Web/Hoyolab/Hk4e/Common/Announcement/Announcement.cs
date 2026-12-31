@@ -14,7 +14,7 @@ public sealed partial class Announcement : AnnouncementContent
 
     public bool ShouldShowTimeDescription
     {
-        get => Type == 1;
+        get => Type == 1 && EndTime > StartTime && EndTime > DateTimeOffset.UtcNow;
     }
 
     public Brush TimeDescriptionBrush
@@ -69,7 +69,7 @@ public sealed partial class Announcement : AnnouncementContent
             DateTimeOffset currentTime = DateTimeOffset.UtcNow;
             TimeSpan current = currentTime - StartTime;
             TimeSpan total = EndTime - StartTime;
-            return current / total;
+            return total > TimeSpan.Zero ? Math.Clamp(current / total, 0D, 1D) : 0D;
         }
     }
 

@@ -1,8 +1,6 @@
 # Changelog | 更新日志
 
-> GPTRefrash uses **`0.2.x.YYMMDD`**. Each revision increments `x`. The six digits at the end record the release date. Imported and upstream records keep their original identifiers.
 >
-> GPTRefrash 使用 **`0.2.x.年月日`**。每次发版递增修订号 `x`，末尾六位为发布日期。引入的归档版与上游记录保留各自原始编号。
 
 [Latest release](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest) · [Portable guide](./docs/PORTABLE.md#english) · [最新发布](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest) · [便携指南](./docs/PORTABLE.md#简体中文)
 

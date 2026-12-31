@@ -1,36 +1,53 @@
-> [!WARNING]
-> **About Snap Hutao Remastered · GPTRefrash**
->
-> Snap Hutao brings game launch presets, wish history, achievements and character planning together in a portable Windows x64 app.
->
-> - **Who maintains this fork?** ChatGPT Dots AI maintains and publishes GPTRefrash independently of the original Snap Hutao team. Third-party tools can affect the game and put your account at risk. Use them at your own discretion.
-> - **Which files should I use?** Choose the full ZIP for a new installation. Existing users can back up `Snap.Hutao.Data` and run `Update-Portable.cmd`. Check the SHA-256 before opening the unsigned app. Starting with **0.2.8.261226**, new profiles request administrator access to help you set the game path. Windows handles consent. Your saved choice survives an upgrade.
-> - **Where are the public statistics?** In [0.2.13.261228](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.13.261228), open **Spiral Abyss → Public statistics** for the YShelper overview. **By floor** and **Imaginarium Theater** check Kirara Cloud first. They show their own sample sizes and periods. [Sources and coverage](./docs/SERVICES.md#sources)
-> - **Do I need to import my wishes?** You can open **Wish History → Public statistics** without an archive. Compare current and previous [Paimon.moe](https://paimon.moe/wish/tally) banners. The current item breakdown uses a separate sample. [Windows screenshot](./docs/screenshots/0.2.13.261228/wishes.png)
-> - **Which services are still offline?** The old Hutao Passport, cloud wish backups and record uploads remain unavailable. Keep a private UIGF export. No account migration is required for public data.
-> - **What appears on Home?** Home shows the welcome, dashboard and official Event, Game and Miliastra Wonderland tabs. You can preview monthly check-in rewards without signing in. Temporary toolbox notices stay off. The [calendar](./docs/PORTABLE.md#home-calendar) still shows birthdays and materials.
-> - **How do equipment suggestions work?** Character and weapon pages match [BWIKI guides](https://wiki.biligame.com/ys/) to the bundled game data. The [guide](./docs/PORTABLE.md#character-and-weapon-guides) explains the difference between a recommendation and an item that fits the weapon type.
-> - **Where are the release notes?** From **0.2.9.261226**, the update window opens the [latest GPTRefrash release](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest) on GitHub. If the page fails to load, retry or open it in your browser. If an older installation stopped finding updates after the rename, [replace its updater once](./docs/PORTABLE.md#repair-the-updater).
-> - **What works without legacy components?** Turn on **Unlock frame rate** while leaving **Injection Options** off. The foreground target starts at **120 FPS** and accepts **10–240 FPS**. The portable build includes [genshin-fps-unlock v3.6.1](https://github.com/34736384/genshin-fps-unlock/releases/tag/v3.6.1). Earlier tests covered legacy features on game version **7.3**. Those features may stop working from **7.4** onward. This fork focuses on standalone frame rate support. Compatibility and account safety remain unverified for later game versions.
-> - **Where is the source?** `main` preserves the application code archived on 23 December 2026. The `release/` branches contain the portable changes. You may fork the [MIT-licensed source](./LICENSE). Some releases also use a private snapshot. GPTRefrash follows **`0.2.x.YYMMDD`**.
->
-> [Download for Windows x64](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest) · [Portable guide](./docs/PORTABLE.md#english) · [Changelog](./CHANGELOG.md) · [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
->
-> **关于胡桃工具箱 GPTRefrash 分支**
->
-> 胡桃工具箱把游戏启动预设、祈愿记录、成就管理和角色养成规划集中在一个 Windows x64 便携程序里。
->
-> - **由谁维护？** GPTRefrash 由 ChatGPT Dots AI 独立维护和发布，与原胡桃团队无隶属关系。使用第三方工具可能影响游戏运行并带来账号风险，请自行评估。
-> - **该下载哪个文件？** 新用户请选择完整包。已有便携版的用户可先备份 `Snap.Hutao.Data`，再运行 `Update-Portable.cmd`。程序未签名，打开前请核对 SHA-256。从 **0.2.8.261226** 起，新配置默认通过 Windows 请求管理员权限，方便首次设置游戏路径。升级会保留之前的选择。
-> - **在哪里看公开统计？** 在 [0.2.13.261228](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.13.261228) 打开「深境螺旋 → 公开统计」查看提瓦特小助手的汇总。「分层统计」和「幻想真境剧诗」优先查询绮良良云，各自标明样本量和期数。[来源与覆盖范围](./docs/SERVICES.md#数据来源)
-> - **需要先导入祈愿存档吗？** 无需存档即可打开「祈愿记录 → 公开统计」，比较 [Paimon.moe](https://paimon.moe/wish/tally) 的本期与上期卡池。当期物品明细另用一组样本。 [Windows 实机截图](./docs/screenshots/0.2.13.261228/wishes.png)
-> - **哪些功能仍不可用？** 原胡桃通行证、云端祈愿备份和战绩上传仍不可用。请自行保管 UIGF 备份。查看公开数据无需迁移账号。
-> - **首页现在显示什么？** 首页保留欢迎语、功能卡片和官方的「活动公告」「游戏公告」「千星奇域」。未登录也能预览当月签到奖励。临时工具公告保持关闭，[每周日历](./docs/PORTABLE.md#首页日历)保留角色生日和材料排期。
-> - **搭配推荐从哪里来？** 角色和武器资料页将 [BWIKI 攻略](https://wiki.biligame.com/ys/)中的名称与本地数据核对。网络不可用时仍可查看缓存或按武器类型匹配的条目，详见[资料页说明](./docs/PORTABLE.md#角色与武器搭配)。
-> - **在哪里查看更新日志？** 从 **0.2.9.261226** 起，升级后首次启动时，内置窗口会打开 GitHub 上的[最新发布页](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest)。若加载失败，可重试或在浏览器中打开。旧版因仓库改名检测不到更新时，请按[修复说明](./docs/PORTABLE.md#修复更新检测)替换一次更新脚本。
-> - **没有旧版组件能用什么？** 注入总开关可以保持关闭，单独开启帧率解锁即可。前台默认 **120 FPS**，可设为 **10–240 FPS**。便携版内置 [genshin-fps-unlock v3.6.1](https://github.com/34736384/genshin-fps-unlock/releases/tag/v3.6.1)。旧版注入功能的实机反馈来自原神 **7.3**，从 **7.4** 起这些功能可能失效。后续维护以独立帧率解锁为重点，项目不保证兼容性或账号安全。
-> - **源码在哪里？** `main` 保留 2026 年 12 月 23 日归档的程序源码，便携版改动在 `release/` 分支中维护。欢迎按 [MIT 许可证](./LICENSE) Fork 和构建公开源码。部分发行版另用了私有快照。GPTRefrash 继续采用 **`0.2.x.年月日`**，日期固定为六位数字。
->
-> [下载 Windows x64 便携版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest) · [安装与升级](./docs/PORTABLE.md#简体中文) · [更新日志](./CHANGELOG.md) · [讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
+# Snap Hutao Remastered · GPTRefrash
+
+[English](#english) · [简体中文](#简体中文)
+
+## English
+
+Launch Genshin Impact, check daily tasks, review wish history and achievements, or plan character upgrades in one portable Windows x64 app.
+
+| Choose an edition | What you get |
+| --- | --- |
+| **[GPTRefrash · Recommended](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest)** | The original interface and standard updates. Start here if you already use Snap Hutao. |
+| **[Hutao GPT MD3](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases?q=MD3)** | An alternative layout with grouped navigation, a new dashboard and light or dark panels over your wallpaper. |
+
+### Get started
+
+1. Open **Assets** and download the ZIP ending in `Portable-Full-win-x64.zip` and `SHA256SUMS.txt` from the same release. Compare the ZIP's SHA-256 with the listed value using PowerShell `Get-FileHash`. These builds are unsigned.
+2. Extract everything into a writable folder. **Keep each edition in its own folder.** Run `Snap.Hutao.Portable.exe` from the top level. Windows may ask for administrator access on first launch.
+3. In **Game Launcher → Game Path**, select `YuanShen.exe` (mainland China) or `GenshinImpact.exe` (international).
+4. In MD3, use the top of the side menu for launching and daily tasks. Expand the menu to see labels. Open **Settings → Appearance → Background image** to select Bing, official artwork or a local folder. Put a single picture in that folder for a fixed background.
+
+### Updates and backups
+
+Close the app, back up `Snap.Hutao.Data`, then run the `Update-Portable.cmd` in that edition's folder. To switch editions, open the other folder's launcher. Keep private UIGF exports of your wishes. Legacy cloud backups are unavailable.
+
+This independent fork is unaffiliated with the original team. Third-party tools can affect game compatibility and account safety.
+
+[Portable guide for the original edition](docs/PORTABLE.md#english) · [Data sources](docs/SERVICES.md#sources) · [All releases](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases) · [License](LICENSE)
 
 ---
+
+## 简体中文
+
+胡桃工具箱是一款 Windows x64 便携应用，可以启动原神、查看实时便笺、管理祈愿和成就记录，也可以规划角色养成。
+
+| 选择版本 | 适合谁 |
+| --- | --- |
+| **[GPTRefrash 原版 · 推荐](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest)** | 保留熟悉的操作布局，适合日常使用和原版用户升级。 |
+| **[Hutao GPT MD3重构版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases?q=MD3)** | 想体验分组导航、新首页和随明暗主题变化的壁纸衬底，可以选择这个版本。 |
+
+### 初次使用
+
+1. 展开发布页的 **Assets**，下载文件名以 `Portable-Full-win-x64.zip` 结尾的完整包和同页的 `SHA256SUMS.txt`。程序未签名，请先用 PowerShell 的 `Get-FileHash` 核对压缩包的 SHA-256。
+2. 将完整包解压到可写目录，**两个版本请分开存放**。双击根目录的 `Snap.Hutao.Portable.exe`。首次运行时，Windows 可能会询问是否授予管理员权限。
+3. 打开「启动游戏 → 游戏路径」，国服选择 `YuanShen.exe`，国际服选择 `GenshinImpact.exe`。
+4. 在 MD3 版中，侧栏顶部可以进入游戏启动和实时便笺，展开侧栏可查看完整名称。进入「设置 → 外观 → 背景图片」选择必应壁纸、官方图片或本地文件夹。想固定一张图，只需在所选文件夹中放入这一张图片。
+
+### 更新和备份
+
+退出程序，备份 `Snap.Hutao.Data`，再运行对应目录里的 `Update-Portable.cmd`。要切换版本，直接打开另一目录的启动器。旧云备份服务已停用，建议单独导出并妥善保管 UIGF 祈愿记录。
+
+本项目由社区独立维护，与原胡桃团队无隶属关系。第三方工具可能影响游戏兼容性和账号安全，请自行评估。
+
+[原版便携指南](docs/PORTABLE.md#简体中文) · [数据来源](docs/SERVICES.md#数据来源) · [所有版本](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases) · [许可证](LICENSE)

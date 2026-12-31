@@ -9,6 +9,7 @@ using Snap.Hutao.Remastered.Model.Calculable;
 using Snap.Hutao.Remastered.Model.Entity.Primitive;
 using Snap.Hutao.Remastered.Model.Metadata.Item;
 using Snap.Hutao.Remastered.Model.Metadata.Weapon;
+using Snap.Hutao.Remastered.Service;
 using Snap.Hutao.Remastered.Service.Cultivation;
 using Snap.Hutao.Remastered.Service.Cultivation.Consumption;
 using Snap.Hutao.Remastered.Service.Cultivation.Offline;
@@ -28,7 +29,7 @@ namespace Snap.Hutao.Remastered.ViewModel.Wiki;
 [Service(ServiceLifetime.Scoped)]
 public sealed partial class WikiWeaponViewModel : Abstraction.ViewModel
 {
-    private readonly IHutaoSpiralAbyssStatisticsCache hutaoCache;
+    private readonly CultureOptions cultureOptions;
     private readonly IContentDialogFactory contentDialogFactory;
     private readonly IServiceScopeFactory serviceScopeFactory;
     private readonly ICultivationService cultivationService;
@@ -37,9 +38,12 @@ public sealed partial class WikiWeaponViewModel : Abstraction.ViewModel
     private readonly IMessenger messenger;
 
     private WikiWeaponMetadataContext? metadataContext;
+    private HutaoSpiralAbyssStatisticsMetadataContext? equipmentContext;
 
     [GeneratedConstructor]
     public partial WikiWeaponViewModel(IServiceProvider serviceProvider);
+
+    public WikiEquipmentGuide EquipmentGuide { get; } = new();
 
     public IAdvancedCollectionView<Weapon>? Weapons
     {
@@ -69,7 +73,8 @@ public sealed partial class WikiWeaponViewModel : Abstraction.ViewModel
         ImmutableArray<Weapon> weapons = [.. metadataContext.Weapons.OrderByDescending(weapon => weapon.Sort)];
         SearchData searchData = SearchData.CreateForWikiWeapon(weapons);
 
-        await CombineComplexDataAsync(weapons, metadataContext).ConfigureAwait(false);
+        equipmentContext = await metadataService.GetContextAsync<HutaoSpiralAbyssStatisticsMetadataContext>(token).ConfigureAwait(false);
+        InitializeLocalData(weapons, metadataContext);
 
         using (await EnterCriticalSectionAsync().ConfigureAwait(false))
         {
@@ -89,17 +94,20 @@ public sealed partial class WikiWeaponViewModel : Abstraction.ViewModel
     private void OnCurrentWeaponChanged(object? sender, object? e)
     {
         UpdateBaseValueInfo(Weapons?.CurrentItem);
+        EquipmentGuide.Show(equipmentContext, null, Weapons?.CurrentItem,
+            cultureOptions.LanguageCode == "zh-cn", taskContext, CancellationToken);
     }
 
-    private async ValueTask CombineComplexDataAsync(ImmutableArray<Weapon> weapons, WikiWeaponMetadataContext context)
+    protected override void UninitializeOverride()
     {
-        HutaoSpiralAbyssStatisticsMetadataContext context2 = await metadataService.GetContextAsync<HutaoSpiralAbyssStatisticsMetadataContext>().ConfigureAwait(false);
-        await hutaoCache.InitializeForWikiWeaponViewAsync(context2).ConfigureAwait(false);
-        ArgumentNullException.ThrowIfNull(hutaoCache.WeaponCollocations);
+        EquipmentGuide.Cancel();
+        base.UninitializeOverride();
+    }
 
+    private static void InitializeLocalData(ImmutableArray<Weapon> weapons, WikiWeaponMetadataContext context)
+    {
         foreach (Weapon weapon in weapons)
         {
-            weapon.CollocationView = hutaoCache.WeaponCollocations.GetValueOrDefault(weapon.Id);
             weapon.CultivationItemsView ??= [.. weapon.CultivationItems.Select(i => context.IdMaterialMap.GetValueOrDefault(i, Material.Default))];
         }
     }

@@ -33,7 +33,7 @@ Open [Canary in GitHub Actions](https://github.com/QGhappycc/Snap.Hutao.Remaster
 
 [Alpha](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/workflows/alpha.yml) runs Debug and Release tests on Windows for source or build changes pushed to `main` and pull requests targeting `main`. The test reports stay in Actions for seven days. Alpha and Canary exclude the retired upstream download probe `RedirectionHeaderTest`. Dependabot uses the default branch for NuGet and GitHub Actions updates.
 
-To inspect an Alpha MSIX, select **Run workflow** on `main`. The package builds after both test jobs pass. It is unsigned by default. Optional signing uses the CI test certificate. All outputs stay in Actions. Portable versions follow `0.2.x.YYMMDD` and keep their own release process.
+To inspect an Alpha MSIX, select **Run workflow** on `main`. The package builds after both test jobs pass. It is unsigned by default. Optional signing uses the CI test certificate. All outputs stay in Actions. Portable builds have a separate release process.
 
 The `build/` branches for the 2.1.0 EXE and offline variant produce test artifacts. The mirror branch for 0.1.3 and the 0.2.4–0.2.8 release branches check archived hashes and test an upgrade to the current stable release. The 0.2.5–0.2.8 installation and UI tests also replay their original tag using a temporary copy of the updater. The live upgrade uses the unmodified published script.
 
@@ -78,7 +78,7 @@ To add a language, [ask the documentation team](https://github.com/SnapHutaoRema
 
 向 `main` 推送源码或构建配置变更、提交以 `main` 为目标且包含这些变更的拉取请求时，[Alpha](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/actions/workflows/alpha.yml) 会在 Windows 上分别执行 Debug 和 Release 测试。测试报告在 Actions 中保留七天。Alpha 和 Canary 都跳过访问已停用上游下载服务的 `RedirectionHeaderTest`。Dependabot 在默认分支检查 NuGet 和 GitHub Actions 依赖更新。
 
-需要检查 Alpha MSIX 时，请在 `main` 上选择 **Run workflow**。两组测试通过后才会打包。默认不签名，也可以选择使用 CI 测试证书签名。所有产物仅保存在 Actions。正式便携版保持独立发布流程，版本号继续采用 `0.2.x.年月日`。
+需要检查 Alpha MSIX 时，请在 `main` 上选择 **Run workflow**。两组测试通过后才会打包。默认不签名，也可以选择使用 CI 测试证书签名。所有产物仅保存在 Actions。正式便携版保持独立发布流程。
 
 `build/` 下的 2.1.0 单文件 EXE 和离线构建分支仅生成测试产物。0.1.3 镜像分支与 0.2.4 至 0.2.8 发布分支会核对历史文件哈希，并用已发布的原始更新脚本实际升级到最新正式版。0.2.5 至 0.2.8 的安装与界面测试另用临时脚本副本读取对应标签的发布信息，还原当时的安装过程。
 

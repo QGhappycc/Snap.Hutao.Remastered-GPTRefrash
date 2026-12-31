@@ -1,0 +1,165 @@
+﻿# Only inspect and interact with the disposable WinUI process started by Test-HomeUI.
+using namespace System.Windows.Automation
+param(
+    [Parameter(Mandatory)][int]$ApplicationId,
+    [Parameter(Mandatory)][string]$Version,
+    [Parameter(Mandatory)][ValidateSet('Default','Offline','Cached','RetryNews','RetryRewards','Live')][string]$Scenario,
+    [ValidateSet('cn_gf01','os_usa')][string]$Region = 'cn_gf01'
+)
+$ErrorActionPreference = 'Stop'
+if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
+$app = Get-Process -Id $ApplicationId
+if ($app.ProcessName -ne 'Snap.Hutao.Remastered' -or !$app.Path.StartsWith("$env:RUNNER_TEMP\", [StringComparison]::OrdinalIgnoreCase)) { throw 'Unexpected test process' }
+if ((Get-Item -LiteralPath $app.Path).VersionInfo.ProductVersion -ne $Version) { throw 'Unexpected product version' }
+Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
+$phase = 'Locate main window'
+trap { Write-Output "::error::Reading UI $Scenario at $phase line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message -replace '[\r\n]+',' ')"; exit 1 }
+
+function Get-ApplicationPeers {
+    $app.Refresh()
+    if ($app.HasExited -or !$app.Responding) { throw 'Application closed or unresponsive' }
+    $owned = [PropertyCondition]::new([AutomationElement]::ProcessIdProperty, $ApplicationId)
+    $largest = @()
+    foreach ($window in [AutomationElement]::RootElement.FindAll([TreeScope]::Children, $owned)) {
+        try {
+            if (!$window.Current.Name.Contains($Version)) { continue }
+            $screen = [AutomationElement]::FromHandle([IntPtr]$window.Current.NativeWindowHandle)
+            if (!$screen -or $screen.Current.ProcessId -ne $ApplicationId) { continue }
+            $elements = $screen.FindAll([TreeScope]::Descendants, [Condition]::TrueCondition)
+            if ($elements.Count -gt $largest.Count) { $largest = $elements }
+        } catch [ElementNotAvailableException] { continue }
+    }
+    foreach ($peer in $largest) {
+        try {
+            $name = $peer.Current.Name
+            $id = $peer.Current.AutomationId
+            if ($id -eq 'HutaoAnnouncementControl' -or $name -match '\b(?:snap)?hutaorp\.org|ERR_SECURE_CONNECTION_ERROR|SSL connection|AvatarCollocation|WeaponCollocation|[a-zA-Z]+Exception\b') {
+                throw 'A retired endpoint, error or temporary tool notification appeared'
+            }
+            [pscustomobject]@{ Peer=$peer; Name=$name; Id=$id; Class=$peer.Current.ClassName }
+        } catch [ElementNotAvailableException] { continue }
+    }
+}
+
+function Select-ReadingControl([string[]]$Names, [string]$AutomationId, [bool]$IsTab) {
+    $known = @()
+    for ($i=0; $i -lt 8; $i++) {
+        $rows = @(Get-ApplicationPeers)
+        $known = @($rows | Where-Object { $_.Class -match 'Pivot|TabItem|NavigationViewItem' } | ForEach-Object { $_.Class } | Sort-Object -Unique)
+        foreach ($row in $rows) {
+            if ($row.Name -notin $Names -and (!$AutomationId -or $row.Id -ne $AutomationId)) { continue }
+            $peer = $row.Peer
+            try {
+                for ($level=0; $level -lt 5 -and $null -ne $peer; $level++) {
+                    $current = $peer.Current
+                    if ($current.ProcessId -ne $ApplicationId) { break }
+                    if (($IsTab -and ($current.ClassName -match 'Pivot.*Item|TabItem|RadioButton' -or $current.ControlType -eq [ControlType]::TabItem)) -or
+                        (!$IsTab -and $current.ClassName -match 'NavigationViewItem|ListViewItem|TreeViewItem')) {
+                        $action = $null
+                        if ($peer.TryGetCurrentPattern([ScrollItemPattern]::Pattern, [ref]$action)) { try { $action.ScrollIntoView() } catch {} }
+                        if (!$IsTab -and $peer.TryGetCurrentPattern([InvokePattern]::Pattern, [ref]$action)) { $action.Invoke(); return }
+                        if ($peer.TryGetCurrentPattern([SelectionItemPattern]::Pattern, [ref]$action)) { $action.Select(); return }
+                        if ($peer.TryGetCurrentPattern([InvokePattern]::Pattern, [ref]$action)) { $action.Invoke(); return }
+                    }
+                    $peer = [TreeWalker]::ControlViewWalker.GetParent($peer)
+                }
+            } catch [ElementNotAvailableException] { continue }
+        }
+        Start-Sleep -Milliseconds 500
+    }
+    throw "No selectable $($Names[0]) control among $($known -join ',')"
+}
+
+function Confirm-ReadingState([string]$Id, [string]$NamePattern) {
+    $diagnostic = ''
+    for ($attempt=0; $attempt -lt 16; $attempt++) {
+        Start-Sleep -Milliseconds 650
+        $rows = @(Get-ApplicationPeers)
+        $markers = @($rows.Id | Where-Object { $_ -match '^(Community|Abyss|Theater|LegacyCloud|Wish|Wiki|Home|GameAnnouncement|Exception|AvatarSuggest|WeaponSuggest)' } | Sort-Object -Unique)
+        $diagnostic = "elements=$($rows.Count) markers=$($markers -join ',')"
+        if ((!$Id -or $rows.Id -contains $Id) -and ($rows.Name -match $NamePattern).Count -gt 0) { return }
+    }
+    throw "Expected rendered content not found. $diagnostic"
+}
+
+function Invoke-ReadingButton([string]$AutomationId) {
+    $elements = @(Get-ApplicationPeers)
+    foreach ($row in $elements) {
+        if ($row.Id -ne $AutomationId) { continue }
+        $peer = $row.Peer
+        for ($level=0; $level -lt 7 -and $null -ne $peer; $level++) {
+            if ($peer.Current.ProcessId -ne $ApplicationId) { break }
+            $action = $null
+            if ($peer.Current.ControlType -eq [ControlType]::Button -and $peer.TryGetCurrentPattern([InvokePattern]::Pattern, [ref]$action)) {
+                $action.Invoke()
+                return
+            }
+            $peer = [TreeWalker]::ControlViewWalker.GetParent($peer)
+        }
+    }
+    throw "No selectable button for $AutomationId"
+}
+
+if ($Scenario -in 'RetryNews','RetryRewards') {
+    $phase = $Scenario
+    $button = if ($Scenario -eq 'RetryNews') { 'HomeNewsRetry' } else { 'HomeSignInRetry' }
+    Invoke-ReadingButton $button
+    Write-Output "::notice::Selected $button once after a public feed was unavailable"
+} elseif ($Scenario -eq 'Default') {
+    $phase = 'Default card order'
+    # Restrict the search to the content between the greeting and the Event card.
+    # Several labels are duplicated by the side navigation pane.
+    $headers = @('^(Game Launcher|启动游戏|啟動遊戲)$','^(Wish History|祈愿记录|祈願紀錄)$',
+        '^(Achievements|成就管理)$','^(Realtime Notes|实时便笺|即時便箋)$',
+        "^(Traveler's Diary|旅行者札记|旅行者札記)$",'Birthday sample','Reward preview|本月奖励预览|本月獎勵預覽')
+    $layout = $false
+    for ($i=0; $i -lt 6; $i++) {
+        $rows = @(Get-ApplicationPeers)
+        $start = [Array]::IndexOf($rows.Id, 'HomeGreeting')
+        $end = [Array]::IndexOf($rows.Name, 'Official Event title')
+        if ($end -lt 0) { $end = [Array]::IndexOf($rows.Name, 'Official Event banner') }
+        if ($start -ge 0 -and $end -gt $start) {
+            $tiles = $rows[$start..$end]
+            $missing = @($headers | Where-Object { !($tiles.Name -match $_) })
+            if (!$missing.Count -and $tiles.Id -contains 'HomeGamePathPrompt' -and !($tiles.Name -match 'Event sample|Wish sample|Challenge sample')) {
+                $layout = $true
+                break
+            }
+        }
+        Start-Sleep -Milliseconds 600
+    }
+    if (!$layout) { throw "Expected seven dashboard tiles between greeting $start and game card $end. Missing $($missing -join ',')" }
+    Write-Output '::notice::Home displayed its welcome, all seven default dashboard cards and the official event section before the optional schedule'
+    foreach ($section in 'Game','Miliastra','Event') {
+        $phase = "Activate $section"
+        $tab = switch ($section) { 'Event' {'HomeEventsTab'} 'Game' {'HomeGameNewsTab'} 'Miliastra' {'HomeMiliastraTab'} }
+        Select-ReadingControl @($section) $tab $true
+        Confirm-ReadingState '' "^Official $section (title|banner)$"
+    }
+    Write-Output '::notice::Selected Event, Game and Miliastra in the packaged app and matched their respective cards'
+    $phase = 'Use the setup card from an installation with no game path'
+    Invoke-ReadingButton 'HomeGamePathPrompt'
+    Confirm-ReadingState 'GamePathPicker' 'Select Game Path|选择游戏路径|選擇遊戲路徑'
+    Write-Output '::notice::Selected the Home setup card and reached the path picker without opening a file or starting a game'
+} elseif ($Scenario -in 'Cached','Offline') {
+    $phase = 'Character wiki'
+    Select-ReadingControl @('Character WIKI','角色资料','角色資料') '' $false
+    if ($Scenario -eq 'Cached') {
+        Confirm-ReadingState 'WikiAvatarPairings' 'BWIKI recommendations|哔哩哔哩 Wiki 搭配推荐|嗶哩嗶哩 Wiki 搭配推薦|CC BY-NC-SA 4.0'
+        Confirm-ReadingState 'WikiAvatarPairings' 'Noblesse Oblige|昔日宗室之仪|昔日宗室之儀'
+    } else {
+        Confirm-ReadingState 'WikiAvatarPairings' 'Compatible by weapon type|按武器类型匹配|依武器類型配對'
+    }
+    Write-Output "::notice::Character wiki rendered $Scenario equipment without retired statistics errors"
+    $phase = 'Weapon wiki'
+    Select-ReadingControl @('Weapon WIKI','武器资料','武器資料') '' $false
+    Confirm-ReadingState 'WikiWeaponPairings' 'Compatible by weapon type|按武器类型匹配|依武器類型配對|BWIKI recommendations|哔哩哔哩 Wiki 搭配推荐'
+    Start-Sleep -Seconds 2
+    $last = @(Get-ApplicationPeers)
+    if ($last.Id -notcontains 'WikiWeaponPairings') { throw 'Weapon page lost its equipment matches' }
+    Write-Output "::notice::Weapon wiki rendered $Scenario character matches without retired statistics errors"
+}
+
+if ($Scenario -in 'Cached','Offline','Live') {
+    . "$PSScriptRoot\Test-StatisticsUI.ps1"
+}

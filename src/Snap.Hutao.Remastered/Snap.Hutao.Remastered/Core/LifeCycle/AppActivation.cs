@@ -260,13 +260,6 @@ public sealed partial class AppActivation : IAppActivation, IAppActivationAction
         // channel used by Bootstrap, and it must exist as soon as the instance does.
         serviceProvider.GetRequiredService<PrivateNamedPipeServer>().Start();
 
-        // Sentry IpAddress Traits, should always be configured
-        using (IServiceScope scope = serviceProvider.CreateScope())
-        {
-            // Transient, we need the scope to manage its lifetime
-            await scope.ServiceProvider.GetRequiredService<SentryIpAddressEnricher>().ConfigureAsync().ConfigureAwait(false);
-        }
-
         // In guide
         if (UnsafeLocalSetting.Get(SettingKeys.GuideState, GuideState.Language) < GuideState.Completed)
         {
