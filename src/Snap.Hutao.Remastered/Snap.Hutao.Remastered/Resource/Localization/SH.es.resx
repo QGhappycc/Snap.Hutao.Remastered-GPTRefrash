@@ -6354,5 +6354,5 @@ El inicio normal no está limitado por la compatibilidad de versión de Island; 
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe agrupa los dos gachapones de personaje. Fechas en UTC+8, actualización en hora local. El detalle de objetos usa otra muestra.</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3   ·   Open release notes and setup instructions</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3   ·   Notas de la versión y guía de instalación</value></data>
 </root>

@@ -6354,5 +6354,5 @@
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe รวมข้อมูลตู้ตัวละครทั้งสองตู้ วันที่ตู้ใช้ UTC+8 เวลาอัปเดตเป็นเวลาท้องถิ่น รายละเอียดไอเทมมาจากกลุ่มตัวอย่างอื่น</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3   ·   Open release notes and setup instructions</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3   ·   บันทึกประจำรุ่นและคู่มือการติดตั้ง</value></data>
 </root>

@@ -6360,5 +6360,5 @@
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe объединяет оба баннера персонажей. Даты указаны по UTC+8, обновление по местному времени. Детали предметов взяты из другой выборки.</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3   ·   Open release notes and setup instructions</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3   ·   Описание выпуска и инструкция по установке</value></data>
 </root>

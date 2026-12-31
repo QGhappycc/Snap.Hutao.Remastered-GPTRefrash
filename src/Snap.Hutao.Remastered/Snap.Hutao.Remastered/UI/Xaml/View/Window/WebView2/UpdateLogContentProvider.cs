@@ -60,18 +60,26 @@ public sealed class UpdateLogContentProvider : IWebView2ContentProvider
             <html lang="en"><head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>GPTRefrash · Release notes | 更新日志</title>
+            <title>Hutao GPT MD3 · Release notes | 更新日志</title>
             <style>
-              :root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif }
-              body { margin: 2rem auto; max-width: 34rem; padding: 0 1.5rem }
-              h1, h2 { font-size: 1.25rem } h2 { margin-top: 2rem }
+              :root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif;
+                      --base: #fff8f7; --surface: #f6ecec; --ink: #24191c; --primary: #863c49 }
+              @media (prefers-color-scheme: dark) {
+                :root { --base: #191316; --surface: #332b30; --ink: #f5e0e4; --primary: #ffb2bb }
+              }
+              html { background: var(--base); padding: 1.25rem }
+              body { margin: 4vh auto; max-width: 34rem; padding: 1.5rem 2rem; border-radius: 28px;
+                     background: var(--surface); color: var(--ink); overflow-wrap: anywhere }
+              h1, h2 { font-size: 1.375rem; margin: 0 } h2 { margin-top: 2rem }
+              a { color: var(--primary); font-weight: 600; text-underline-offset: 4px }
+              a:focus-visible { outline: 2px solid; outline-offset: 3px }
             </style>
             </head><body>
-            <h1>GPTRefrash release notes</h1>
+            <h1>Hutao GPT MD3 release notes</h1>
             <p>GitHub could not load. Check your connection, then
             <a href="{{ReleaseNotesUrl}}">try again</a> or
             <a href="{{ReleaseNotesUrl}}" target="_blank" rel="noopener">open in your browser</a>.</p>
-            <section lang="zh-CN"><h2>GPTRefrash 更新日志</h2>
+            <section lang="zh-CN"><h2>Hutao GPT MD3重构版更新日志</h2>
             <p>暂时无法加载 GitHub 发布页。请检查网络后<a href="{{ReleaseNotesUrl}}">重试</a>，或
             <a href="{{ReleaseNotesUrl}}" target="_blank" rel="noopener">在浏览器中打开</a>。</p></section>
             </body></html>

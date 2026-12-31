@@ -550,7 +550,7 @@
                             Description="{shuxm:ResourceString Name=ViewStatsServiceDescription}"
                             Header="{shuxm:ResourceString Name=ViewStatsServiceGuide}"
                             HeaderIcon="{shuxm:FontIcon Glyph=&#xE774;}">
-                            <HyperlinkButton Content="GitHub" NavigateUri="https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.13.261228/docs/SERVICES.md#sources"/>
+                            <HyperlinkButton Content="GitHub" NavigateUri="https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v2.0.200.261231/docs/SERVICES.md#sources"/>
                         </cwc:SettingsCard>
                                 <!--  Account history charts and API analysis  -->
                                 <cwc:SettingsCard

@@ -52,7 +52,7 @@ function Select-ReadingControl([string[]]$Names, [string]$AutomationId, [bool]$I
             try {
                 for ($level=0; $level -lt 5 -and $null -ne $peer; $level++) {
                     $current = $peer.Current
-                    if ($current.ProcessId -ne $ApplicationId) { break }
+                    if ($current.ProcessId -ne $ApplicationId -or !$current.IsEnabled) { break }
                     if (($IsTab -and ($current.ClassName -match 'Pivot.*Item|TabItem|RadioButton' -or $current.ControlType -eq [ControlType]::TabItem)) -or
                         (!$IsTab -and $current.ClassName -match 'NavigationViewItem|ListViewItem|TreeViewItem')) {
                         $action = $null
@@ -63,7 +63,7 @@ function Select-ReadingControl([string[]]$Names, [string]$AutomationId, [bool]$I
                     }
                     $peer = [TreeWalker]::ControlViewWalker.GetParent($peer)
                 }
-            } catch [ElementNotAvailableException] { continue }
+            } catch [ElementNotAvailableException] { continue } catch [ElementNotEnabledException] { continue }
         }
         Start-Sleep -Milliseconds 500
     }
@@ -179,6 +179,28 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
     Start-Sleep -Seconds 2
     Confirm-ReadingState 'Md3WallpaperSource' '.'
     Save-ReadingWorkspace 'Settings' 'Md3WallpaperSource'
+    if ($env:HUTAO_MD3_TOUR -eq '1') {
+        $phase = 'Check MD3 updates in Settings'
+        Confirm-ReadingState 'PortableCheckUpdate' 'Check Update|检查更新|檢查更新'
+        $invoked = $false
+        foreach ($row in @(Get-ApplicationPeers)) {
+            if ($row.Id -ne 'PortableCheckUpdate' -or !$row.Peer.Current.IsEnabled) { continue }
+            $action = $null
+            if ($row.Peer.TryGetCurrentPattern([InvokePattern]::Pattern, [ref]$action)) {
+                $action.Invoke()
+                $invoked = $true
+                break
+            }
+        }
+        if (!$invoked) { throw 'No accessible MD3 update action' }
+        if ($env:HUTAO_MD3_PUBLIC -eq '1') {
+            Confirm-ReadingState 'PortableCheckUpdate' 'You are up to date|当前已是最新版本|目前已是最新版本'
+            Write-Output '::notice::Settings recognized this published MD3 build while the original owns Latest'
+        } else {
+            Confirm-ReadingState 'PortableCheckUpdate' 'Failed to check updates|检查更新时发生错误|檢查更新時發生錯誤'
+            Write-Output '::notice::Settings offered no other edition while MD3 was unpublished'
+        }
+    }
     $phase = 'MD3 Settings to Home'
     Invoke-ReadingButton 'RelatedAnnouncement'
     Confirm-ReadingState 'Md3Launch' 'HUTAO'
@@ -196,6 +218,7 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
             Plugin='RelatedSetting'; HutaoPassport='RelatedFeedback'; Feedback='RelatedAnnouncement'
         }
         foreach ($route in ($routes.Keys | Sort-Object)) {
+            Start-Sleep -Milliseconds 900
             $phase = "MD3 navigation $route"
             Select-ReadingControl @("Nav$route") "Nav$route" $false
             Confirm-ReadingState $routes[$route] '.'

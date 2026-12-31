@@ -1,6 +1,6 @@
-# Online features and troubleshooting · GPTRefrash 0.2.13.261228
+# Online features and troubleshooting · Hutao GPT MD3
 
-[简体中文](#中文说明) · [Download the portable edition](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.13.261228) · [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
+[简体中文](#中文说明) · [Download the portable edition](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231) · [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
 
 ### Sources
 
@@ -72,7 +72,7 @@ Use the account selector to sign in to miHoYo or HoYoLAB and select the correct 
 
 ### Home
 
-Select the server in Home settings. Event, Game and Miliastra Wonderland tabs open official announcements. The toolbox's temporary announcement is disabled. The weekly card uses local data first. Ennead follows the Asia schedule, which can differ from your server. Without a selected character, the check-in tile previews rewards only.
+Select the server in Home settings. Event, Game and Miliastra Wonderland tabs open official announcements. The Home banner opens the MD3 release notes. The weekly card uses local data first. Ennead follows the Asia schedule, which can differ from your server. Without a selected character, the check-in tile previews rewards only.
 
 ### Launch
 
@@ -100,11 +100,11 @@ The equipment list starts with local compatibility. BWIKI guides and observed co
 
 ### Settings
 
-Use Settings to check language, data location and administrator preferences. **Check for updates** requests the latest stable release from GitHub using repository ID `1508607949`. It checks for an uploaded Full ZIP and displays the result without installing it. The data source link opens this guide. If a service fails, record the page, period, region, time and whether a cache label appeared. Leave TLS verification enabled.
+Use Settings to check language, data location and administrator preferences. **Check for updates** looks for MD3 releases that have both the Full ZIP and a checksum list on GitHub. The data source link opens this guide. If a service fails, record the page, period, region, time and whether a cache label appeared. Leave TLS verification enabled.
 
 ### Updates
 
-Close the app, copy `Snap.Hutao.Data` to a safe place, then use `Update-Portable.cmd` from the portable folder. For new installations use the Full ZIP. Compare the download's SHA-256 with `SHA256SUMS.txt` on the [release page](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases). The binaries are unsigned. Only elevate an installation you trust.
+Close the app, copy `Snap.Hutao.Data` to a safe place, then use `Update-Portable.cmd` from that edition's own folder. For new installations use the Full ZIP. Compare the download's SHA-256 with `SHA256SUMS.txt` on the [release page](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases). The binaries are unsigned. Only elevate an installation you trust.
 
 ### Loopback
 
@@ -128,7 +128,7 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 ## 中文说明
 
-[回到英文说明](#sources) · [下载便携版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.13.261228) · [讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
+[回到英文说明](#sources) · [下载便携版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231) · [讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
 
 ### 数据来源
 
@@ -200,7 +200,7 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 ### 首页与签到
 
-在首页设置中选择区服。活动公告、游戏公告和千星奇域使用官方公告，工具箱临时公告仍关闭。每周卡片优先使用本地数据。Ennead 采用亚洲时区，其他区服请以游戏内时间为准。未选角色时，签到卡片仅预览奖励。
+在首页设置中选择区服。活动公告、游戏公告和千星奇域使用官方公告。首页长条公告可打开 MD3 版的更新说明。每周卡片优先使用本地数据。Ennead 采用亚洲时区，其他区服请以游戏内时间为准。未选角色时，签到卡片仅预览奖励。
 
 ### 启动游戏
 
@@ -220,7 +220,7 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 ### 设置与更新
 
-在设置中检查语言、数据目录和管理员启动偏好。点击「检查更新」会使用仓库编号 `1508607949` 查询 GitHub 最新正式版，并确认完整包已上传。此按钮只显示检查结果，不会自动安装。联网异常时请记录页面、期数、区服、时间和缓存提示，保持 TLS 校验开启。关闭程序并备份 `Snap.Hutao.Data` 后，在便携版目录运行 `Update-Portable.cmd`。首次安装请用 Full 包，对照[发布页](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases)的 `SHA256SUMS.txt` 校验下载文件。程序未签名，请只给可信副本授予管理员权限。
+在设置中检查语言、数据目录和管理员启动偏好。点击「检查更新」只查询已提供完整包和校验清单的 MD3 更新。此按钮只显示检查结果，不会自动安装。联网异常时请记录页面、期数、区服、时间和缓存提示，保持 TLS 校验开启。关闭程序并备份 `Snap.Hutao.Data` 后，在对应版本的便携目录中运行 `Update-Portable.cmd`。首次安装请用 Full 包，对照[发布页](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases)的 `SHA256SUMS.txt` 校验下载文件。程序未签名，请只给可信副本授予管理员权限。
 
 ### 本机回环与登录
 

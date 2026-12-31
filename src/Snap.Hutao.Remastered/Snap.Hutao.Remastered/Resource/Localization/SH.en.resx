@@ -6437,4 +6437,25 @@ Ordinary launch does not require Island support. Compatibility is checked separa
     <value>Paimon.moe groups both character banners. Dates use UTC+8. Update times are local. Item counts below come from a separate sample.</value>
   </data>
   <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3   ·   Open release notes and setup instructions</value></data>
+  <data name="ViewControlStatisticsCardUnknownText" xml:space="preserve"><value>Unknown (missing from local metadata)</value></data>
+  <data name="ViewPageDailyNotePinTileToolTip" xml:space="preserve"><value>Update tile</value></data>
+  <data name="ViewPageDailyNoteTileBackgroundDescription" xml:space="preserve"><value>Select a character to use their namecard as the Start tile background.</value></data>
+  <data name="ViewPageDailyNoteTileBackgroundHeader" xml:space="preserve"><value>Tile background</value></data>
+  <data name="ViewPageDailyNoteTileBackgroundRefresh" xml:space="preserve"><value>Refresh tiles in the background</value></data>
+  <data name="ViewPageDailyNoteTileBackgroundRefreshDescription" xml:space="preserve"><value>Schedule tile updates even when Hutao is closed. Available for MSIX installations only.</value></data>
+  <data name="ViewPageDailyNoteTileBackgroundRefreshScriptHint" xml:space="preserve"><value>Tile updates require TileRefresh.ps1 and TileRefresh.vbs in the app data folder. If these files are blocked, tiles cannot refresh.</value></data>
+  <data name="ViewPageDailyNoteTileBackgroundSearchPlaceholder" xml:space="preserve"><value>Search by character name or Pinyin</value></data>
+  <data name="ViewPageDailyNoteUnpinTileToolTip" xml:space="preserve"><value>Clear tile</value></data>
+  <data name="ViewPageLaunchGameBackgroundFpsDescription" xml:space="preserve"><value>When enabled, the game uses the background frame rate while another app has focus. Switching back restores the normal target.</value></data>
+  <data name="ViewPageLaunchGameBackgroundFpsHeader" xml:space="preserve"><value>Background frame rate</value></data>
+  <data name="ViewPageLaunchGameBackgroundFpsToggleHeader" xml:space="preserve"><value>Limit background frame rate</value></data>
+  <data name="ViewPageLaunchGameIslandLegacyPaimonMenuDescription" xml:space="preserve"><value>Restore the original positions of the Miliastra Shop and popular stages in the Paimon menu.</value></data>
+  <data name="ViewPageLaunchGameIslandLegacyPaimonMenuHeader" xml:space="preserve"><value>Classic Paimon menu</value></data>
+  <data name="ViewPageLaunchGamePresetConfigure" xml:space="preserve"><value>Manage presets</value></data>
+  <data name="ViewPageLaunchGamePresetHeader" xml:space="preserve"><value>Launch presets</value></data>
+  <data name="ViewPageLaunchGamePresetPlaceholder" xml:space="preserve"><value>Current settings</value></data>
+  <data name="ViewPagePluginApplyUpdateButton" xml:space="preserve"><value>Apply staged update</value></data>
+  <data name="ViewPagePluginMoreActions" xml:space="preserve"><value>More plugin actions</value></data>
+  <data name="ViewPagePluginRollbackButton" xml:space="preserve"><value>Restore previous version</value></data>
+  <data name="ViewPagePluginUpdateButton" xml:space="preserve"><value>Update plugin</value></data>
 </root>

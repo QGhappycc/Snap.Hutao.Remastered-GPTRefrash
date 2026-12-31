@@ -101,4 +101,12 @@
         <Setter Property="Background" Value="{ThemeResource Md3Primary}"/>
         <Setter Property="Foreground" Value="{ThemeResource Md3OnPrimary}"/>
     </Style>
+    <Style x:Key="Md3Dialog" TargetType="ContentDialog" BasedOn="{StaticResource DefaultContentDialogStyle}">
+        <Setter Property="CornerRadius" Value="28"/>
+        <Setter Property="Background" Value="{ThemeResource Md3Surface}"/>
+        <Setter Property="Foreground" Value="{ThemeResource Md3Ink}"/>
+        <Setter Property="PrimaryButtonStyle" Value="{StaticResource Md3PrimaryAction}"/>
+        <Setter Property="SecondaryButtonStyle" Value="{StaticResource Md3Action}"/>
+        <Setter Property="CloseButtonStyle" Value="{StaticResource Md3Action}"/>
+    </Style>
 </ResourceDictionary>

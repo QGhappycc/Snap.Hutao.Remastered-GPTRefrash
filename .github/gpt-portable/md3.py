@@ -1,6 +1,7 @@
 """Apply the MD3 layout after the portable feature overlays have finished."""
 import re
 import shutil
+from md3_layouts import layout, surfaces
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -54,11 +55,11 @@ def workspace(page, text):
             <Pivot Style="{ThemeResource CardPivotStyle}">''' + text[end:]
         text = text.replace('        </Pivot>\n    </shuxc:StandardView>', '            </Pivot>\n        </Grid>\n    </shuxc:StandardView>')
     if page == 'Setting':
-        # Appearance comes before captcha options on both sides of the adaptive layout.
-        a = text.index('                    <Border cw:Effects.Shadow=', text.index('x:Name="ScrollViewerTopPanel"'))
-        b = text.index('                    <Border cw:Effects.Shadow=', a + 24)
-        c = text.index('                    <Border cw:Effects.Shadow=', b + 24)
-        assert 'DataContext.Geetest' in text[a:b] and 'DataContext.Appearance' in text[b:c]
+        # On compact windows, put Appearance above the large About and startup panels.
+        a = text.index('                    <!--  关于  -->')
+        b = text.index('                    <!--  外观  -->', a)
+        c = text.index('                    <!--  服务器域名  -->', b)
+        assert 'ScrollViewerTopPanel' in text[a:b] and 'DataContext.Appearance' in text[b:c]
         text = text[:a] + text[b:c] + text[a:b] + text[c:]
         # Keep wallpaper & theme within easy reach at the top of Appearance.
         start = text.index('                                <cwc:SettingsCard', a)
@@ -78,6 +79,7 @@ def workspace(page, text):
         text = text.replace('ColumnSpacing="8"', 'ColumnSpacing="12"').replace('RowSpacing="8"', 'RowSpacing="12"')
     if page in ('Plugin', 'PluginSetting', 'HutaoPassport', 'Feedback'):
         text = text.replace('Spacing="4"', 'Spacing="8"')
+    text = layout(page, text)
     # The existing root retains its name, deferred content, visual states and bindings.
     root = list(re.finditer(r'^    <(?:Grid|shuxc:StandardView|ScrollViewer|Border)(?=[ >\n])', text, re.M))
     assert len(root) == 1, page
@@ -119,7 +121,7 @@ def workspace(page, text):
         root = ET.fromstring(output).find('{*}Grid')
         assert root is not None and root.find('{*}VisualStateManager.VisualStateGroups') is not None
         assert root.find('{*}ScrollViewer').get('Grid.Row') == root.find('{*}GotoTop').get('Grid.Row') == '1'
-        assert 'Md3WallpaperSource' in output
+        assert output.index('Md3WallpaperSource') < output.index('x:Name="ScrollViewerTopPanel"')
         return output
     return text[:start] + '    <Grid>\n' + header + '''        <Grid Grid.Row="1">
 ''' + text[start:end] + '''        </Grid>
@@ -154,6 +156,7 @@ def apply(app):
         text = re.sub(r'(<data name="App(?:Elevated)?(?:Dev)?Name(?:AndVersion)?"[^>]*>\s*<value>).*?(</value>)',brand,text)
         path.write_text(text, encoding='utf-8')
         ET.parse(path)
+    surfaces(app/'UI/Xaml/View')
     pages = app/'UI/Xaml/View/Page'
     assert {p.stem[:-4] for p in pages.glob('*Page.xaml')} == set(ROUTES) | {'Announcement'}
     for name in ROUTES:

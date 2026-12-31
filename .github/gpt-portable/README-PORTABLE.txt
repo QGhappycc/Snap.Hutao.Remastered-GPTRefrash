@@ -24,7 +24,7 @@ The weekly card shows local birthdays and materials first. Yatta (gi.yatta.moe) 
 Public statistics and cloud services
 Open Spiral Abyss → Public statistics for YShelper character and team samples. Select a rate to sort, type a name to filter both lists and hover over a character for their constellation breakdown among appearances. By floor and Imaginarium Theater use Kirara Cloud first and fall back to Hutao Extended. A missing floor or previous period means there were no verified results. Counts from different providers stay separate. Check each source, period, sample size and update time before interpreting a rate.
 Wish History → Public statistics works without an archive. Switch between current and previous Paimon.moe banners to see contributor counts, wishes, five-star pulls and pity statistics. Both character banners share a total. Current item details come from Kirara Cloud or Hutao Extended. The samples overlap in unknown ways. Never add their totals or interpret them as an individual probability.
-Refresh checks the sources again. Current reports can use a labeled cache for 48 hours. The previous Theater period also accepts a saved snapshot from last month. The Paimon.moe banner calendar uses GitHub with a jsDelivr fallback. Current item details are fetched live. Local appearances use only the selected record on your PC. No automatic uploads or account migration occur. Settings → Check for updates reads stable releases from this GitHub repository. Run Update-Portable.cmd to install an update.
+Refresh checks the sources again. Current reports can use a labeled cache for 48 hours. The previous Theater period also accepts a saved snapshot from last month. The Paimon.moe banner calendar uses GitHub with a jsDelivr fallback. Current item details are fetched live. Local appearances use only the selected record on your PC. No automatic uploads or account migration occur. Settings → Check for updates looks for MD3 releases only. Run Update-Portable.cmd to install an update.
 The original Hutao Passport, remote wish backups and record uploads are unavailable. Export your wish history to UIGF. Do not send passwords, cookies, UID, database files or private logs to Discussions.
 https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v2.0.200.261231/docs/SERVICES.md
 
@@ -70,7 +70,7 @@ https://github.com/34736384/genshin-fps-unlock/releases/tag/v3.6.1
 公开统计与云服务
 打开「深境螺旋 → 公开统计」查看提瓦特小助手的角色与配队样本。点击比例列排序，输入角色名同时筛选两张表，悬停角色行可查看出场角色的命座分布。「分层统计」和「幻想真境剧诗」优先使用绮良良云，必要时回退到 Hutao Extended。没有可信数据的楼层和期数会留空。各来源单独统计，请先核对来源、期数、样本量和更新时间。
 无需存档即可在「祈愿记录 → 公开统计」查看 Paimon.moe 的本期和上期数据，包括参与人数、总抽数、五星数量、五星平均和中位抽数。同期角色双池合并统计。本期物品明细来自绮良良云或 Hutao Extended。不同来源的参与者可能重叠，请勿将样本相加或据此推算个人出货概率。
-「刷新统计」会重新查询公开数据源。本期报告的缓存最长使用 48 小时。上期剧诗还可读取上个月保存的公开快照。Paimon.moe 卡池日历从 GitHub 读取，必要时回退至 jsDelivr。祈愿物品明细仅实时查询。本机出场次数只统计所选战绩，不会自动上传或迁移账号。「设置 → 检查更新」可查询本仓库的正式版，安装更新请运行 Update-Portable.cmd。
+「刷新统计」会重新查询公开数据源。本期报告的缓存最长使用 48 小时。上期剧诗还可读取上个月保存的公开快照。Paimon.moe 卡池日历从 GitHub 读取，必要时回退至 jsDelivr。祈愿物品明细仅实时查询。本机出场次数只统计所选战绩，不会自动上传或迁移账号。「设置 → 检查更新」只查询 MD3 版更新，安装更新请运行 Update-Portable.cmd。
 旧版胡桃通行证、祈愿云备份和战绩上传不可用。请导出 UIGF 文件备份祈愿记录。切勿在讨论区发布密码、Cookie、UID、数据库或私人日志。
 https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v2.0.200.261231/docs/SERVICES.md
 

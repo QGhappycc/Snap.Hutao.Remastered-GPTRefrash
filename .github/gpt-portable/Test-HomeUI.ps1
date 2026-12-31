@@ -5,7 +5,7 @@ param(
     [string]$Origin = 'fresh',
     [ValidateSet('cn_gf01','os_usa')][string]$Region = 'cn_gf01',
     [switch]$Explore,
-    [ValidateSet("Light","Dark")][string]$WallpaperTest
+    [ValidateSet("Light","Dark","Bing","Official")][string]$WallpaperTest
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -54,7 +54,7 @@ if ($upgraded) {
             $image.Save("$folder\contrast.png",[Drawing.Imaging.ImageFormat]::Png)
         } finally { $graphics.Dispose(); $brush.Dispose(); $image.Dispose() }
     }
-    if (($Explore -and $Scenario -eq 'Default') -or $Scenario -eq 'Live') {
+    if ((($Explore -or $WallpaperTest) -and $Scenario -eq 'Default') -or $Scenario -eq 'Live') {
         # Leave all dashboard tiles at their factory settings for the layout check.
         foreach ($key in @($state.Keys)) {
             if ($key -like 'Snap::Hutao::UI::Home::Card::*::Presented') { $state.Remove($key) }
@@ -62,17 +62,20 @@ if ($upgraded) {
     }
     [IO.File]::WriteAllText("$profile\settings.json", ($state | ConvertTo-Json -Depth 6), $utf8)
     if ($WallpaperTest) {
-        python "$PSScriptRoot\Prepare-HomeLocale.py" $profile 'os_usa'
+        $locale = if ($WallpaperTest -in 'Bing','Official') { 'cn_gf01' } else { 'os_usa' }
+        python "$PSScriptRoot\Prepare-HomeLocale.py" $profile $locale
         if ($LASTEXITCODE) { throw 'Missing disposable database' }
         @"
 import sqlite3, sys
+source = {'Bing':'HutaoBing','Official':'HutaoOfficialLauncher'}.get(sys.argv[3], 'LocalFolder')
+theme = 'Dark' if sys.argv[3] in ('Dark','Official') else 'Light'
 with sqlite3.connect(sys.argv[1]) as db:
     assert db.execute('SELECT count(*) FROM users').fetchone()[0] == 0
     db.executemany('INSERT INTO settings (Key, Value) VALUES (?, ?) ON CONFLICT(Key) DO UPDATE SET Value=excluded.Value', [
-        ('Snap::Hutao::UI::BackgroundImage::Type', 'LocalFolder'),
+        ('Snap::Hutao::UI::BackgroundImage::Type', source),
         ('Snap::Hutao::UI::BackgroundImage::Path', sys.argv[2]),
         ('Snap::Hutao::Globalization::Region::Announcement', 'cn_gf01'),
-        ('Snap::Hutao::UI::ElementTheme', sys.argv[3]),
+        ('Snap::Hutao::UI::ElementTheme', theme),
     ])
 "@ | python - "$profile\Userdata.db" $folder $WallpaperTest
         if ($LASTEXITCODE) { throw 'Could not configure wallpaper in app database' }
@@ -289,6 +292,14 @@ try {
         Write-Output '::notice::Offline Home retained an older event schedule and public birthday corrections'
     }
     if ($Scenario -in 'Default','Live' -and $Region -eq 'cn_gf01') {
+        if ($WallpaperTest -in 'Bing','Official') {
+            $feedName = if ($WallpaperTest -eq 'Bing') { 'bing' } else { 'launcher' }
+            $sourceFile = "$profile\Cache\Wallpapers\$feedName.json"
+            for ($tick=0; $tick -lt 15 -and !(Test-Path $sourceFile); $tick++) { Start-Sleep 1 }
+            if (Test-Path $sourceFile) { Write-Output "::notice::Application retrieved live $feedName metadata" }
+            else { Write-Output "::warning::No cached $feedName data on this worker. Inspect fallback and preview." }
+            Start-Sleep 5
+        }
         # Some hosted sessions do not expose DirectComposition pixels via PrintWindow.
         # The UI Automation and feed checks above are required on every worker.
         try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $proc.Id -Version $version -WallpaperTest $WallpaperTest }

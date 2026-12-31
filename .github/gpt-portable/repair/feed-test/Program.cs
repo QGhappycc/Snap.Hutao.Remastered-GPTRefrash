@@ -25,6 +25,16 @@ await Check(new Version(2,0,201,270101), $"[{original},{next},{valid}]");
 await Check(new Version(2,0,200,261231), $"[{valid},{original}]");
 Console.WriteLine("MD3 feed isolation passed");
 
+if (args.Contains("--live"))
+{
+    using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("Hutao-GPT-MD3/2.0");
+    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+    Version? current = await ReleaseFeed.ResolveAsync(client, timeout.Token);
+    Console.WriteLine($"Live MD3 offer: {current}");
+    if (current != new Version(2, 0, 200, 261231)) throw new Exception("Unexpected live MD3 version");
+}
+
 sealed class Fixture(string feed) : HttpMessageHandler
 {
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)

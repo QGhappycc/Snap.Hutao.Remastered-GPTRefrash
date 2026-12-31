@@ -6354,5 +6354,5 @@
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe는 두 캐릭터 기원을 합산합니다. 일정은 UTC+8, 업데이트는 현지 시간입니다. 하단 아이템 내역은 별도 표본입니다.</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3   ·   Open release notes and setup instructions</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3   ·   릴리스 노트 및 설치 안내</value></data>
 </root>
