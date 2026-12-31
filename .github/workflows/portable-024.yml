@@ -10,7 +10,8 @@ defaults:
     working-directory: .github/gpt-portable
 jobs:
   package:
-    if: github.repository_id == '1508607949' && startsWith(github.event.head_commit.message, 'release: build 0.2.14.261231')
+    if: >-
+      github.repository_id == '1508607949' && startsWith(github.event.head_commit.message, 'release: build 0.2.14.261231')
     runs-on: windows-latest
     timeout-minutes: 70
     permissions:
