@@ -298,7 +298,32 @@ try {
             for ($tick=0; $tick -lt 15 -and !(Test-Path $sourceFile); $tick++) { Start-Sleep 1 }
             if (Test-Path $sourceFile) { Write-Output "::notice::Application retrieved live $feedName metadata" }
             else { Write-Output "::warning::No cached $feedName data on this worker. Inspect fallback and preview." }
-            Start-Sleep 5
+            # A successful metadata lookup alone does not prove Windows can display the wallpaper.
+            $decoded = $false
+            $images = "$profile\Cache\ImageCache"
+            for ($wait=0; $wait -lt 30 -and !$decoded; $wait++) {
+                if (Test-Path $images) {
+                    foreach ($file in (Get-ChildItem $images -File | Where-Object { $_.Length -gt 50000 -and $_.Extension -ne '.tmp' })) {
+                        try { $bitmap = [Drawing.Image]::FromFile($file.FullName) } catch { continue }
+                        try {
+                            if ($bitmap.Width -ge 1000 -and $bitmap.Height -ge 500) {
+                                Write-Output "::notice::Decoded $feedName wallpaper on Windows at $($bitmap.Width) x $($bitmap.Height)"
+                                $decoded = $true
+                                break
+                            }
+                        } finally { $bitmap.Dispose() }
+                    }
+                }
+                if (!$decoded) { Start-Sleep 1 }
+            }
+            if (!$decoded) {
+                Write-Output "::warning::Inspect $feedName wallpaper preview for network or codec issues"
+                foreach ($log in (Get-ChildItem $profile -Recurse -Filter '*.log' | Select-Object -Last 2)) {
+                    Select-String -LiteralPath $log.FullName -Pattern 'Failed to decode the background|Failed to download the background|Failed to present background' |
+                        Select-Object -Last 3 | ForEach-Object { Write-Host ($_.Line.Substring(0,[Math]::Min(280,$_.Line.Length))) }
+                }
+            }
+            Start-Sleep 3
         }
         # Some hosted sessions do not expose DirectComposition pixels via PrintWindow.
         # The UI Automation and feed checks above are required on every worker.

@@ -224,7 +224,8 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
             $phase = "MD3 navigation $route"
             Select-ReadingControl @("Nav$route") "Nav$route" $false
             Confirm-ReadingState $routes[$route] '.'
-            Save-ReadingWorkspace $route $routes[$route]
+            # The feedback page includes a diagnostic device identifier.
+            if ($route -ne 'Feedback') { Save-ReadingWorkspace $route $routes[$route] }
             Write-Output "::notice::Verified $route in the signed-out UI"
         }
     }

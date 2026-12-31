@@ -50,6 +50,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DISPLAY_TITLE: Hutao GPT MD3重构版
+          REPLACE_BUILD: "505121272:fdc76d24cd820a5af819918d5322807f5a16181c"
         run: python build.py upload
       - name: Verify signed-out Home and navigation
         shell: powershell

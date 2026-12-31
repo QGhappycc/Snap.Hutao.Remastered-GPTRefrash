@@ -133,6 +133,36 @@ def launcher(text):
     return text
 
 
+def wiki(text):
+    # A dedicated icon column keeps long localized names out of item artwork.
+    icon = '<shuxc:ItemIcon\n                            Width="40"'
+    i = text.index(icon)
+    a = text.rindex('            <Grid>', 0, i)
+    b = text.index('            </Grid>', i) + len('            </Grid>')
+    assert text[a:b].count('<shuxcc:HorizontalCard>') == 1 and 'Text="{x:Bind Name, Mode=OneWay}"' in text[a:b]
+    material = """            <Grid ColumnSpacing="8" Padding="4,4,8,4" MinHeight="48" CornerRadius="14"
+                  Background="{ThemeResource Md3Layer}" ToolTipService.ToolTip="{x:Bind Name, Mode=OneWay}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="40"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <shuxc:ItemIcon Width="40" Height="40"
+                    Icon="{x:Bind Icon, Converter={StaticResource ItemIconConverter}, Mode=OneWay}"
+                    Quality="{x:Bind RankLevel, Mode=OneWay}"/>
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="13"
+                    MaxLines="2" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                    Text="{x:Bind Name, Mode=OneWay}"/>
+            </Grid>"""
+    text = text[:a] + material + text[b:]
+    label = """                    Margin="12,0,0,0"
+                    VerticalAlignment="Center"
+                    Text="{x:Bind Name, Mode=OneWay}"/>"""
+    assert label in text
+    return text.replace(label, """                    Margin="2,0,8,0" MaxLines="2" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                    ToolTipService.ToolTip="{x:Bind Name, Mode=OneWay}" VerticalAlignment="Center"
+                    Text="{x:Bind Name, Mode=OneWay}"/>""", 1)
+
+
 def first_run(text):
     # Keep the call to action and the illustration visible together at laptop heights.
     def adjust(match):
@@ -145,6 +175,8 @@ def first_run(text):
         card = card.replace('Margin="0,24,0,0"', 'Margin="0,16,0,0"')
         card = card.replace('Style="{StaticResource SubtitleTextBlockStyle}"',
                             'TextAlignment="Center" TextWrapping="Wrap" Style="{StaticResource SubtitleTextBlockStyle}"')
+        if 'AddArchiveCommand' in card:
+            card = card.replace('<wl:LiquidGlassButton\n', '<wl:LiquidGlassButton Style="{StaticResource Md3PrimaryAction}"\n', 1)
         return card
     return re.sub(r'<shuxc:StandardView.EmptyContent>.*?</shuxc:StandardView.EmptyContent>', adjust, text, flags=re.S)
 
@@ -156,6 +188,7 @@ def plugins(text):
     area = text[start:end]
     area = area.replace('Padding="16"', 'Padding="12"', 1)
     if 'DataContext.InstallPluginCommand' in area:
+        area = area.replace('Style="{StaticResource AccentButtonStyle}"', 'Style="{StaticResource Md3PrimaryAction}"')
         area = area.replace('<RowDefinition Height="Auto"/>\n                    <RowDefinition Height="*"/>',
                             '<RowDefinition Height="*"/>\n                    <RowDefinition Height="Auto"/>')
         area = area.replace('Grid.Row="0"', 'Grid.Row="2"', 1).replace('Margin="0,0,0,16"', 'Margin="0,12,0,0"', 1)
@@ -167,6 +200,8 @@ def plugins(text):
 
 def layout(page, text):
     old = text
+    if page.startswith('Wiki'):
+        text = wiki(text)
     if page in DOCKS:
         text = command_dock(page, text)
     if page in PANES:

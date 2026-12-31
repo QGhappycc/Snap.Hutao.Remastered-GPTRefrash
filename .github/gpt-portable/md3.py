@@ -131,6 +131,7 @@ def workspace(page, text):
 
 def apply(app):
     for name in ['App.xaml','UI/Xaml/Control/Panel/UniformPanel.cs','UI/Xaml/View/MainView.xaml','UI/Xaml/Control/ScopedPage.Md3.cs',
+                 'Service/BackgroundImage/BackgroundImageService.cs','ViewModel/DailyNote/DailyNoteViewModel.cs',
                  *['UI/Xaml/Control/Theme/'+key+'.xaml' for key in ('Md3','CornerRadius','SettingsStyle','PivotOverride','Card')]]:
         shutil.copyfile(PUBLIC/name,app/name)
     # The portable snapshot uses LoadedDependentBehavior instead of BehaviorBase.

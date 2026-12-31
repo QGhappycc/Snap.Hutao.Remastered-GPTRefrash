@@ -85,8 +85,9 @@ function Save-AppWindow([string]$Photo) {
         } finally { $graphics.Dispose() }
         if (!$ok) { throw 'No window render available' }
         $colors = [Collections.Generic.HashSet[int]]::new()
-        for ($x=240; $x -lt ($box.Width-20); $x+=13) {
-            for ($y=60; $y -lt ($box.Height-20); $y+=13) { $null = $colors.Add($image.GetPixel($x,$y).ToArgb()) }
+        # Sample the content densely enough to include glyphs on flat light or dark pages.
+        for ($x=140; $x -lt ($box.Width-20) -and $colors.Count -le 80; $x+=3) {
+            for ($y=60; $y -lt ($box.Height-20); $y+=3) { $null = $colors.Add($image.GetPixel($x,$y).ToArgb()) }
         }
         if ($Diagnostic -or $colors.Count -gt 80) {
             $image.Save("$env:RUNNER_TEMP\Home-$Photo.png",[Drawing.Imaging.ImageFormat]::Png)
