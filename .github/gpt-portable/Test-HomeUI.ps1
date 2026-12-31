@@ -12,7 +12,7 @@ trap { Write-Output "::error::Home $Origin $Scenario line $($_.InvocationInfo.Sc
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
 $InstallRoot = (Resolve-Path -LiteralPath $InstallRoot).Path
 if (!$InstallRoot.StartsWith("$env:RUNNER_TEMP\", [StringComparison]::OrdinalIgnoreCase)) { throw 'Outside disposable work area' }
-$version = '0.2.13.261228'
+$version = '2.0.200.261231'
 if ((Get-Content "$InstallRoot\portable-version.txt" -Raw).Trim() -ne $version) { throw 'Unexpected portable version' }
 $exe = "$InstallRoot\App\Snap.Hutao.Remastered.exe"
 if ((Get-Item $exe).VersionInfo.ProductVersion -ne $version) { throw 'Unexpected executable version' }
@@ -259,7 +259,7 @@ try {
         if ($recent.Count) { throw 'Expected to use the cache without a successful network refresh' }
         Write-Output '::notice::Offline Home retained an older event schedule and public birthday corrections'
     }
-    if ($Scenario -eq 'Live' -and $Region -eq 'cn_gf01') {
+    if ($Scenario -in 'Default','Live' -and $Region -eq 'cn_gf01') {
         # Some hosted sessions do not expose DirectComposition pixels via PrintWindow.
         # The UI Automation and feed checks above are required on every worker.
         try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $proc.Id -Version $version }

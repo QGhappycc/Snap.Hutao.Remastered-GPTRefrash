@@ -164,9 +164,9 @@
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <shuxcp:UniformPanel
-                                ColumnSpacing="12"
-                                MinItemWidth="300"
-                                RowSpacing="12"/>
+                                ColumnSpacing="16"
+                                MinItemWidth="288"
+                                RowSpacing="16"/>
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                 </ItemsControl>
@@ -258,21 +258,48 @@
                     <EntranceThemeTransition FromVerticalOffset="50"/>
                     <RepositionThemeTransition IsStaggeringEnabled="False"/>
                 </StackPanel.ChildrenTransitions>
-                <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
-                    <Grid MinHeight="48" Padding="16,6" ColumnSpacing="8" Style="{ThemeResource AcrylicGridCardStyle}">
+                <Grid MinHeight="162" CornerRadius="28">
+                    <Grid.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.14">
+                            <GradientStop Color="{ThemeResource Md3HeroColor}" Offset="0"/>
+                            <GradientStop Color="{ThemeResource Md3HeroColor}" Offset="0.38"/>
+                            <GradientStop Color="{ThemeResource Md3HeroEndColor}" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Grid.Background>
+                    <Grid Padding="24,16" ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock
-                            VerticalAlignment="Center"
-                            AutomationProperties.AutomationId="HomeGreeting"
-                            Style="{ThemeResource SubtitleTextBlockStyle}"
-                            Text="{shuxm:ResourceString Name=ViewPageHomeGreetingTextDefault}"
-                            TextTrimming="CharacterEllipsis"/>
+                        <StackPanel VerticalAlignment="Center" Spacing="10">
+                            <TextBlock CharacterSpacing="140" FontSize="12" FontWeight="SemiBold"
+                                Foreground="{ThemeResource Md3Primary}" Text="HUTAO  /  GPT MD3"/>
+                            <TextBlock AutomationProperties.AutomationId="HomeGreeting"
+                                FontSize="28" LineHeight="36" FontWeight="SemiBold" Foreground="{ThemeResource Md3Ink}"
+                                Text="{shuxm:ResourceString Name=ViewPageHomeGreetingTextDefault}" TextWrapping="Wrap"/>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Style="{StaticResource Md3PrimaryAction}" Tag="LaunchGame" Click="OnMd3Navigate"
+                                        AutomationProperties.AutomationId="Md3Launch">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon FontSize="16" Glyph="&#xE768;"/>
+                                        <TextBlock Text="{shuxm:ResourceString Name=ViewLaunchGameHeader}" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource Md3Action}" Tag="DailyNote" Click="OnMd3Navigate"
+                                        ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewDailyNoteHeader}"
+                                        AutomationProperties.Name="{shuxm:ResourceString Name=ViewDailyNoteHeader}">
+                                    <FontIcon FontSize="18" Glyph="&#xE823;"/>
+                                </Button>
+                                <Button Style="{StaticResource Md3Action}" Tag="Setting" Click="OnMd3Navigate"
+                                        ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewSettingHeader}"
+                                        AutomationProperties.Name="{shuxm:ResourceString Name=ViewSettingHeader}">
+                                    <FontIcon FontSize="18" Glyph="&#xE713;"/>
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
                         <!-- Keep the optional action out of the CommandBar acrylic handler. -->
                         <Button
-                            x:Name="HomeRedeemCodes"
+                            x:Name="HomeRedeemCodes" VerticalAlignment="Top" Style="{StaticResource Md3Action}"
                             Grid.Column="1"
                             AutomationProperties.AutomationId="HomeRedeemCodes"
                             HorizontalAlignment="Right"
@@ -329,12 +356,12 @@
                             </Button.Flyout>
                         </Button>
                     </Grid>
-                </Border>
+                </Grid>
 
-                <Border Background="{ThemeResource NativeHomeCardBackgroundBrush}" Padding="12,4" CornerRadius="12">
+                <Border Background="{ThemeResource Md3Layer}" Padding="12,4" CornerRadius="12">
                     <HyperlinkButton HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                         AutomationProperties.AutomationId="EditionBanner"
-                        NavigateUri="https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases">
+                        NavigateUri="https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231">
                         <TextBlock Text="{shuxm:ResourceString Name=EditionBanner}" TextWrapping="Wrap"/>
                     </HyperlinkButton>
                 </Border>
@@ -347,9 +374,9 @@
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <shuxcp:UniformPanel
-                                ColumnSpacing="12"
-                                MinItemWidth="300"
-                                RowSpacing="12"/>
+                                ColumnSpacing="16"
+                                MinItemWidth="288"
+                                RowSpacing="16"/>
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                 </ItemsControl>

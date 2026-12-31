@@ -1,4 +1,4 @@
-Snap Hutao Remastered · GPTRefrash 0.2.13.261228
+Hutao GPT MD3重构版 2.0.200.261231
 Windows x64 portable edition
 English / 简体中文
 
@@ -26,7 +26,7 @@ Open Spiral Abyss → Public statistics for YShelper character and team samples.
 Wish History → Public statistics works without an archive. Switch between current and previous Paimon.moe banners to see contributor counts, wishes, five-star pulls and pity statistics. Both character banners share a total. Current item details come from Kirara Cloud or Hutao Extended. The samples overlap in unknown ways. Never add their totals or interpret them as an individual probability.
 Refresh checks the sources again. Current reports can use a labeled cache for 48 hours. The previous Theater period also accepts a saved snapshot from last month. The Paimon.moe banner calendar uses GitHub with a jsDelivr fallback. Current item details are fetched live. Local appearances use only the selected record on your PC. No automatic uploads or account migration occur. Settings → Check for updates reads stable releases from this GitHub repository. Run Update-Portable.cmd to install an update.
 The original Hutao Passport, remote wish backups and record uploads are unavailable. Export your wish history to UIGF. Do not send passwords, cookies, UID, database files or private logs to Discussions.
-https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.13.261228/docs/SERVICES.md
+https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v2.0.200.261231/docs/SERVICES.md
 
 Frame rate
 Open Game Launcher → Frame rate and enable Unlock frame rate before starting the game. Injection Options can remain off. Both switches start off on a fresh profile. Existing profiles and presets keep the previously effective FPS setting. Changing one switch leaves the other alone.
@@ -35,9 +35,9 @@ FOV and the option to disable character transparency default to off in new profi
 Use the existing launch or Windows display controls for window mode, resolution, monitor and HDR. Third-party software may affect game compatibility and account safety. Follow the game's terms of use.
 
 Updates and local resources
-After an upgrade, the built-in release notes window loads the latest GPTRefrash release on GitHub. If the page cannot load, retry or open it in your browser. You can close the window and continue using the app.
-Run Update-Portable.cmd from the portable folder. The launcher and updater use GitHub repository ID 1508607949 to find releases, with this address as a fallback.
-https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest
+After an upgrade, the built-in release notes window loads the installed MD3 release on GitHub. If the page cannot load, retry or open it in your browser. You can close the window and continue using the app.
+Keep MD3 in its own folder. Only use its included Update-Portable.cmd. For manual downloads visit
+https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases?q=MD3
 The updater verifies the package's SHA-256 before installation. A missing or mismatched checksum stops the update. The smaller Update package reuses local images and metadata. Use Full for the first installation or to restore missing resources. The included offline snapshot is for 7.3. Sign-in, gameplay and live data require an internet connection.
 The updater preserves valid local components and looks in common Snap Hutao folders for missing files. It verifies copied files and updates the local SHA-256 list. On the first start after using the 0.2.5 updater, the launcher can complete the missing synchronization step. Running the script again also retries this check on the current version.
 -CheckOnly checks the release without changing local files. -SyncLocalOnly retries local recovery offline. Recovery does not start an old application or fetch components from another repository. Only use trusted installations. Without a valid local copy, recovery cannot supply the missing files. A successful checksum does not establish compatibility.
@@ -72,7 +72,7 @@ https://github.com/34736384/genshin-fps-unlock/releases/tag/v3.6.1
 无需存档即可在「祈愿记录 → 公开统计」查看 Paimon.moe 的本期和上期数据，包括参与人数、总抽数、五星数量、五星平均和中位抽数。同期角色双池合并统计。本期物品明细来自绮良良云或 Hutao Extended。不同来源的参与者可能重叠，请勿将样本相加或据此推算个人出货概率。
 「刷新统计」会重新查询公开数据源。本期报告的缓存最长使用 48 小时。上期剧诗还可读取上个月保存的公开快照。Paimon.moe 卡池日历从 GitHub 读取，必要时回退至 jsDelivr。祈愿物品明细仅实时查询。本机出场次数只统计所选战绩，不会自动上传或迁移账号。「设置 → 检查更新」可查询本仓库的正式版，安装更新请运行 Update-Portable.cmd。
 旧版胡桃通行证、祈愿云备份和战绩上传不可用。请导出 UIGF 文件备份祈愿记录。切勿在讨论区发布密码、Cookie、UID、数据库或私人日志。
-https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.13.261228/docs/SERVICES.md
+https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v2.0.200.261231/docs/SERVICES.md
 
 独立帧率解锁
 在「启动游戏 → 帧率解锁」开启独立帧率解锁，再启动游戏。无需打开「注入」总开关。全新配置默认关闭两个开关。升级后，旧配置和预设沿用原先实际生效的帧率状态。此后两个开关各自保存，互不影响。
@@ -81,9 +81,9 @@ https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.13.26122
 窗口模式、分辨率、显示器和 HDR 可在启动选项或系统设置中调整。第三方工具可能影响游戏兼容性和账号安全，请遵守游戏使用条款。
 
 更新和本地资源
-升级后，内置更新日志窗口打开本仓库最新的 GitHub 发布页。若页面加载失败，可以重试、在浏览器中打开，或关闭窗口继续使用工具。
-在便携版根目录运行 Update-Portable.cmd 即可更新。启动器和脚本会优先按 GitHub 仓库编号 1508607949 查询，必要时通过以下地址检查更新。
-https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest
+升级后，内置更新日志窗口打开当前 MD3 版本的发布页。若页面加载失败，可以重试、在浏览器中打开，或关闭窗口继续使用工具。
+请单独安装 MD3 版，仅使用随包附带的 Update-Portable.cmd。手动下载请访问
+https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases?q=MD3
 脚本在安装前核对 SHA-256，缺少校验值或不匹配时停止。增量包复用本地图片和元数据。首次安装或缺少资源时请选择完整包。随包附带 7.3 离线快照，登录、游戏和实时数据仍需联网。
 脚本会保留已有的有效组件，从本机常见胡桃目录查找缺失文件，核对复制结果并更新本地 SHA-256 清单。通过 0.2.5 旧脚本升级后，启动器会在首次运行时补做同步。已经是最新版时也可以重新运行脚本重试。
 -CheckOnly 仅检查版本，不改动本地文件。-SyncLocalOnly 可离线重试同步。同步不会启动旧程序，也不会从其他仓库获取旧组件。请仅使用可信的旧安装。本机缺少有效副本时无法补齐文件，校验成功也不代表组件与游戏版本兼容。

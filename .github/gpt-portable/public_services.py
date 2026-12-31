@@ -12,6 +12,7 @@ FILES = (
     'Service/BackgroundMediaPlayer/BackgroundMediaPlayerService.cs',
     'Service/Calendar/PublicFeedClient.Community.cs',
     'Service/Calendar/PublicFeedClient.Resources.cs',
+    'Service/Calendar/Md3Feed.cs',
     'Service/Calendar/PublicFeedClient.Statistics.cs',
     'Service/Calendar/PublicFeedClient.Wishes.cs',
     'Service/DailyNote/DailyNoteTileImageCache.cs',
@@ -110,7 +111,7 @@ def verify(app):
     assert 'GetPlayerInfoAsync' in (app / 'Service/User/ProfilePictureService.cs').read_text(encoding='utf-8')
     assert 'GetPortableVersionAsync' in (app / 'ViewModel/Setting/SettingViewModel.cs').read_text(encoding='utf-8')
     assert 'api.yshelper.com/ys/getAbyssRank.php' in public and 'CommunityStatisticsSummary' in (pages / 'SpiralAbyssRecordPage.xaml').read_text(encoding='utf-8')
-    assert 'repositories/1508607949/releases/latest' in public
+    assert 'Md3Feed.Url' in public and 'repositories/1508607949/releases?per_page=50' in (app/'Service/Calendar/Md3Feed.cs').read_text(encoding='utf-8')
     assert 'UseCookies = false' in (app / 'Core/IO/Http/ServerDomainRedirectHandler.cs').read_text(encoding='utf-8')
 
 

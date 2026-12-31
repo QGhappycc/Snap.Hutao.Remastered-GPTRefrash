@@ -38,12 +38,12 @@ internal static class Program
             string profile = Path.Combine(root, "Snap.Hutao.Data");
             Directory.CreateDirectory(profile);
             start.Environment["SNAP_HUTAO_PROFILE_ROOT"] = profile;
-            using var process = Process.Start(start) ?? throw new InvalidOperationException("无法启动 Snap Hutao Remastered。");
+            using var process = Process.Start(start) ?? throw new InvalidOperationException("无法启动 Hutao GPT MD3重构版。");
             return 0;
         }
         catch (Exception error)
         {
-            MessageBoxW(0, error.Message, $"Snap Hutao Remastered 便携版 ({Current})", 0x10);
+            MessageBoxW(0, error.Message, $"Hutao GPT MD3重构版 便携版 ({Current})", 0x10);
             return 1;
         }
     }
@@ -56,7 +56,7 @@ internal static class Program
         {
             if (ReleaseFeed.LatestVersion() is not Version latest || latest <= Current) return false;
             string prompt = $"检测到新版本 v{latest}（当前版本 {Current}）。\n\n是否立即启动更新脚本更新到最新版本？\n（个人数据 Snap.Hutao.Data 会完整保留）";
-            if (MessageBoxW(0, prompt, "Snap Hutao Remastered 便携版更新", 0x10044) != 6) return false;
+            if (MessageBoxW(0, prompt, "Hutao GPT MD3重构版 便携版更新", 0x10044) != 6) return false;
             using var process = Process.Start(new ProcessStartInfo(script) { WorkingDirectory = root, UseShellExecute = true });
             return process is not null;
         }

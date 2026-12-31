@@ -6354,5 +6354,5 @@ A inicialização normal não é limitada pelo suporte de versão do Island; a c
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe agrupa os dois banners de personagem. Datas em UTC+8 e atualização em horário local. Os detalhes de itens usam outra amostra.</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>Hutao GPT MD3   ·   Open release notes and setup instructions</value></data>
 </root>

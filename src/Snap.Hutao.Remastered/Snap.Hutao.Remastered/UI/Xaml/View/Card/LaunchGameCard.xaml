@@ -125,13 +125,13 @@
                     Visibility="{x:Bind DataContext.LaunchOptions.UsingHoyolabAccount.Value, Converter={StaticResource BoolToVisibilityRevertConverter}, Mode=OneWay}"/>
             </StackPanel>
 
-            <wl:LiquidGlassButton
+            <Button
                 Grid.Row="2"
                 VerticalAlignment="Stretch"
-                shuxcth:ControlMaterialState.IsManaged="True"
+                HorizontalAlignment="Stretch"
                 Command="{x:Bind DataContext.LaunchCommand, Mode=OneWay}"
                 IsEnabled="{x:Bind shsg:LaunchOptions.IsGameRunning.Value, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
-                Style="{ThemeResource SettingButtonStyle}">
+                Style="{StaticResource Md3PrimaryAction}">
                 <StackPanel Spacing="3">
                     <TextBlock
                         HorizontalAlignment="Center"
@@ -145,7 +145,7 @@
                         Text="{x:Bind DataContext.LaunchStatusOptions.LaunchStatus.Description, FallbackValue={x:Null}, Mode=OneWay}"
                         Visibility="{x:Bind DataContext.LaunchStatusOptions.LaunchStatus, Converter={StaticResource EmptyObjectToVisibilityConverter}, Mode=OneWay}"/>
                 </StackPanel>
-            </wl:LiquidGlassButton>
+            </Button>
         </Grid>
 
         <StackPanel

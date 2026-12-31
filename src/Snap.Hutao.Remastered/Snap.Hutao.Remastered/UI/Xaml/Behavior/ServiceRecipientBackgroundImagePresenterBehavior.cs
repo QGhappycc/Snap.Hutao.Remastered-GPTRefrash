@@ -124,9 +124,9 @@ public sealed partial class ServiceRecipientBackgroundImagePresenterBehavior : B
 
                     double targetOpacity = backgroundImage is null
                         ? 0
-                        : ThemeHelper.IsDarkMode(backgroundImagePresenter.ActualTheme)
+                        : 0.62 + (0.38 * Math.Clamp(ThemeHelper.IsDarkMode(backgroundImagePresenter.ActualTheme)
                             ? 1 - backgroundImage.Luminance
-                            : backgroundImage.Luminance;
+                            : backgroundImage.Luminance, 0D, 1D));
 
                     await OpacityTransition.StartAsync(backgroundImagePresenter, targetOpacity, Constants.ImageOpacityFadeInOut, token)
                         .ConfigureAwait(false);

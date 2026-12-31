@@ -2,17 +2,17 @@ import hashlib, json, os, shutil, subprocess, sys, zipfile
 from pathlib import Path
 from portable_tools import current_script, prepare_launcher
 repo = 'QGhappycc/Snap.Hutao.Remastered-GPTRefrash'
-tag = 'v0.2.13.261228'
+tag = 'v2.0.200.261231'
 cmd = 'Update-Portable.cmd'
 exe = 'Snap.Hutao.Portable.exe'
 def sha(p):
     with open(p,'rb') as f:
         return hashlib.file_digest(f,'sha256').hexdigest()
 
-version = '0.2.13.261228'
+version = '2.0.200.261231'
 # Original: 0.2.x.YYMMDD. MD3: 2.0.2xx.YYMMDD. Only the original may own Latest.
 import datetime, re
-channel = 'original'
+channel = 'md3'
 rule = {'original': r'0\.2\.[0-9]+', 'md3': r'2\.0\.2[0-9]{2}'}[channel]
 assert re.fullmatch(rule + r'\.[0-9]{6}', version) and tag == 'v'+version
 datetime.datetime.strptime(version[-6:], '%y%m%d')
@@ -91,13 +91,13 @@ def prepare():
     public = Path(__file__).resolve().parents[2] / 'src/Snap.Hutao.Remastered/Snap.Hutao.Remastered'
     shutil.copyfile(public / provider, app / provider)
     text = (app / provider).read_text(encoding='utf-8')
-    assert f'https://github.com/{repo}/releases/latest' in text
+    assert f'https://github.com/{repo}/releases/tag/{tag}' in text
     assert 'CoreWebView2.Navigate(ReleaseNotesUrl)' in text and 'statements/latest.html' not in text
     assert 'IServerDomainService' not in text and 'OnInitialNavigationCompleted' in text
-    print('::notice::Startup WebView2 changelog points to the current GPTRefrash release')
+    print('::notice::Startup WebView2 changelog points to the installed MD3 release')
     # Use the same updater inside the two ZIPs and as a standalone download.
     updater = current_script()
-    assert b'https://api.github.com/repositories/$RepositoryId/releases/latest' in updater
+    assert b'https://api.github.com/repositories/$RepositoryId/releases?per_page=50' in updater
     assert b"$RepositoryId = '1508607949'" in updater
     assert b'Merge-LocalContentDelivery' in updater and b'Get-PortableSha256' in updater
     (source/'scripts'/cmd).write_bytes(updater)
@@ -117,6 +117,8 @@ def prepare():
     independent_fps.apply(app)
     import public_services
     public_services.apply(app)
+    import md3
+    md3.apply(app)
     for path in (public/'Resource/Localization').glob('SH.*resx'):
         dest = app/'Resource/Localization'/path.name
         entry = next(line for line in path.read_text(encoding='utf-8').splitlines() if '<data name="EditionBanner"' in line)
@@ -196,7 +198,7 @@ def validate():
             if not item.filename.lower().endswith('.pdb'):
                 z.extract(item,app)
     binary = (app/'Snap.Hutao.Remastered.exe').read_bytes()
-    assert f'https://github.com/{repo}/releases/latest'.encode('utf-16le') in binary
+    assert f'https://github.com/{repo}/releases/tag/{tag}'.encode('utf-16le') in binary
     assert '/statements/latest.html'.encode('utf-16le') not in binary
     print('::notice::Verified GitHub release URL in Native AOT executable and absence of legacy changelog path')
     subprocess.run([sys.executable, 'Check-PackagedUI.py', str(app/'resources.pri')], check=True)
@@ -280,4 +282,3 @@ if __name__ == '__main__':
         import traceback
         print('::error::',sys.argv[1],type(error).__name__,[x.lineno for x in traceback.extract_tb(error.__traceback__) if x.filename.endswith('build.py')])
         sys.exit(1)
-

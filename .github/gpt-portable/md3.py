@@ -1,0 +1,136 @@
+"""Apply the MD3 layout after the portable feature overlays have finished."""
+import re
+import shutil
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+PUBLIC = Path(__file__).resolve().parents[2] / 'src/Snap.Hutao.Remastered/Snap.Hutao.Remastered'
+# Related destinations remain visible even when the main rail is collapsed.
+ROUTES = {
+    'LaunchGame': ('DailyNote', 'Setting'),
+    'DailyNote': ('LaunchGame', 'Cultivation'),
+    'GachaLog': ('AvatarProperty', 'WikiWeapon'),
+    'Achievement': ('DailyNote', 'SpiralAbyssRecord'),
+    'AvatarProperty': ('WikiAvatar', 'Cultivation'),
+    'Cultivation': ('Backpack', 'WikiAvatar'),
+    'Backpack': ('Cultivation', 'WikiWeapon'),
+    'SpiralAbyssRecord': ('RoleCombat', 'HardChallenge'),
+    'RoleCombat': ('SpiralAbyssRecord', 'HardChallenge'),
+    'HardChallenge': ('SpiralAbyssRecord', 'RoleCombat'),
+    'WikiAvatar': ('WikiWeapon', 'WikiMonster'),
+    'WikiWeapon': ('WikiAvatar', 'WikiMonster'),
+    'WikiMonster': ('WikiAvatar', 'WikiWeapon'),
+    'Plugin': ('Setting', 'Feedback'),
+    'PluginHost': ('Plugin', 'Setting'),
+    'PluginSetting': ('Plugin', 'Feedback'),
+    'HutaoPassport': ('Setting', 'Feedback'),
+    'Feedback': ('Setting', 'Announcement'),
+    'Setting': ('Feedback', 'Announcement'),
+    'Test': ('Setting', 'Announcement'),
+}
+
+
+def caption(page):
+    name = {'SpiralAbyssRecord':'SpiralAbyss', 'PluginHost':'Plugin',
+            'PluginSetting':'Plugin', 'Test':'Tool'}.get(page, page)
+    return '{shuxm:ResourceString Name=View' + name + 'Header}'
+
+
+def workspace(page, text):
+    if page == 'LaunchGame':
+        # Keep the launch action in reach while scrolling through long option pages.
+        start = text.index('        <Pivot Style="{ThemeResource CardPivotStyle}">')
+        end = text.index('            </Pivot.RightHeader>', start) + len('            </Pivot.RightHeader>')
+        actions = text[text.index('                <StackPanel',start):text.index('            </Pivot.RightHeader>',start)]
+        actions = actions.replace('DefaultLabelPosition="Right"', 'DefaultLabelPosition="Collapsed"')
+        actions = actions.replace('CornerRadius="{ThemeResource ControlCornerRadius}"', 'CornerRadius="24"')
+        text = text[:start] + '''        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="1" Padding="8,4" CornerRadius="24" Margin="16,4,16,12" Background="{ThemeResource Md3Surface}">
+''' + actions + '''            </Border>
+            <Pivot Style="{ThemeResource CardPivotStyle}">''' + text[end:]
+        text = text.replace('        </Pivot>\n    </shuxc:StandardView>', '            </Pivot>\n        </Grid>\n    </shuxc:StandardView>')
+    if page == 'Setting':
+        # Appearance comes before captcha options on both sides of the adaptive layout.
+        a = text.index('                    <Border cw:Effects.Shadow=', text.index('x:Name="ScrollViewerTopPanel"'))
+        b = text.index('                    <Border cw:Effects.Shadow=', a + 24)
+        c = text.index('                    <Border cw:Effects.Shadow=', b + 24)
+        if 'DataContext.Geetest' in text[a:b] and 'DataContext.Appearance' in text[b:c]:
+            text = text[:a] + text[b:c] + text[a:b] + text[c:]
+        text = text.replace('Width="400"', 'Width="360"').replace('Padding="48,28,48,28" ColumnSpacing="48"', 'Padding="24" ColumnSpacing="24"')
+    if page.startswith('Wiki') or page in ('AvatarProperty', 'Cultivation'):
+        text = text.replace(' Width="600"', ' Width="420"').replace('ColumnSpacing="4"', 'ColumnSpacing="8"')
+    if page in ('Achievement', 'Backpack', 'Cultivation', 'AvatarProperty', 'GachaLog'):
+        text = text.replace('MinWidth="480"', 'MinWidth="400"')
+    if page in ('DailyNote', 'SpiralAbyssRecord', 'RoleCombat', 'HardChallenge'):
+        text = text.replace('ColumnSpacing="8"', 'ColumnSpacing="12"').replace('RowSpacing="8"', 'RowSpacing="12"')
+    if page in ('Plugin', 'PluginSetting', 'HutaoPassport', 'Feedback'):
+        text = text.replace('Spacing="4"', 'Spacing="8"')
+    # The existing root retains its name, deferred content, visual states and bindings.
+    root = list(re.finditer(r'^    <(?:Grid|shuxc:StandardView|ScrollViewer|Border)(?=[ >\n])', text, re.M))
+    assert len(root) == 1, page
+    start = root[0].start()
+    end = text.rindex('</shuxc:ScopedPage>')
+    controls = ''
+    for column, target in enumerate(ROUTES[page],1):
+        controls += f'''            <Button Grid.Column="{column}" Style="{{StaticResource Md3Action}}" Tag="{target}"
+                    AutomationProperties.AutomationId="Related{target}" Click="OnMd3Navigate"
+                    ToolTipService.ToolTip="{caption(target)}" AutomationProperties.Name="{caption(target)}">
+                <TextBlock Text="{caption(target)}" MaxWidth="138" TextTrimming="CharacterEllipsis"/>
+            </Button>
+'''
+    return text[:start] + f'''    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Margin="16,8,16,4" Padding="20,8,8,8" CornerRadius="28" ColumnSpacing="8"
+              Background="{{ThemeResource Md3Surface}}" AutomationProperties.AutomationId="Md3{page}Header">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock VerticalAlignment="Center" FontSize="22" FontWeight="SemiBold"
+                       Foreground="{{ThemeResource Md3Ink}}" Text="{caption(page)}" TextTrimming="CharacterEllipsis"/>
+{controls}        </Grid>
+        <Grid Grid.Row="1">
+''' + text[start:end] + '''        </Grid>
+    </Grid>
+''' + text[end:]
+
+
+def apply(app):
+    for name in ['App.xaml','UI/Xaml/View/MainView.xaml','UI/Xaml/Control/ScopedPage.Md3.cs',
+                 'UI/Xaml/Behavior/ServiceRecipientBackgroundImagePresenterBehavior.cs',
+                 *['UI/Xaml/Control/Theme/'+key+'.xaml' for key in ('Md3','CornerRadius','SettingsStyle','PivotOverride','Card')]]:
+        shutil.copyfile(PUBLIC/name,app/name)
+    for path in (app/'Resource/Localization').glob('SH.*resx'):
+        text = path.read_text(encoding='utf-8')
+        def brand(match):
+            label = 'Hutao GPT MD3重构版'
+            if 'Dev' in match[1]:
+                label += ' Dev'
+            if 'AndVersion' in match[1]:
+                label += ' {0}'
+            if 'Elevated' in match[1]:
+                label += ' [管理员]' if path.name in ('SH.resx','SH.zh-Hant.resx') else ' [Admin]'
+            return match[1]+label+match[2]
+        text = re.sub(r'(<data name="App(?:Elevated)?(?:Dev)?Name(?:AndVersion)?"[^>]*>\s*<value>).*?(</value>)',brand,text)
+        path.write_text(text, encoding='utf-8')
+        ET.parse(path)
+    pages = app/'UI/Xaml/View/Page'
+    assert {p.stem[:-4] for p in pages.glob('*Page.xaml')} == set(ROUTES) | {'Announcement'}
+    for name in ROUTES:
+        path = pages/(name+'Page.xaml')
+        text = workspace(name,path.read_text(encoding='utf-8'))
+        path.write_text(text, encoding='utf-8')
+    for path in (app/'UI/Xaml').rglob('*.xaml'):
+        ET.parse(path)
+    for destination in {p for links in ROUTES.values() for p in links}:
+        assert f'"{destination}" =>' in (app/'UI/Xaml/Control/ScopedPage.Md3.cs').read_text()
+    print('::notice::MD3 Home, 20 workspaces, localized resources and all related destinations checked')
+

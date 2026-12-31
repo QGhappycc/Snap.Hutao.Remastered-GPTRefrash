@@ -17,8 +17,7 @@ $RepositoryId = '1508607949'
 $RepoOwner = 'QGhappycc'
 $RepoName = 'Snap.Hutao.Remastered-GPTRefrash'
 $RepoFull = "$RepoOwner/$RepoName"
-$ApiLatestUrl = "https://api.github.com/repositories/$RepositoryId/releases/latest"
-$WebLatestUrl = "https://github.com/$RepoFull/releases/latest"
+$ApiLatestUrl = "https://api.github.com/repositories/$RepositoryId/releases?per_page=50"
 $UserAgent = 'Snap-Hutao-Portable-Updater/1.0'
 
 # Parse arguments passed through the batch wrapper
@@ -124,144 +123,38 @@ function Get-LocalVersionString {
     return '0.0.0.0'
 }
 
-function Test-RemoteAssetUrl {
-    param([string]$Url)
-    try {
-        $req = [Net.HttpWebRequest]::Create($Url)
-        $req.Method = 'HEAD'
-        $req.AllowAutoRedirect = $true
-        $req.Timeout = 15000
-        $req.UserAgent = $UserAgent
-        $resp = $req.GetResponse()
-        try {
-            $code = [int]$resp.StatusCode
-            $len = [long]$resp.ContentLength
-            if ($code -ge 200 -and $code -lt 300) {
-                return [pscustomobject]@{ Exists = $true; Size = $len }
+function Select-Md3Release {
+    param($Releases)
+    $best = $null
+    foreach ($item in $Releases) {
+        if ($item.draft -isnot [bool] -or $item.draft -or $item.prerelease -isnot [bool] -or $item.prerelease) { continue }
+        if ($item.tag_name -cnotmatch '^v(2\.0\.2[0-9]{2}\.([0-9]{6}))$') { continue }
+        $version = $Matches[1]
+        $date = [DateTime]::MinValue
+        if (![DateTime]::TryParseExact($Matches[2], 'yyMMdd', [cultureinfo]::InvariantCulture, 'None', [ref]$date)) { continue }
+        $base = "https://github.com/$RepoFull/releases"
+        if ($item.html_url -cne "$base/tag/v$version") { continue }
+        $full = "Snap.Hutao.Remastered-$version-Portable-Full-win-x64.zip"
+        $map = @{}
+        foreach ($name in @($full, "Snap.Hutao.Remastered-$version-Portable-Update-win-x64.zip", 'SHA256SUMS.txt')) {
+            $asset = @($item.assets | Where-Object { $_.name -ceq $name -and $_.state -ceq 'uploaded' -and [long]$_.size -gt 0 })
+            if ($asset.Count -eq 1) {
+                $map[$name] = [pscustomobject]@{ Name=$name; Url="$base/download/v$version/$name"; Size=[long]$asset[0].size }
             }
-        } finally {
-            $resp.Close()
         }
-    } catch {
-        $errResp = $_.Exception.Response
-        if ($null -ne $errResp) {
-            try { $errResp.Close() } catch {}
+        if (!$map.ContainsKey($full) -or !$map.ContainsKey('SHA256SUMS.txt')) { continue }
+        if (!$best -or [version]$version -gt [version]$best.Version) {
+            $best = [pscustomobject]@{ Source='api'; Tag=$item.tag_name; Version=$version; Assets=$map; HtmlUrl=$item.html_url }
         }
     }
-    return [pscustomobject]@{ Exists = $false; Size = [long]0 }
-}
-
-function Get-ReleaseTarget {
-    param([Uri]$Uri)
-
-    # Never use a package URL supplied in release text or a redirect to another host.
-    if (!$Uri -or !$Uri.IsAbsoluteUri -or $Uri.Scheme -ne 'https' -or
-        $Uri.Host -ne 'github.com' -or !$Uri.IsDefaultPort -or $Uri.UserInfo -or
-        $Uri.Query -or $Uri.Fragment) {
-        throw '更新地址不是有效的 GitHub HTTPS 地址。'
-    }
-    $path = [regex]::Match($Uri.AbsolutePath, '^/([a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+)/releases/(?:latest|tag/([vV]?([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)))/?$')
-    if (!$path.Success) { throw 'GitHub 未返回有效的发布页或四段版本号。' }
-    $version = $path.Groups[3].Value
-    if ($version) { $null = [Version]$version }
-    return [pscustomobject]@{
-        Repo = $path.Groups[1].Value
-        Tag = $path.Groups[2].Value
-        Version = $version
-    }
-}
-
-function Get-ReleaseLocation {
-    param([Uri]$Uri)
-    $request = [Net.HttpWebRequest]::Create($Uri)
-    $request.Method = 'HEAD'
-    $request.AllowAutoRedirect = $false
-    $request.UserAgent = $UserAgent
-    $request.Timeout = 10000
-    $response = $request.GetResponse()
-    try {
-        $location = $response.Headers['Location']
-        if ([int]$response.StatusCode -notin 301,302,303,307,308 -or [string]::IsNullOrWhiteSpace($location)) {
-            throw 'GitHub Releases 未返回最新版本跳转地址。'
-        }
-        return [Uri]::new($Uri, $location)
-    } finally {
-        $response.Close()
-    }
-}
-
-function Resolve-ReleaseRedirect {
-    # A rename can redirect /releases/latest to another /releases/latest first.
-    $next = [Uri]$WebLatestUrl
-    $visited = @{}
-    for ($hop = 0; $hop -lt 5; $hop++) {
-        $null = Get-ReleaseTarget $next
-        if ($visited.ContainsKey($next.AbsoluteUri)) { throw 'GitHub 发布页循环跳转。' }
-        $visited[$next.AbsoluteUri] = $true
-        $next = Get-ReleaseLocation $next
-        $target = Get-ReleaseTarget $next
-        if ($target.Tag) {
-            # An old account name can be reused. Verify the repository ID from the
-            # GitHub-generated head before trusting a name-based fallback.
-            $page = Invoke-WebRequest -UseBasicParsing -Uri $next -MaximumRedirection 0 -TimeoutSec 15 -Headers @{ 'User-Agent' = $UserAgent }
-            $head = ($page.Content -split '</head>', 2)[0]
-            $id = [regex]::Match($head, '<meta\s+name="octolytics-dimension-repository_id"\s+content="([0-9]+)"')
-            if ($id.Groups[1].Value -cne $RepositoryId) { throw '无法确认 GitHub 仓库编号，已停止更新。' }
-            return $target
-        }
-    }
-    throw 'GitHub 发布页跳转次数过多。'
+    if (!$best) { throw '没有可验证的 MD3 发布包，请稍后重试。' }
+    return $best
 }
 
 function Get-LatestReleaseInfo {
-    # The numeric endpoint survives both owner and repository renames.
     $headers = @{ 'User-Agent' = $UserAgent; 'Accept' = 'application/vnd.github+json' }
-    $rel = $null
-    try {
-        $rel = Invoke-RestMethod -Uri $ApiLatestUrl -Headers $headers -TimeoutSec 20 -MaximumRedirection 0
-    } catch {
-        Write-Host '[提示] GitHub API 暂不可用，尝试从发布页检查更新。' -ForegroundColor Yellow
-    }
-    if ($null -ne $rel) {
-        $target = Get-ReleaseTarget $rel.html_url
-        if (!$target.Tag -or $target.Tag -cne $rel.tag_name -or $rel.draft -or $rel.prerelease) {
-            throw 'GitHub 返回的正式版信息不一致。'
-        }
-        $source = 'api'
-    } else {
-        $target = Resolve-ReleaseRedirect
-        $source = 'redirect'
-    }
-
-    if ($target.Tag -cnotmatch '^v0\.2\.[0-9]+\.[0-9]{6}$') { throw '此版本不属于原版更新通道。' }
-    $verStr = $target.Version
-    $baseUrl = "https://github.com/$($target.Repo)/releases"
-    $candidates = @(
-        "Snap.Hutao.Remastered-$verStr-Portable-Update-win-x64.zip",
-        "Snap.Hutao.Remastered-$verStr-Portable-Full-win-x64.zip",
-        'SHA256SUMS.txt'
-    )
-    $assetMap = @{}
-    foreach ($name in $candidates) {
-        $url = "$baseUrl/download/$($target.Tag)/$name"
-        if ($source -eq 'api') {
-            $asset = @($rel.assets | Where-Object { $_.name -ceq $name -and $_.state -eq 'uploaded' })
-            if ($asset.Count -ne 1) { continue }
-            $size = [long]$asset[0].size
-        } else {
-            $probe = Test-RemoteAssetUrl $url
-            if (!$probe.Exists) { continue }
-            $size = $probe.Size
-        }
-        $assetMap[$name] = [pscustomobject]@{ Name = $name; Url = $url; Size = $size }
-    }
-    return [pscustomobject]@{
-        Source  = $source
-        Tag     = $target.Tag
-        Version = $verStr
-        Assets  = $assetMap
-        HtmlUrl = "$baseUrl/tag/$($target.Tag)"
-    }
+    $items = Invoke-RestMethod -Uri $ApiLatestUrl -Headers $headers -TimeoutSec 20 -MaximumRedirection 0
+    return Select-Md3Release $items
 }
 
 function Get-AssetByPattern {
@@ -700,7 +593,7 @@ try {
     }
 
     Write-Host '============================================================' -ForegroundColor Cyan
-    Write-Host '  Snap Hutao Remastered 便携版在线更新器' -ForegroundColor Cyan
+    Write-Host '  Hutao GPT MD3重构版更新器' -ForegroundColor Cyan
     Write-Host "  仓库: $RepoFull" -ForegroundColor Cyan
     Write-Host "  目录: $baseDir" -ForegroundColor Cyan
     Write-Host '============================================================' -ForegroundColor Cyan
@@ -711,7 +604,7 @@ try {
     }
 
     $currentVerStr = Get-LocalVersionString $baseDir
-    if ($currentVerStr -match '^2\.0\.2[0-9]{2}\.') { throw '请使用 MD3 安装目录中的更新器。' }
+    if ($currentVerStr -cnotmatch '^2\.0\.2[0-9]{2}\.[0-9]{6}$') { throw '请从 MD3 安装目录运行更新器，不能跨版本覆盖。' }
     $currentVer = [Version]$currentVerStr
     Write-Host "当前本地版本: $currentVerStr"
 

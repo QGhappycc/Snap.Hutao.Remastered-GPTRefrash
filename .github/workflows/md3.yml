@@ -1,0 +1,68 @@
+name: Hutao GPT MD3 Windows
+on:
+  push:
+    branches: [release/md3]
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.repository_id == '1508607949' && startsWith(github.event.head_commit.message, 'md3:')
+    runs-on: windows-latest
+    timeout-minutes: 65
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: .github/gpt-portable
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11'
+      - name: Prepare MD3 and validate page structure
+        run: python build.py prepare
+      - name: Verify launcher and updater isolation
+        run: |
+          dotnet run -c Release --project repair/feed-test
+          if ($LASTEXITCODE) { throw 'Feed tests failed' }
+          ./Test-Md3Feed.ps1
+          ./Test-PortableUpdate.ps1
+      - name: Verify application tests and bindings
+        run: python build.py tests
+      - name: Restore toolchain
+        run: python build.py tools
+      - name: Compile native Windows x64 application
+        run: python build.py native
+      - name: Inspect compiled XAML and runtime
+        run: python build.py validate
+      - name: Build launcher with pinned updater
+        run: python build.py launcher_files
+      - name: Package and verify both archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python build.py pack
+      - name: Check first launch and offline recovery
+        run: ./Test-Startup.ps1
+      - name: Verify signed-out Home and navigation
+        shell: powershell
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP 'Hutao MD3'
+          7z.exe x -y "-o$root" (Resolve-Path 'release/*-Portable-Full-win-x64.zip').Path | Out-Null
+          if ($LASTEXITCODE) { throw 'Extraction failed' }
+          ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -Explore
+      - name: Save isolated preview
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: md3-preview
+          path: ${{ runner.temp }}/Home-*.png
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Attach verified assets to a new draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPLAY_TITLE: Hutao GPT MD3重构版
+        run: python build.py upload

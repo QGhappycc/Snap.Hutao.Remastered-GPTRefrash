@@ -31,36 +31,18 @@ internal sealed partial class PublicFeedClient
     {
         try
         {
-            using HttpRequestMessage request = new(HttpMethod.Get, "https://api.github.com/repositories/1508607949/releases/latest");
+            using HttpRequestMessage request = new(HttpMethod.Get, Md3Feed.Url);
             request.Headers.UserAgent.ParseAdd("Snap.Hutao.GPTRefrash");
             using HttpResponseMessage response = await client.SendAsync(request, token).ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
             using JsonDocument document = JsonDocument.Parse(await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false));
-            return ReadPortableVersion(document.RootElement);
+            return Md3Feed.Newest(document.RootElement);
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or JsonException or OperationCanceledException)
         {
             token.ThrowIfCancellationRequested();
             return null;
         }
-    }
-
-    internal static Version? ReadPortableVersion(JsonElement release)
-    {
-        string tag = Text(release, "tag_name", 32);
-        if (Property(release, "draft").ValueKind != JsonValueKind.False ||
-            Property(release, "prerelease").ValueKind != JsonValueKind.False ||
-            !tag.StartsWith("v0.2.", StringComparison.Ordinal) ||
-            !Version.TryParse(tag.AsSpan(1), out Version? version) || tag != $"v{version}" ||
-            version.Revision < 0 || tag.LastIndexOf('.') != tag.Length - 7 ||
-            !DateOnly.TryParseExact(tag[^6..], "yyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
-        {
-            return null;
-        }
-
-        string name = $"Snap.Hutao.Remastered-{version}-Portable-Full-win-x64.zip";
-        return Array(release, "assets").Any(asset => Text(asset, "name") == name &&
-            Text(asset, "state") == "uploaded" && Number(asset, "size") > 0) ? version : null;
     }
 
     public async Task<GuideIndex?> GuideForAsync(uint avatar, string cacheRoot, CancellationToken token)

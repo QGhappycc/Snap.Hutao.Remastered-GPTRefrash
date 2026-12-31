@@ -29,6 +29,7 @@
     <Compile Include="../Snap.Hutao.Remastered/Web/Hutao/GachaLog/ItemCount.cs" Link="Production/Services/ItemCount.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Web/Endpoint/Hutao/PublicServiceRoutes.cs" Link="Production/Services/PublicServiceRoutes.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Service/Calendar/PublicFeedClient.Resources.cs" Link="Production/Services/PublicFeedClient.Resources.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Service/Calendar/Md3Feed.cs" Link="Production/Services/Md3Feed.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Web/IServerDomainService.cs" Link="Production/Services/IServerDomainService.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Core/IO/Http/ServerDomainRedirectHandler.cs" Link="Production/Services/ServerDomainRedirectHandler.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Core/Graphics/Imaging/MemoryBufferByteAccess.cs" Link="Production/MemoryBufferByteAccess.cs" />

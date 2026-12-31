@@ -7,5 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../launcher/ReleaseFeed.cs" Link="ReleaseFeed.cs" />
+    <Compile Include="../../../../src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Service/Calendar/Md3Feed.cs" Link="Md3Feed.cs" />
   </ItemGroup>
 </Project>

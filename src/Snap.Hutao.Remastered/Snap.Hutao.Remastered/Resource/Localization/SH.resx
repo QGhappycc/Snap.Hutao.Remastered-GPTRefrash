@@ -6821,5 +6821,5 @@
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe 合并统计同期两个角色池。卡池日期按 UTC+8 显示，更新时间为本地时间。下方物品明细来自另一组样本。</value>
   </data>
-  <data name="EditionBanner" xml:space="preserve"><value>想体验全新界面？前往 Releases 下载 Hutao GPT MD3重构版，解压到独立文件夹即可试用。</value></data>
+  <data name="EditionBanner" xml:space="preserve"><value>正在使用 Hutao GPT MD3重构版 · 查看本版更新与使用说明</value></data>
 </root>

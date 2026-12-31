@@ -211,18 +211,18 @@ public sealed class PublicStatisticsTest
     }
 
     [TestMethod]
-    public void PublicServicesCheckOnlyTheStablePortableReleaseWithAnUploadedFullArchive()
+    public void PublicServicesCheckOnlyTheMd3ReleaseWithAnUploadedFullArchive()
     {
         const string release = """
-            {"tag_name":"v0.2.13.261228","draft":false,"prerelease":false,"assets":[
-             {"name":"Snap.Hutao.Remastered-0.2.13.261228-Portable-Full-win-x64.zip","state":"uploaded","size":123}]}
+            {"html_url":"https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231","tag_name":"v2.0.200.261231","draft":false,"prerelease":false,"assets":[{"name":"SHA256SUMS.txt","state":"uploaded","size":24},
+             {"name":"Snap.Hutao.Remastered-2.0.200.261231-Portable-Full-win-x64.zip","state":"uploaded","size":123}]}
             """;
-        Assert.AreEqual(new Version(0, 2, 13, 261228), PublicFeedClient.ReadPortableVersion(Json(release)));
-        foreach (string invalid in new[] { "{}", "null", release.Replace("false", "true"), release.Replace("261228", "261232"),
-            release.Replace("v0.2.", "v0.1."), release.Replace("uploaded", "processing"), release.Replace("Full", "Update"),
-            release.Replace("123}", "0}"), release.Replace("261228", "26122") })
+        Assert.AreEqual(new Version(2, 0, 200, 261231), Md3Feed.Read(Json(release)));
+        foreach (string invalid in new[] { "{}", "null", release.Replace("false", "true"), release.Replace("261231", "261232"),
+            release.Replace("v2.0.", "v0.1."), release.Replace("uploaded", "processing"), release.Replace("Full", "Update"),
+            release.Replace("123}", "0}"), release.Replace("261231", "26122") })
         {
-            Assert.IsNull(PublicFeedClient.ReadPortableVersion(Json(invalid)));
+            Assert.IsNull(Md3Feed.Read(Json(invalid)));
         }
     }
 
