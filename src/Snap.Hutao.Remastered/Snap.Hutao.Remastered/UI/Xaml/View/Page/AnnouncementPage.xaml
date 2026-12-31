@@ -54,7 +54,7 @@
                 AutomationProperties.AutomationId="GameAnnouncementCard"
                 AutomationProperties.Name="{x:Bind Title, Mode=OneWay}"
                 cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
-                <Border Background="{ThemeResource SystemControlAcrylicElementMediumHighBrush}" Style="{StaticResource AcrylicBorderCardStyle}">
+                <Border Background="{ThemeResource Md3Surface}" Style="{StaticResource AcrylicBorderCardStyle}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition/>
@@ -164,9 +164,9 @@
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <shuxcp:UniformPanel
-                                ColumnSpacing="16"
+                                ColumnSpacing="12"
                                 MinItemWidth="288"
-                                RowSpacing="16"/>
+                                RowSpacing="12"/>
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                 </ItemsControl>
@@ -266,6 +266,22 @@
                             <GradientStop Color="{ThemeResource Md3HeroEndColor}" Offset="1"/>
                         </LinearGradientBrush>
                     </Grid.Background>
+                    <!-- Decorative landscape stays behind the interactive layer. -->
+                    <Viewbox HorizontalAlignment="Right" VerticalAlignment="Bottom" Stretch="Uniform"
+                             MaxWidth="460" MaxHeight="162" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
+                        <Canvas Width="460" Height="162">
+                            <Ellipse Canvas.Left="284" Canvas.Top="16" Width="110" Height="110" Fill="{ThemeResource Md3Container}" Opacity="0.82"/>
+                            <Ellipse Canvas.Left="300" Canvas.Top="32" Width="78" Height="78" Fill="{ThemeResource Md3Primary}" Opacity="0.16"/>
+                            <Path Fill="{ThemeResource Md3Primary}" Opacity="0.10"
+                                  Data="M0,162 C60,160 94,116 147,124 C190,128 211,73 255,89 C296,104 311,68 350,84 C404,104 424,52 460,64 L460,162 Z"/>
+                            <Path Fill="{ThemeResource Md3Primary}" Opacity="0.16"
+                                  Data="M74,162 Q130,132 189,146 Q232,151 293,110 Q322,92 352,112 Q385,130 460,76 L460,162 Z"/>
+                            <Path Fill="{ThemeResource Md3Primary}" Opacity="0.26"
+                                  Data="M181,162 Q245,158 292,139 T374,131 Q414,122 460,102 L460,162 Z"/>
+                            <Path Fill="{ThemeResource Md3Primary}" Opacity="0.68"
+                                  Data="M239,50 Q244,55 250,55 Q244,56 239,64 Q238,56 230,55 Q238,54 239,50 Z M410,24 L413,30 L419,32 L413,34 L410,41 L407,34 L401,32 L407,30 Z M184,89 L186,94 L191,96 L186,98 L184,103 L182,98 L177,96 L182,94 Z"/>
+                        </Canvas>
+                    </Viewbox>
                     <Grid Padding="24,16" ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -360,7 +376,7 @@
 
                 <Border Background="{ThemeResource Md3Layer}" Padding="12,4" CornerRadius="12">
                     <HyperlinkButton HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                        AutomationProperties.AutomationId="EditionBanner"
+                        AutomationProperties.AutomationId="EditionBanner" Foreground="{ThemeResource Md3Primary}"
                         NavigateUri="https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231">
                         <TextBlock Text="{shuxm:ResourceString Name=EditionBanner}" TextWrapping="Wrap"/>
                     </HyperlinkButton>
@@ -374,9 +390,9 @@
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <shuxcp:UniformPanel
-                                ColumnSpacing="16"
+                                BalanceLastRow="True" ColumnSpacing="12"
                                 MinItemWidth="288"
-                                RowSpacing="16"/>
+                                RowSpacing="12"/>
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                 </ItemsControl>

@@ -4,7 +4,8 @@ param(
     [ValidateSet('Default','Preview','Disabled','Live','Offline','Cached')][string]$Scenario = 'Default',
     [string]$Origin = 'fresh',
     [ValidateSet('cn_gf01','os_usa')][string]$Region = 'cn_gf01',
-    [switch]$Explore
+    [switch]$Explore,
+    [ValidateSet("Light","Dark")][string]$WallpaperTest
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -41,6 +42,21 @@ if ($upgraded) {
     $null = New-Item -ItemType Junction -Path "$root\App" -Target "$InstallRoot\App"
     Copy-Item "$InstallRoot\Snap.Hutao.Portable.exe","$InstallRoot\portable-version.txt" $root
     $state = New-HomeTestProfile $version $Scenario
+    if ($WallpaperTest) {
+        Add-Type -AssemblyName System.Drawing
+        $folder = (New-Item -ItemType Directory -Path "$root\Wallpaper").FullName
+        $state['Snap::Hutao::UI::BackgroundImage::Type'] = 1
+        $state['Snap::Hutao::UI::BackgroundImage::Path'] = $folder
+        $state['Snap::Hutao::UI::ElementTheme'] = if ($WallpaperTest -eq 'Light') { 1 } else { 2 }
+        $image = [Drawing.Bitmap]::new(1600,900)
+        $brush = [Drawing.Drawing2D.LinearGradientBrush]::new([Drawing.Rectangle]::new(0,0,1600,900),[Drawing.Color]::MidnightBlue,[Drawing.Color]::White,25.0)
+        $graphics = [Drawing.Graphics]::FromImage($image)
+        try {
+            $graphics.FillRectangle($brush,0,0,1600,900)
+            $graphics.FillEllipse([Drawing.Brushes]::Coral,1020,100,340,340)
+            $image.Save("$folder\contrast.png",[Drawing.Imaging.ImageFormat]::Png)
+        } finally { $graphics.Dispose(); $brush.Dispose(); $image.Dispose() }
+    }
     if (($Explore -and $Scenario -eq 'Default') -or $Scenario -eq 'Live') {
         # Leave all dashboard tiles at their factory settings for the layout check.
         foreach ($key in @($state.Keys)) {
@@ -262,7 +278,7 @@ try {
     if ($Scenario -in 'Default','Live' -and $Region -eq 'cn_gf01') {
         # Some hosted sessions do not expose DirectComposition pixels via PrintWindow.
         # The UI Automation and feed checks above are required on every worker.
-        try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $proc.Id -Version $version }
+        try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $proc.Id -Version $version -WallpaperTest $WallpaperTest }
         catch { Write-Output "::notice::No separate Home image. $($_.Exception.Message)" }
         if ($proc.HasExited -or !$proc.Responding) { throw 'Home became unavailable after layout' }
     }

@@ -46,6 +46,11 @@ jobs:
         run: python build.py pack
       - name: Check first launch and offline recovery
         run: ./Test-Startup.ps1
+      - name: Attach verified assets to a new draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPLAY_TITLE: Hutao GPT MD3重构版
+        run: python build.py upload
       - name: Verify signed-out Home and navigation
         shell: powershell
         run: |
@@ -61,8 +66,3 @@ jobs:
           path: ${{ runner.temp }}/Home-*.png
           if-no-files-found: ignore
           retention-days: 3
-      - name: Attach verified assets to a new draft only
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DISPLAY_TITLE: Hutao GPT MD3重构版
-        run: python build.py upload

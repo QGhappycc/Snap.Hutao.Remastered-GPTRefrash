@@ -106,6 +106,10 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
     Invoke-ReadingButton $button
     Write-Output "::notice::Selected $button once after a public feed was unavailable"
 } elseif ($Scenario -eq 'Default') {
+    # A preview can leave the last news tab active. Establish the expected state first.
+    $phase = 'Restore Event after preview'
+    Select-ReadingControl @('Event') 'HomeEventsTab' $true
+    Confirm-ReadingState '' '^Official Event (title|banner)$'
     $phase = 'Default card order'
     # Restrict the search to the content between the greeting and the Event card.
     # Several labels are duplicated by the side navigation pane.
@@ -142,13 +146,31 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
     Confirm-ReadingState 'GamePathPicker' 'Select Game Path|选择游戏路径|選擇遊戲路徑'
     Write-Output '::notice::Selected the Home setup card and reached the path picker without opening a file or starting a game'
     $phase = 'MD3 launcher to Settings and back Home'
+    Start-Sleep -Seconds 2
     Invoke-ReadingButton 'RelatedSetting'
     Confirm-ReadingState 'RelatedAnnouncement' 'Settings|设置|設定'
+    Start-Sleep -Seconds 2
     Invoke-ReadingButton 'RelatedAnnouncement'
     Confirm-ReadingState 'Md3Launch' 'HUTAO'
+    Start-Sleep -Seconds 2
     Invoke-ReadingButton 'Md3Launch'
     Confirm-ReadingState 'GamePathPicker' 'Select Game Path|选择游戏路径|選擇遊戲路徑'
     Write-Output '::notice::Verified MD3 contextual actions and Home launch shortcut'
+    if ($env:HUTAO_MD3_TOUR -eq '1') {
+        $routes = @{
+            DailyNote='RelatedCultivation'; GachaLog='RelatedWikiWeapon'; Achievement='RelatedDailyNote'
+            AvatarProperty='RelatedWikiAvatar'; Cultivation='RelatedBackpack'; Backpack='RelatedCultivation'
+            SpiralAbyssRecord='RelatedRoleCombat'; RoleCombat='RelatedHardChallenge'; HardChallenge='RelatedSpiralAbyssRecord'
+            WikiAvatar='RelatedWikiMonster'; WikiWeapon='RelatedWikiAvatar'; WikiMonster='RelatedWikiWeapon'
+            Plugin='RelatedSetting'; HutaoPassport='RelatedFeedback'; Feedback='RelatedAnnouncement'
+        }
+        foreach ($route in ($routes.Keys | Sort-Object)) {
+            $phase = "MD3 navigation $route"
+            Select-ReadingControl @("Nav$route") "Nav$route" $false
+            Confirm-ReadingState $routes[$route] '.'
+            Write-Output "::notice::Verified $route in the signed-out UI"
+        }
+    }
 } elseif ($Scenario -in 'Cached','Offline') {
     $phase = 'Character wiki'
     Select-ReadingControl @('Character WIKI','角色资料','角色資料') '' $false

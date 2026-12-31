@@ -154,7 +154,9 @@
             VerticalAlignment="Center"
             Spacing="8"
             Visibility="{x:Bind DataContext.HasLaunchScheme, Converter={StaticResource BoolToVisibilityRevertConverter}, Mode=OneWay}">
-            <FontIcon FontSize="48" Glyph="{StaticResource FontIconContentGame}"/>
+            <Border HorizontalAlignment="Center" Background="{ThemeResource Md3Container}" CornerRadius="24" Padding="20,12">
+                <FontIcon FontSize="32" Foreground="{ThemeResource Md3OnContainer}" Glyph="{StaticResource FontIconContentGame}"/>
+            </Border>
             <TextBlock
                 HorizontalAlignment="Center"
                 Style="{StaticResource SubtitleTextBlockStyle}"

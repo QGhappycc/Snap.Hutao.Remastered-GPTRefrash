@@ -1,6 +1,6 @@
 # Capture only the signed-out app window in an isolated hosted test profile.
 using namespace System.Windows.Automation
-param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss,[switch]$Community,[switch]$Teams,[switch]$Theater,[switch]$Wishes)
+param([Parameter(Mandatory)][int]$ApplicationId,[Parameter(Mandatory)][string]$Version,[switch]$Abyss,[switch]$Community,[switch]$Teams,[switch]$Theater,[switch]$Wishes,[string]$WallpaperTest)
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
 $proc = Get-Process -Id $ApplicationId
@@ -114,6 +114,14 @@ if ($Wishes) {
     Save-AppWindow 'Wishes'
     return
 }
+if ($WallpaperTest) {
+    if ($WallpaperTest -eq 'Dark') {
+        $null = [HomeWindowPreview]::SetWindowPos($handle,[IntPtr]::Zero,0,0,1040,820,20)
+        Start-Sleep 3
+    }
+    Save-AppWindow $WallpaperTest
+    return
+}
 Save-AppWindow 'zh-CN'
 
 function Find-InHome([string]$Id) {
@@ -138,7 +146,7 @@ while ($ancestor -and $ancestor.Current.ProcessId -eq $ApplicationId) {
     }
     $ancestor = [TreeWalker]::ControlViewWalker.GetParent($ancestor)
 }
-foreach ($section in 'GameNews','Miliastra') {
+foreach ($section in 'GameNews','Miliastra','Events') {
     Confirm-Window
     $tab = Find-InHome "Home${section}Tab"
     if (!$tab -or $tab.Current.ProcessId -ne $ApplicationId) { throw "Missing $section tab" }
@@ -147,5 +155,5 @@ foreach ($section in 'GameNews','Miliastra') {
     elseif ($tab.TryGetCurrentPattern([InvokePattern]::Pattern, [ref]$selection)) { $selection.Invoke() }
     else { throw "Cannot select $section" }
     Start-Sleep 4
-    Save-AppWindow $section
+    if ($section -ne 'Events') { Save-AppWindow $section }
 }
