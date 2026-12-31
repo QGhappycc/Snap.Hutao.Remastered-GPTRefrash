@@ -6358,4 +6358,5 @@ Peluncuran biasa tidak dibatasi oleh dukungan versi Island; kompatibilitas akan 
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe menggabungkan kedua banner karakter. Tanggal banner memakai UTC+8 dan waktu pembaruan memakai waktu setempat. Rincian item memakai sampel terpisah.</value>
   </data>
+  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
 </root>

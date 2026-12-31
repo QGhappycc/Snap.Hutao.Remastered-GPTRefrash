@@ -16,7 +16,7 @@ Include the exact tag, affected file, Windows version and a short description of
 | --- | --- |
 | Upstream 1.18.0 and later | Covered by the inherited support policy |
 | Upstream releases before 1.18.0 | Outside that policy |
-| GPTRefrash `0.2.x.YYMMDD` | Independent version series. Review the [release notes](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases) for the exact build you use. |
+| GPTRefrash | Review the [release notes](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases) for the exact build you use. |
 
 Portable executables are unsigned. A matching checksum verifies that you obtained the file identified in the release. Check the repository and file origin before approving a Windows administrator request.
 
@@ -36,6 +36,6 @@ Portable executables are unsigned. A matching checksum verifies that you obtaine
 | --- | --- |
 | 上游 1.18.0 及后续版本 | 在原支持范围内 |
 | 早于 1.18.0 的上游版本 | 不在原支持范围内 |
-| GPTRefrash `0.2.x.年月日` | 采用独立编号，请查阅所用版本的[发布说明](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases)。 |
+| GPTRefrash | 请查阅所用版本的[发布说明](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases)。 |
 
 便携版可执行文件未签名。校验值一致说明文件与发布清单记录相符。允许 Windows 管理员授权之前，还需核实仓库与文件来源。

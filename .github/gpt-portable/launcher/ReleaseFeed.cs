@@ -83,6 +83,10 @@ internal static class ReleaseFeed
         var match = Regex.Match(page.AbsolutePath,
             @"^/[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+/releases/(?:latest|tag/([vV]?([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)))/?$");
         tag = match.Groups[1].Value;
-        return match.Success && (tag.Length == 0 || Version.TryParse(match.Groups[2].Value, out version));
+        return match.Success && (tag.Length == 0 ||
+            (Regex.IsMatch(tag, @"^v0\.2\.[0-9]+\.[0-9]{6}$") &&
+             DateOnly.TryParseExact(tag[^6..], "yyMMdd", System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None, out _) &&
+             Version.TryParse(match.Groups[2].Value, out version)));
     }
 }

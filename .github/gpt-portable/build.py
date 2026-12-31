@@ -1,39 +1,21 @@
-import base64, hashlib, json, os, pathlib, shutil, subprocess, sys, time, urllib.request, zipfile
+import hashlib, json, os, shutil, subprocess, sys, zipfile
 from pathlib import Path
 from portable_tools import current_script, prepare_launcher
 repo = 'QGhappycc/Snap.Hutao.Remastered-GPTRefrash'
 tag = 'v0.2.13.261228'
-api = 'repos/' + repo + '/releases/501757617'
 cmd = 'Update-Portable.cmd'
 exe = 'Snap.Hutao.Portable.exe'
 def sha(p):
     with open(p,'rb') as f:
         return hashlib.file_digest(f,'sha256').hexdigest()
 
-def draft():
-    obj=json.loads(subprocess.check_output(['gh','api',api]))
-    assert obj['draft'] and obj['tag_name']==tag and obj['target_commitish']=='cfe96147db114cb8df962dd9e3aaaaa545bbbdfa'
-    return obj
-
-def announce(body):
-    subprocess.run(['gh','api',api,'--silent','-X','PATCH','--input','-'],input=json.dumps({'body':body,'tag_name':tag,'draft':True}).encode(),check=True)
-
-def receive():
-    assert not draft()['assets']
-    subprocess.run(['openssl','req','-new','-newkey','rsa:3072','-nodes','-x509','-days','1','-subj','/CN=Release-'+os.environ['GITHUB_RUN_ID'],'-keyout','key.pem','-out','cert.pem'],check=True,stderr=subprocess.DEVNULL)
-    announce(Path('cert.pem').read_text())
-    for _ in range(80):
-        time.sleep(6)
-        body=draft()['body']
-        if body.startswith('CMS:'):
-            plain=subprocess.check_output(['openssl','cms','-decrypt','-binary','-inform','DER','-recip','cert.pem','-inkey','key.pem'],input=base64.b64decode(body[4:]))
-            Path('key.pem').unlink()
-            Path('input.json').write_bytes(plain)
-            announce('正在核验发布文件。')
-            return
-    raise TimeoutError('Waiting for release files')
-
 version = '0.2.13.261228'
+# Original: 0.2.x.YYMMDD. MD3: 2.0.2xx.YYMMDD. Only the original may own Latest.
+import datetime, re
+channel = 'original'
+rule = {'original': r'0\.2\.[0-9]+', 'md3': r'2\.0\.2[0-9]{2}'}[channel]
+assert re.fullmatch(rule + r'\.[0-9]{6}', version) and tag == 'v'+version
+datetime.datetime.strptime(version[-6:], '%y%m%d')
 prev = '0.1.3.261225'
 base = 'Snap.Hutao.Remastered-{}-Portable-{}-win-x64.zip'
 source = Path(os.environ.get('RUNNER_TEMP', '.')) / 'gpt-src'
@@ -86,39 +68,25 @@ def apply_startup(app):
     print('::notice::Prepared shared elevation preference and portable profile recovery with the standard Windows consent flow')
 
 def prepare():
-    # The snapshot is consumed only on the ephemeral runner, outside the public checkout.
-    ticket = Path('input.json')
-    url = json.loads(ticket.read_bytes())['url']
-    ticket.unlink()
-    assert url.startswith('https://codeload.github.com/') and '89b2d3ce6f22aa0e49a3cf3824c8ec9941267091' in url
-    # A slow streaming response can keep every socket read under its timeout.
-    # Bound the overall transfer as well. Never put the signed URL into a log.
-    started = time.monotonic()
-    for attempt in range(2):
-        try:
-            with urllib.request.urlopen(url, timeout=60) as src, open('source.zip','wb') as f:
-                progress = time.monotonic()
-                while block := src.read1(1024 * 1024):
-                    f.write(block)
-                    now = time.monotonic()
-                    if f.tell() > 179085880 or now - started > 720:
-                        raise TimeoutError()
-                    if now - progress > 30:
-                        print(f'::notice::Receiving source snapshot ({100*f.tell()//179085880}%)', flush=True)
-                        progress = now
-            if sha('source.zip') != 'd12aabe55a8bb9cee8c21f162ecb0a644e4e28e47e6051d67c830df9d5129e9c':
-                raise ValueError('Source digest mismatch')
-            break
-        except Exception:
-            Path('source.zip').unlink(missing_ok=True)
-            if attempt or time.monotonic() - started > 180:
-                raise RuntimeError('Snapshot transfer or integrity check failed') from None
-            print('::notice::Retrying interrupted snapshot transfer', flush=True)
+    commit = '89b2d3ce6f22aa0e49a3cf3824c8ec9941267091'
+    url = 'https://codeload.github.com/QGhappycc/Snap.Hutao.AGY/zip/' + commit
+    digest = '1f71fce5b485c439dedcfc7b1795ca645c9fc67286b58e9c4926639ee10182cd'
+    archive = Path('source.zip')
+    if not archive.exists():
+        subprocess.run(['curl.exe','-fsSL','--retry','2','--max-time','480',url,'-o',str(archive)],check=True)
+    if sha(archive) != digest:
+        raise ValueError('Unexpected portable source snapshot')
     with zipfile.ZipFile('source.zip') as z:
         assert z.comment == b'89b2d3ce6f22aa0e49a3cf3824c8ec9941267091'
-        temp = source.parent / 'snapshot'
-        z.extractall(temp)
-        (temp / z.namelist()[0]).rename(source)
+        prefix = 'Snap.Hutao.AGY-' + commit + '/'
+        source.mkdir()
+        for member in z.infolist():
+            if not member.filename.startswith(prefix):
+                raise ValueError('Unexpected archive root')
+            if member.is_dir():
+                continue
+            member.filename = member.filename[len(prefix):]
+            z.extract(member, source)
     Path('source.zip').unlink()
     app = source / 'src/Snap.Hutao.Remastered/Snap.Hutao.Remastered'
     launcher = source / '.github/portable'
@@ -155,6 +123,11 @@ def prepare():
     independent_fps.apply(app)
     import public_services
     public_services.apply(app)
+    for path in (public/'Resource/Localization').glob('SH.*resx'):
+        dest = app/'Resource/Localization'/path.name
+        entry = next(line for line in path.read_text(encoding='utf-8').splitlines() if '<data name="EditionBanner"' in line)
+        replace(dest,b'</root>',(entry+'\n</root>').encode())
+
 
 def run(*args, log='build.log'):
     # Keep private compiler diagnostics off public workflow logs.
@@ -172,6 +145,9 @@ def run(*args, log='build.log'):
             if location.groups() not in errors_seen and len(errors_seen) < 8:
                 errors_seen.add(location.groups())
                 print(f'::error::{location[4]} in {location[1]} at {location[2]},{location[3]}')
+        diagnostics = [line for line in errors.splitlines() if ' error ' in line.lower()]
+        for line in diagnostics[:25]:
+            print(line[:450])
         raise RuntimeError(log)
 
 def tests():
@@ -290,17 +266,23 @@ def pack():
     (output/'SHA256SUMS.txt').write_bytes(sums.encode())
 
 def upload():
-    assert not draft()['assets']
+    # Never replace a tag or attach files to a previously published release.
+    api = 'repos/' + repo + '/releases'
     files = list(output.iterdir())
-    assert len(files)==4
+    assert len(files) == 4 and tag == 'v' + version
+    payload = dict(tag_name=tag, target_commitish=os.environ['GITHUB_SHA'],
+                   name=os.environ['DISPLAY_TITLE'] + ' ' + tag, draft=True, make_latest='false')
+    draft = json.loads(subprocess.check_output(['gh','api',api,'--input','-'],input=json.dumps(payload).encode()))
+    assert draft['draft'] and draft['tag_name']==tag and not draft['assets']
     subprocess.run(['gh','release','upload',tag,'-R',repo,*map(str,files)],check=True)
-    assert {a['name']:a['digest'] for a in draft()['assets']}=={p.name:'sha256:'+sha(p) for p in files}
+    check = json.loads(subprocess.check_output(['gh','api',api+'/'+str(draft['id'])]))
+    assert check['draft'] and check['target_commitish']==payload['target_commitish']
+    assert {a['name']:a['digest'] for a in check['assets']}=={p.name:'sha256:'+sha(p) for p in files}
 
 if __name__ == '__main__':
     try:
-        {fn.__name__:fn for fn in (receive,prepare,tests,tools,native,validate,launcher_files,pack,upload)}[sys.argv[1]]()
+        {fn.__name__:fn for fn in (prepare,tests,tools,native,validate,launcher_files,pack,upload)}[sys.argv[1]]()
     except Exception as error:
         import traceback
         print('::error::',sys.argv[1],type(error).__name__,[x.lineno for x in traceback.extract_tb(error.__traceback__) if x.filename.endswith('build.py')])
         sys.exit(1)
-

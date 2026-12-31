@@ -233,6 +233,7 @@ function Get-LatestReleaseInfo {
         $source = 'redirect'
     }
 
+    if ($target.Tag -cnotmatch '^v0\.2\.[0-9]+\.[0-9]{6}$') { throw '此版本不属于原版更新通道。' }
     $verStr = $target.Version
     $baseUrl = "https://github.com/$($target.Repo)/releases"
     $candidates = @(
@@ -710,6 +711,7 @@ try {
     }
 
     $currentVerStr = Get-LocalVersionString $baseDir
+    if ($currentVerStr -match '^2\.0\.2[0-9]{2}\.') { throw '请使用 MD3 安装目录中的更新器。' }
     $currentVer = [Version]$currentVerStr
     Write-Host "当前本地版本: $currentVerStr"
 

@@ -37,6 +37,11 @@ function Test-Api {
     }
     function Invoke-RestMethod { return $answer }
     Assert-Release (Get-LatestReleaseInfo) 'api' $newName $suffix
+    $answer.tag_name = 'v2.0.200.261231'
+    $answer.html_url = "https://github.com/$newName/releases/tag/v2.0.200.261231"
+    Assert-Stops { Get-LatestReleaseInfo }
+    $answer.tag_name = $suffix
+    $answer.html_url = "https://github.com/$newName/releases/tag/$suffix"
     $answer.draft = $true
     Assert-Stops { Get-LatestReleaseInfo }
     $answer.draft = $false
@@ -63,6 +68,9 @@ function Test-Redirect {
         return @{Content='<html><head><meta name="octolytics-dimension-repository_id" content="' + $identity + '" /></head></html>'}
     }
     Assert-Release (Get-LatestReleaseInfo) 'redirect' 'Moved/Renamed' 'v0.2.13.261228'
+    $locations[$first] = 'tag/v2.0.200.261231'
+    Assert-Stops { Get-LatestReleaseInfo }
+    $locations[$first] = 'tag/v0.2.13.261228'
     $identity = '12345'
     Assert-Stops { Resolve-ReleaseRedirect }
     $identity = '1508607949'

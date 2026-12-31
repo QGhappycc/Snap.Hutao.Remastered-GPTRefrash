@@ -6436,4 +6436,5 @@ Ordinary launch does not require Island support. Compatibility is checked separa
   <data name="ViewStatsTallyHint" xml:space="preserve">
     <value>Paimon.moe groups both character banners. Dates use UTC+8. Update times are local. Item counts below come from a separate sample.</value>
   </data>
+  <data name="EditionBanner" xml:space="preserve"><value>Try Hutao GPT MD3 in a separate folder. Open Releases to download the full edition.</value></data>
 </root>

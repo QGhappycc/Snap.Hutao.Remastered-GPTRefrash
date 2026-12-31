@@ -78,7 +78,6 @@ The standalone tool uses [genshin-fps-unlock v3.6.1](https://github.com/34736384
 - The launcher and updater use [GPTRefrash Releases](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases). Current packages require a valid SHA-256 match. From a PowerShell window in the portable folder, `.\Update-Portable.cmd -CheckOnly` checks the version without installing. From 0.2.6 onward, `.\Update-Portable.cmd -SyncLocalOnly` retries recovery from trusted local installations without downloading anything.
 - The full package includes a 7.3 snapshot of images and metadata. Check **Settings → Storage → Static and offline resources** to manage these files. Sign-in, gameplay and live account information still require internet access.
 - `main` preserves the application source archived on **23 December 2026**. You can fork it for development. Portable changes live on `release/` branches. GitHub’s source archives omit the private archive used for some builds.
-- GPTRefrash uses **`0.2.x.YYMMDD`**. The tag `v0.2.13.261228` identifies revision 13 dated 28 December 2026. [Read the changelog](../CHANGELOG.md) for downloads, migration notes and Windows test results for each build.
 
 ### Troubleshooting
 
@@ -180,7 +179,6 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 - 启动器和更新脚本均从 [GPTRefrash 发布页](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases) 获取更新，当前版本要求下载包通过 SHA-256 校验。在便携目录打开 PowerShell，运行 `.\Update-Portable.cmd -CheckOnly` 可仅检查版本。从 0.2.6 起，运行 `.\Update-Portable.cmd -SyncLocalOnly` 可离线重试同步本机已有的可信组件。
 - 完整包内置 7.3 的图片和元数据快照，可在「设置 → 存储空间 → 静态与离线资源」中管理。登录、游戏和实时账号信息仍需联网。
 - `main` 保留 **2026 年 12 月 23 日**归档的程序源码，欢迎 Fork。便携版改动在 `release/` 分支维护。部分构建使用私有归档，GitHub 的源码压缩包不含这部分完整源码。
-- GPTRefrash 沿用 **`0.2.x.年月日`** 编号，日期为六位数字。例如 `v0.2.13.261228` 的修订号是 13，日期是 2026 年 12 月 28 日。各版本的下载入口、迁移说明和 Windows 验证记录见[更新记录](../CHANGELOG.md#简体中文)。
 
 ### 常见问题排查
 

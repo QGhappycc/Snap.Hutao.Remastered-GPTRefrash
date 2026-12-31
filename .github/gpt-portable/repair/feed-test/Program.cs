@@ -22,6 +22,8 @@ static async Task Check(Version? expected, params HttpResponseMessage[] replies)
 }
 
 await Check(expected, Body(release));
+await Check(null, Body(release.Replace("0.2.13", "2.0.200")));
+await Check(null, Throttled(), Redirect(page.Replace("0.2.13", "2.0.200")));
 await Check(null, Body(release.Replace("github.com", "github.com.example")));
 await Check(null, Body(release.Replace("false", "true")));
 await Check(null, Body(release.Replace("/tag/v0.2.", "/tag/v0.3.")));
