@@ -30,10 +30,21 @@ foreach ($asset in $draft.assets) {
 }
 $primary = if ($channel -eq 'original') { 'true' } else { 'false' }
 if ($PSCmdlet.ShouldProcess("$repo $tag", "Publish with make_latest=$primary")) {
-    $data = @{ draft=$false; prerelease=$false; make_latest=$primary; body=$body } | ConvertTo-Json
+    # Supply the tag explicitly when converting a draft. GitHub may otherwise generate an untagged name.
+    $data = @{
+        tag_name=$tag
+        target_commitish=$Commit
+        name=$draft.name
+        draft=$false
+        prerelease=$false
+        make_latest=$primary
+        body=$body
+    } | ConvertTo-Json
     $published = Invoke-RestMethod "$api/$DraftId" -Method Patch -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($data)) -Headers $Headers
     $latest = Invoke-RestMethod "$api/latest" -Headers $Headers
     $expectedLatest = if ($channel -eq 'original') { $published.id } else { $prior.id }
-    if ($published.draft -or $published.tag_name -cne $tag -or $latest.id -ne $expectedLatest) { throw 'Verify release state before retrying' }
+    if ($published.id -ne $DraftId -or $published.draft -or $published.prerelease -or $published.tag_name -cne $tag -or
+        $published.name -cne $draft.name -or $published.target_commitish -cne $Commit -or $published.assets.Count -ne 4 -or
+        $latest.id -ne $expectedLatest) { throw 'Verify release state before retrying' }
     [pscustomobject]@{ Release=$published.html_url; Latest=$latest.tag_name; Assets=$published.assets.Count }
 }

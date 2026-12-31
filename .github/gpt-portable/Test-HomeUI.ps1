@@ -261,7 +261,7 @@ try {
         if ($recent.Count) { throw 'Expected to use the cache without a successful network refresh' }
         Write-Output '::notice::Offline Home retained an older event schedule and public birthday corrections'
     }
-    if ($Scenario -eq 'Live' -and $Region -eq 'cn_gf01') {
+    if (($Scenario -eq 'Live' -or ($Explore -and $Scenario -eq 'Default')) -and $Region -eq 'cn_gf01') {
         # Some hosted sessions do not expose DirectComposition pixels via PrintWindow.
         # The UI Automation and feed checks above are required on every worker.
         try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $proc.Id -Version $version }

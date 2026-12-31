@@ -71,6 +71,50 @@ jobs:
             ScriptHash = Get-Digest 'release/Update-Portable.cmd'
           }
           ./repair/Test-PublishedUpdaters.ps1 @hashes -DraftDirectory ./release -PreviousOnly
+  published:
+    if: >-
+      github.repository_id == '1508607949' && startsWith(github.event.head_commit.message, 'verify-original:')
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      APP_HASH: 7ecec0aa0447be9d593308791de67aeea21303043e619fbc302714c1c1542975
+      LAUNCHER_HASH: 53b73b166994d97a1f4532ebf52eaeff13403b74483eb3635787c4eb5d504340
+      RESOURCE_HASH: 17ce53f0152141b4e8ec10ef21e4dbbe6e8237301845c3e5226a18b877eccc59
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11'
+      - name: Confirm the recommended release and launcher feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $latest = gh api "repos/$env:GITHUB_REPOSITORY/releases/latest" | ConvertFrom-Json
+          if ($LASTEXITCODE -or $latest.tag_name -cne 'v0.2.14.261231' -or $latest.target_commitish -cne '4bb9d05a972535c542c0d9bb6f40b85a63690df1' -or $latest.assets.Count -ne 4) { throw 'Unexpected original release' }
+          $publishedSource = $latest.target_commitish
+          $built = 'f97bd10805db516600d7d0eed045f5de42aa896c'
+          $diff = gh api "repos/$env:GITHUB_REPOSITORY/compare/$built...$publishedSource" | ConvertFrom-Json
+          if ($LASTEXITCODE -or $diff.status -cne 'ahead' -or $diff.ahead_by -ne 1 -or $diff.behind_by -ne 0 -or
+              $diff.files.Count -ne 2 -or (Compare-Object @('README.md','docs/PORTABLE.md') $diff.files.filename)) { throw 'Expected only documentation after the verified package build' }
+          ./repair/Test-Repository.ps1 -Path ./Update-Portable.cmd
+          dotnet run -c Release --project repair/feed-test -- --live
+      - name: Install the public Full package with its own updater
+        shell: powershell
+        run: ./Test-Live.ps1 -Mode Full -AppHash $env:APP_HASH -LauncherHash $env:LAUNCHER_HASH -ResourceHash $env:RESOURCE_HASH
+      - name: Verify the published original Home and notice
+        shell: powershell
+        run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Full" -Scenario Default -Explore
+      - name: Confirm the original launcher skips an unnecessary update
+        shell: powershell
+        run: ./repair/Test-Launcher.ps1 -Version '0.2.14.261231' -Path "$env:RUNNER_TEMP/Hutao Full"
+      - name: Exercise the unmodified 0.2.13 updater and preserve the profile
+        shell: powershell
+        run: ./Test-Live.ps1 -Mode Update -AppHash $env:APP_HASH -LauncherHash $env:LAUNCHER_HASH -ResourceHash $env:RESOURCE_HASH
+      - name: Read original release notes in the upgraded app
+        shell: powershell
+        run: ./Test-ReleaseWindow.ps1 -Mode Update
       - name: Save isolated signed-out preview
         if: always()
         uses: actions/upload-artifact@v6
