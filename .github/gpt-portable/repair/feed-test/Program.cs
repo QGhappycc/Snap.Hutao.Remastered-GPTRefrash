@@ -46,7 +46,7 @@ if (args.Contains("--live"))
 {
     var current = ReleaseFeed.LatestVersion();
     Console.WriteLine($"::notice::Launcher sees {current}");
-    if (current != new Version(0, 2, 13, 261228)) throw new Exception("Unexpected live version");
+    if (current != new Version(0, 2, 14, 261231)) throw new Exception("Unexpected live version");
 }
 
 sealed class Fixture(Queue<HttpResponseMessage> replies) : HttpMessageHandler
