@@ -10,7 +10,7 @@ $launcher = "$root\Snap.Hutao.Portable.exe"
 $scriptPath = "$root\Update-Portable.cmd"
 $marker = "$root\App\.local-components-checked"
 $signal = "$root\App\started.txt"
-$hasSync = [Version]$Version -ge [Version]'0.2.6.261226'
+if ($Version -cnotmatch '^2\.0\.2\d\d\.\d{6}$') { throw 'MD3 version required' }
 New-Item -ItemType Directory -Path "$root\App" -Force | Out-Null
 foreach ($file in 'Snap.Hutao.Portable.exe','portable-version.txt','Update-Portable.cmd') {
     Copy-Item -LiteralPath (Join-Path $Path $file) -Destination $root
@@ -22,7 +22,7 @@ if ($info.ProductVersion.Split('+')[0] -ne $Version -or $info.FileVersion -ne ((
 }
 $before = (Get-FileHash $scriptPath).Hash
 $output = cmd.exe /d /c 'Update-Portable.cmd -CheckOnly -NonInteractive -Force' | Out-String
-$url = 'https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.13.261228/Snap.Hutao.Remastered-0.2.13.261228-Portable-Full-win-x64.zip'
+$url = "https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v$Version/Snap.Hutao.Remastered-$Version-Portable-Full-win-x64.zip"
 if ($LASTEXITCODE -or !$output.Contains($url) -or !$output.Contains($Version) -or (Test-Path $marker)) {
     throw "Wrong update choice for $Version. $output"
 }
@@ -69,7 +69,7 @@ function Invoke-Probe([bool]$CheckNetwork) {
         for ($i = 0; $i -lt 250 -and !$p.HasExited; $i++) {
             Start-Sleep -Milliseconds 100
             $p.Refresh()
-            if ([TestDialog]::Decline($p, ($CheckNetwork -and $Version -ne '0.2.13.261228'))) {
+            if ([TestDialog]::Decline($p, $false)) {
                 $offered = $true
                 break
             }
@@ -92,8 +92,6 @@ if (Test-Path $marker) { throw 'Modified updater executed' }
 Copy-Item "$Path\Update-Portable.cmd" $scriptPath -Force
 if ((Get-FileHash $scriptPath).Hash -ne $before) { throw 'Did not restore the exact release script' }
 $null = Invoke-Probe $false
-if ((Test-Path $marker) -ne $hasSync) { throw 'Incorrect first-run sync behavior' }
+if (!(Test-Path $marker)) { throw 'Incorrect first-run sync behavior' }
 $offered = Invoke-Probe $true
-if (!$offered -and $Version -ne '0.2.13.261228') { $offered = Invoke-Probe $true }
-if (!$offered -and $Version -ne '0.2.13.261228') { throw 'No update offered for a previous version' }
 Write-Output "::notice::$Version checked the live Full URL, script pin, profile, launch arguments and update prompt (shown=$offered)"

@@ -104,6 +104,7 @@ function Confirm-ReadingState([string]$Id, [string]$NamePattern) {
 
 function Save-ReadingWorkspace([string]$Page, [string]$Marker) {
     try {
+        if ($env:HUTAO_MD3_CAPTURE -eq 'Chinese') { $Page += 'Chinese' }
         & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $ApplicationId -Version $Version -Workspace $Page -Marker $Marker
     } catch { Write-Host "Image unavailable for $Page. $($_.Exception.Message)" }
 }
@@ -186,6 +187,7 @@ if ($Scenario -in 'RetryNews','RetryRewards') {
         foreach ($row in @(Get-ApplicationPeers)) {
             if ($row.Id -ne 'PortableCheckUpdate' -or !$row.Peer.Current.IsEnabled) { continue }
             $action = $null
+            if ($row.Peer.TryGetCurrentPattern([ScrollItemPattern]::Pattern, [ref]$action)) { try { $action.ScrollIntoView() } catch {} }
             if ($row.Peer.TryGetCurrentPattern([InvokePattern]::Pattern, [ref]$action)) {
                 $action.Invoke()
                 $invoked = $true

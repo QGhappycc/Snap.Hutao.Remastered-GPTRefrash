@@ -50,7 +50,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DISPLAY_TITLE: Hutao GPT MD3重构版
-          REPLACE_BUILD: "505121272:d9ec9f15e4cf9f278376850c2fddbfbad9250eea"
         run: python build.py upload
       - name: Verify signed-out Home and navigation
         shell: powershell
@@ -101,7 +100,7 @@ jobs:
           $commit = $release.target_commitish
           if ($commit -notmatch '^[a-f0-9]{40}$') { throw 'Expected exact build source' }
           $compare = gh api "repos/$env:GITHUB_REPOSITORY/compare/$commit...$parent" | ConvertFrom-Json
-          if ($compare.status -ne 'ahead' -or ($compare.files.filename | Where-Object { $_ -notmatch '^\.github/(workflows/md3\.yml|gpt-portable/(Test-[^/]+|Save-HomePreview)\.ps1)$' })) { throw 'Expected only verification edits' }
+          if ($compare.status -ne 'ahead' -or ($compare.files.filename | Where-Object { $_ -notmatch '^\.github/(workflows/md3\.yml|gpt-portable/(Test-[^/]+|Save-HomePreview|repair/Test-Launcher)\.ps1)$' })) { throw 'Expected only verification edits' }
           $files = Join-Path $env:RUNNER_TEMP 'Verified'
           gh release download $tag -R $env:GITHUB_REPOSITORY -D $files
           if ($LASTEXITCODE) { throw 'Release download failed' }
@@ -131,8 +130,27 @@ jobs:
           $lightExit = $LASTEXITCODE
           ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -WallpaperTest Bing
           $bingExit = $LASTEXITCODE
-          ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -WallpaperTest Official
+          $env:HUTAO_MD3_TOUR = '0'
+          $env:HUTAO_MD3_CAPTURE = 'Chinese'
+          ./Test-HomeUI.ps1 -InstallRoot $root -Scenario Default -Explore -WallpaperTest Official
           if ($LASTEXITCODE -or $bingExit -or $lightExit -or $darkExit) { throw 'Appearance or navigation check failed' }
+      - uses: actions/setup-dotnet@v6
+        if: env.HUTAO_MD3_PUBLIC == '1'
+        with:
+          dotnet-version: '11'
+      - name: Check the live MD3 feed and packaged launcher
+        if: env.HUTAO_MD3_PUBLIC == '1'
+        shell: powershell
+        run: |
+          dotnet run -c Release --project repair/feed-test -- --live
+          if ($LASTEXITCODE) { throw 'Unexpected MD3 feed' }
+          $root = Join-Path $env:RUNNER_TEMP 'Review'
+          $version = (Get-Content "$root/portable-version.txt" -Raw).Trim()
+          ./repair/Test-Launcher.ps1 -Version $version -Path $root
+      - name: Reapply the public MD3 update to the signed-out installation
+        if: env.HUTAO_MD3_PUBLIC == '1'
+        shell: powershell
+        run: ./Test-Md3Live.ps1
       - name: Save isolated theme previews
         if: always()
         uses: actions/upload-artifact@v6
