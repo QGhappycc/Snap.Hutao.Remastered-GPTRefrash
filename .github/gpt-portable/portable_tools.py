@@ -27,8 +27,8 @@ def prepare_launcher(folder, version, script):
     shutil.copyfile(icon.parents[1] / 'Service/Calendar/Md3Feed.cs', folder / 'Md3Feed.cs')
     shutil.copyfile(icon, folder / 'Logo.ico')
     project = (here / 'launcher' / 'Portable.csproj').read_text(encoding='utf-8')
-    project = project.replace('<Version>2.0.200</Version>', f'<Version>{short}</Version>')
-    project = project.replace('<InformationalVersion>2.0.200.261231</', f'<InformationalVersion>{product}</')
+    project = project.replace('<Version>2.0.201</Version>', f'<Version>{short}</Version>')
+    project = project.replace('<InformationalVersion>2.0.201.270101</', f'<InformationalVersion>{product}</')
     if f'<Version>{short}</Version>' not in project or f'<InformationalVersion>{product}</' not in project:
         raise ValueError('Launcher project version template changed')
     (folder / 'Portable.csproj').write_text(project, encoding='utf-8')

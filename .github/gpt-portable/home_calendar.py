@@ -7,6 +7,8 @@ from fps_settings import edit
 
 PUBLIC = Path(__file__).resolve().parents[2] / 'src/Snap.Hutao.Remastered/Snap.Hutao.Remastered'
 FILES = (
+    'Service/Announcement/HomeNoticeClient.cs', 'Service/Announcement/HomeNoticeFeed.cs',
+    'UI/Xaml/View/Page/AnnouncementPage.Notices.cs',
     'Service/Calendar/PublicFeedClient.cs', 'Service/Calendar/PublicCalendarData.cs',
     'Service/Calendar/PublicFeedClient.Home.cs', 'Service/Calendar/PublicGameData.cs',
     'Service/Calendar/PublicFeedClient.Wiki.cs', 'Service/Calendar/PublicWikiData.cs',
@@ -39,7 +41,7 @@ def verify(app):
     for name in FORBIDDEN:
         assert name not in home, name
     for name in ('HomeGamePathPrompt', 'HomeDashboard', 'HomeActivityCalendar', 'HomeBirthdayCalendar', 'HomeBirthdayName',
-                 'HomeGreeting', 'HomeEventsTab', 'HomeGameNewsTab', 'HomeMiliastraTab', 'GameAnnouncementCard',
+                 'EditionBanner', 'HomeNoticeLink', 'DismissHomeNotice', 'WatchHomeNoticesAsync', 'HomeGreeting', 'HomeEventsTab', 'HomeGameNewsTab', 'HomeMiliastraTab', 'GameAnnouncementCard',
                  'HomeSignInSummary', 'HomeSignInGuest', 'HomeSignInStatus', 'GetRewardPreviewAsync',
                  'WikiAvatarPairings', 'WikiWeaponPairings', 'wiki.biligame.com/ys/api.php', 'GetNoticesAsync',
                  'GetScheduleAsync', 'GetBirthdaysAsync', 'HomeAnnouncementActPreviewEnabled',
@@ -94,16 +96,18 @@ def apply(app):
 
     tests = app.with_name(app.name + '.Test')
     public_tests = PUBLIC.with_name(PUBLIC.name + '.Test')
-    for name in ('RuntimeBehavior/PublicCalendarTest.cs', 'RuntimeBehavior/PublicGameFeedTest.cs'):
+    for name in ('RuntimeBehavior/PublicCalendarTest.cs', 'RuntimeBehavior/PublicGameFeedTest.cs', 'RuntimeBehavior/HomeNoticeTest.cs'):
         shutil.copyfile(public_tests / name, tests / name)
     project = tests.name + '.csproj'
     lines = (public_tests / project).read_text(encoding='utf-8').splitlines()
     calendar = [line for line in lines if 'Link="Production/Calendar/' in line]
     assert len(calendar) == 6
+    notices = [line for line in lines if 'Link="Production/Notices/' in line]
+    assert len(notices) == 2
     anchor = next(line for line in lines if 'Production/StartupPipeName.cs' in line)
-    edit(tests / project, [(anchor, '\n'.join(calendar + [anchor]))])
+    edit(tests / project, [(anchor, '\n'.join(calendar + notices + [anchor]))])
     verify(app)
-    print('::notice::Verified welcome, dashboard, official game tabs, signed-out check-in and optional wiki guides. Temporary tool notices remain disabled.')
+    print('::notice::Verified welcome, dashboard, official game tabs, signed-out check-in and optional wiki guides. Independent Home notices enabled.')
 
 
 if __name__ == '__main__':

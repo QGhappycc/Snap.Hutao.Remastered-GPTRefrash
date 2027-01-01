@@ -13,7 +13,7 @@ trap { Write-Output "::error::Home $Origin $Scenario line $($_.InvocationInfo.Sc
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
 $InstallRoot = (Resolve-Path -LiteralPath $InstallRoot).Path
 if (!$InstallRoot.StartsWith("$env:RUNNER_TEMP\", [StringComparison]::OrdinalIgnoreCase)) { throw 'Outside disposable work area' }
-$version = '2.0.200.261231'
+$version = '2.0.201.270101'
 if ((Get-Content "$InstallRoot\portable-version.txt" -Raw).Trim() -ne $version) { throw 'Unexpected portable version' }
 $exe = "$InstallRoot\App\Snap.Hutao.Remastered.exe"
 if ((Get-Item $exe).VersionInfo.ProductVersion -ne $version) { throw 'Unexpected executable version' }
@@ -331,6 +331,10 @@ try {
         catch { Write-Output "::notice::No separate Home image. $($_.Exception.Message)" }
         if ($proc.HasExited -or !$proc.Responding) { throw 'Home became unavailable after layout' }
     }
+    if ($Scenario -eq 'Default' -and !$upgraded) {
+        powershell.exe -NonInteractive -NoProfile -File "$PSScriptRoot\Test-HomeNotice.ps1" -ApplicationId $proc.Id -Profile $profile -Version $version -Edition md3 -Dismiss
+        if ($LASTEXITCODE) { throw 'In-app Home notice test failed' }
+    }
     if ($Explore -or $Scenario -eq 'Live') {
         if ($upgraded -or $Scenario -notin 'Default','Offline','Cached','Live') { throw 'Unexpected exploration scenario' }
         powershell.exe -NonInteractive -NoProfile -File "$PSScriptRoot\Test-ReadingUI.ps1" -ApplicationId $proc.Id -Version $version -Scenario $Scenario -Region $Region
@@ -354,7 +358,7 @@ try {
             throw 'Upgraded Home did not use the existing profile or lost administrator preference'
         }
     }
-    Write-Output "::notice::Home $Origin $Scenario verified on $version with a welcome and no tool notices. $lastScreen"
+    Write-Output "::notice::Home $Origin $Scenario verified on $version with a welcome and no legacy tool notices. $lastScreen"
 } finally {
     if ($proc -and !$proc.HasExited) {
         $null = $proc.CloseMainWindow()

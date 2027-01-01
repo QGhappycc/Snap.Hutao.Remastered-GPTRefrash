@@ -59,7 +59,7 @@ public sealed partial class FeedbackViewModel : Abstraction.ViewModel
     {
         // Localized headings plus common Chinese and English terms. The search
         // text stays on the PC, and links are fixed to this release's guide.
-        const string guide = "https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v2.0.200.261231/docs/SERVICES.md#";
+        const string guide = "https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v2.0.201.270101/docs/SERVICES.md#";
         (string Title, string Anchor, string Keywords)[] pages =
         [
             (SH.ViewAnnouncementHeader, "home", "home notices announcements calendar 主页 公告 日历"),

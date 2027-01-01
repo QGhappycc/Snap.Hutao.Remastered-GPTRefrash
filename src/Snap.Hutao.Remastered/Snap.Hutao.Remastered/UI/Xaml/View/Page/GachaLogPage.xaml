@@ -47,7 +47,7 @@
             <StackPanel MaxWidth="420" Spacing="8">
                 <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewStatsLegacyTitle}"/>
                 <TextBlock Text="{shuxm:ResourceString Name=ViewStatsLegacyBody}" TextWrapping="Wrap"/>
-                <HyperlinkButton Content="{shuxm:ResourceString Name=ViewStatsServiceGuide}" NavigateUri="https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v2.0.200.261231/docs/SERVICES.md#wishes"/>
+                <HyperlinkButton Content="{shuxm:ResourceString Name=ViewStatsServiceGuide}" NavigateUri="https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v2.0.201.270101/docs/SERVICES.md#wishes"/>
             </StackPanel>
         </Flyout>
 

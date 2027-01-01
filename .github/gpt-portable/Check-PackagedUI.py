@@ -27,7 +27,7 @@ def verify(pri):
                    *(f"Md3{page}Dock" for page in DOCKS), *(f"Md3{page}Panes" for page in PANES), *(f"Md3{page}Header" for page in ROUTES)]:
         assert marker.encode("utf-16le") in pri, f"Missing MD3 control {marker}"
     print("::notice::Verified compiled MD3 Home, route strip in every workspace and launch action")
-    for marker in ("HomeGamePathPrompt", "HomeActivityCalendar", "HomeDashboard", "HomeBirthdayCalendar", "HomeBirthdayName", "HomeRedeemCodes",
+    for marker in ("EditionBanner", "HomeNoticeLink", "DismissHomeNotice", "HomeGamePathPrompt", "HomeActivityCalendar", "HomeDashboard", "HomeBirthdayCalendar", "HomeBirthdayName", "HomeRedeemCodes",
                    "HomeGreeting", "GameAnnouncementPivot", "GameAnnouncementCard", "HomeEventsTab", "HomeGameNewsTab",
                    "HomeMiliastraTab", "HomeSignInStatus", "HomeSignInSummary", "HomeSignInGuest", "HomeSignInRetry",
                    "WikiAvatarPairings", "WikiWeaponPairings", "ViewPageSettingHomeAnnouncementRegionHeader",

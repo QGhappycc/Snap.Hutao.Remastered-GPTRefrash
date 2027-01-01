@@ -19,6 +19,7 @@ public sealed partial class AnnouncementPage : ScopedPage
     protected override void LoadingOverride()
     {
         InitializeDataContext<AnnouncementViewModel>();
+        WatchHomeNoticesAsync(CancellationToken).SafeForget();
     }
 
     public new AnnouncementViewModel DataContext { get => Unsafe.As<AnnouncementViewModel>(base.DataContext); set => base.DataContext = value; }

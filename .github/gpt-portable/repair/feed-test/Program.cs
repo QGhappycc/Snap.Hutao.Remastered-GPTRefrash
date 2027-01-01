@@ -32,7 +32,7 @@ if (args.Contains("--live"))
     using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
     Version? current = await ReleaseFeed.ResolveAsync(client, timeout.Token);
     Console.WriteLine($"Live MD3 offer: {current}");
-    if (current != new Version(2, 0, 200, 261231)) throw new Exception("Unexpected live MD3 version");
+    if (current != new Version(2, 0, 201, 270101)) throw new Exception("Unexpected live MD3 version");
 }
 
 sealed class Fixture(string feed) : HttpMessageHandler

@@ -1,6 +1,6 @@
 # Online features and troubleshooting · Hutao GPT MD3
 
-[简体中文](#中文说明) · [Download the portable edition](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231) · [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
+[简体中文](#中文说明) · [Download the portable edition](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.201.270101) · [Discussions](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
 
 ### Sources
 
@@ -12,6 +12,7 @@ Open **Spiral Abyss → Public statistics** to see the provider, period, sample 
 | Abyss by floor, Theater, current wish items and equipment pairings | [Kirara Cloud](https://homa.snapgenshin.cn/doc/index.html) at `homa.snapgenshin.cn`. A matching [Hutao Extended](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server) report at `hutao.dakang233.com` can fill in if Kirara cannot supply a usable report. |
 | Public wish totals | [Paimon.moe Wish Tally](https://paimon.moe/wish/tally) at `api.paimon.moe`. The app reads the dates from the [public banner list](https://github.com/MadeBaruna/paimon-moe/blob/main/src/data/banners.js) on GitHub as text, with [jsDelivr](https://cdn.jsdelivr.net/gh/MadeBaruna/paimon-moe@main/src/data/banners.js) as a mirror. It never runs the script. |
 | Game data, images and guides | `static-hutao.dakang233.com` serves game metadata and assets. The [wangdage12 server](https://github.com/wangdage12/Snap.Server) at `htserver.wdg12.work` is a fallback for individual game PNG files. The metadata catalog includes community GitHub mirrors. |
+| Project notices | [GitHub](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/main/announcements/home.json) provides the Home banner. The app sends no account details or cookies. Offline, the last valid notices can appear for up to 24 hours, within their scheduled display times. |
 | Home | miHoYo and HoYoverse supply game news and monthly check-in rewards. Ennead supplies event dates, and Yatta supplements birthdays and names. |
 | Characters and weapons | Local game metadata, [Genshin Impact BWIKI](https://wiki.biligame.com/ys/), community pairings and guide links. |
 | Backgrounds and portraits | Bing and HoYoPlay provide wallpapers. The daily selection rotates through launcher images. Public showcase lookups use Enka directly. |
@@ -72,7 +73,7 @@ Use the account selector to sign in to miHoYo or HoYoLAB and select the correct 
 
 ### Home
 
-Select the server in Home settings. Event, Game and Miliastra Wonderland tabs open official announcements. The Home banner opens the MD3 release notes. The weekly card uses local data first. Ennead follows the Asia schedule, which can differ from your server. Without a selected character, the check-in tile previews rewards only.
+Select the server in Home settings. Event, Game and Miliastra Wonderland tabs open official announcements. The banner above the cards shows project news from GitHub. You can dismiss a notice with ×. This does not affect game announcements or update preferences. The weekly card uses local data first. Ennead follows the Asia schedule, which can differ from your server. Without a selected character, the check-in tile previews rewards only.
 
 ### Launch
 
@@ -128,7 +129,7 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 ## 中文说明
 
-[回到英文说明](#sources) · [下载便携版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231) · [讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
+[回到英文说明](#sources) · [下载便携版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.201.270101) · [讨论区](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/discussions)
 
 ### 数据来源
 
@@ -140,6 +141,7 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 | 深境螺旋分层统计、幻想真境剧诗、当期祈愿物品与装备搭配 | 优先查询[绮良良云](https://homa.snapgenshin.cn/doc/index.html)（`homa.snapgenshin.cn`）。需要备用报告时再查询 [Hutao Extended](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server)（`hutao.dakang233.com`）。 |
 | 祈愿汇总 | [Paimon.moe Wish Tally](https://paimon.moe/wish/tally)（`api.paimon.moe`）。客户端从 GitHub [公开卡池目录](https://github.com/MadeBaruna/paimon-moe/blob/main/src/data/banners.js)中提取日期，可回退到 [jsDelivr](https://cdn.jsdelivr.net/gh/MadeBaruna/paimon-moe@main/src/data/banners.js) 镜像。只按文本读取，不执行脚本。 |
 | 游戏数据、图片与攻略 | `static-hutao.dakang233.com` 提供元数据和静态资源。单张游戏 PNG 可从 [wangdage12 的服务端](https://github.com/wangdage12/Snap.Server) `htserver.wdg12.work` 补取，元数据目录也收录了 GitHub 社区镜像。 |
+| 项目公告 | 首页长条读取 [GitHub](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/main/announcements/home.json) 上的公开公告，不附带账号信息或 Cookie。离线时最多使用 24 小时内的有效缓存，过期公告自动隐藏。 |
 | 首页 | 米哈游和 HoYoverse 提供游戏公告及月度签到奖励，Ennead 提供活动日历，Yatta 补充生日和名称。 |
 | 角色与武器资料 | 本地元数据、[原神 BWIKI](https://wiki.biligame.com/ys/)、社区搭配样本与攻略链接。 |
 | 背景与头像 | 必应和米哈游启动器提供壁纸，每日图片从启动器图片中轮换。查询公开角色展柜时直连 Enka。 |
@@ -200,7 +202,7 @@ Use the [release history](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 ### 首页与签到
 
-在首页设置中选择区服。活动公告、游戏公告和千星奇域使用官方公告。首页长条公告可打开 MD3 版的更新说明。每周卡片优先使用本地数据。Ennead 采用亚洲时区，其他区服请以游戏内时间为准。未选角色时，签到卡片仅预览奖励。
+在首页设置中选择区服。活动公告、游戏公告和千星奇域使用官方公告。卡片上方的长条会显示来自 GitHub 的项目公告。点「×」可关闭当前公告，不影响游戏公告和更新设置。每周卡片优先使用本地数据。Ennead 采用亚洲时区，其他区服请以游戏内时间为准。未选角色时，签到卡片仅预览奖励。
 
 ### 启动游戏
 

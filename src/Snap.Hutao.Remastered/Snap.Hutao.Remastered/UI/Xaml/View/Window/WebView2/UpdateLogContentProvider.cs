@@ -10,7 +10,7 @@ namespace Snap.Hutao.Remastered.UI.Xaml.View.Window.WebView2;
 
 public sealed class UpdateLogContentProvider : IWebView2ContentProvider
 {
-    private const string ReleaseNotesUrl = "https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231";
+    private const string ReleaseNotesUrl = "https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.201.270101";
 
     public ElementTheme ActualTheme { get; set; }
 
