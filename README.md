@@ -1,3 +1,16 @@
+> [!WARNING]
+> **About Snap Hutao Remastered · GPTRefrash**
+>
+> ChatGPT Dots AI maintains and publishes GPTRefrash independently of the original Snap Hutao team. Third-party tools can affect game stability and **put your account at risk of suspension**. We cannot guarantee that features will work reliably or that your account will remain safe. Use them at your own discretion.
+>
+> Earlier tests covered some legacy injection features on Genshin Impact **7.3**. These features may stop working from **7.4** onward. You can use **Unlock frame rate** with **Injection Options** turned off.
+>
+> **关于胡桃工具箱 GPTRefrash 分支**
+>
+> GPTRefrash 由 ChatGPT Dots AI 独立维护和发布，与原胡桃团队无隶属关系。使用第三方工具可能影响游戏稳定性，并有**账号被封禁的风险**。项目不保证功能可用性、可靠性或账号安全，请自行评估风险。
+>
+> 此前的实机反馈表明，部分旧版注入功能在原神 **7.3** 中可以使用，从 **7.4** 起可能失效。如只需解锁帧率，可保持注入总开关关闭，单独开启「帧率解锁」。
+
 # Snap Hutao Remastered · GPTRefrash
 
 [English](#english) · [简体中文](#简体中文)
@@ -22,8 +35,6 @@ Launch Genshin Impact, check daily tasks, review wish history and achievements, 
 
 Close the app, back up `Snap.Hutao.Data`, then run the `Update-Portable.cmd` in that edition's folder. To switch editions, close the running instance and open the other folder's launcher. Keep private UIGF exports of your wishes. Legacy cloud backups are unavailable.
 
-This independent fork is unaffiliated with the original team. Third-party tools can affect game compatibility and account safety.
-
 [Portable guide for the original edition](docs/PORTABLE.md#english) · [Data sources](docs/SERVICES.md#sources) · [All releases](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases) · [License](LICENSE)
 
 ---
@@ -47,7 +58,5 @@ This independent fork is unaffiliated with the original team. Third-party tools 
 ### 更新和备份
 
 退出程序，备份 `Snap.Hutao.Data`，再运行对应目录里的 `Update-Portable.cmd`。要切换版本，先退出当前程序，再打开另一目录的启动器。旧云备份服务已停用，建议单独导出并妥善保管 UIGF 祈愿记录。
-
-本项目由社区独立维护，与原胡桃团队无隶属关系。第三方工具可能影响游戏兼容性和账号安全，请自行评估。
 
 [原版便携指南](docs/PORTABLE.md#简体中文) · [数据来源](docs/SERVICES.md#数据来源) · [所有版本](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases) · [许可证](LICENSE)
