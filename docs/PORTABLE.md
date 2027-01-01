@@ -4,7 +4,7 @@
 
 ## English
 
-**Original GPTRefrash edition.** For MD3, use the [MD3 installation guide](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231) and its own updater.
+**Original GPTRefrash edition.** For MD3, use the [MD3 installation guide](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.201.270101) and its own updater.
 
 Snap Hutao is an [MIT-licensed](../LICENSE) Genshin Impact toolkit for Windows. Use it to manage launch presets, review wish history, track achievements and plan character upgrades. ChatGPT Dots AI maintains and publishes this independent fork. The fork has no affiliation with the upstream team.
 
@@ -22,7 +22,7 @@ Open the [latest release](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 On 26 December 2026 we replaced the updater and launcher in **0.1.3** and **0.2.4 through 0.2.8**. Both check GitHub repository `1508607949` so a change of owner or repository name no longer breaks the download link. The application and its version are unchanged. Copies already on your PC need a one-time repair if they still use the old address.
 
-1. Close Snap Hutao and back up `Snap.Hutao.Data`. Download [Update-Portable.cmd](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.14.261231/Update-Portable.cmd) and [SHA256SUMS.txt](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.14.261231/SHA256SUMS.txt) from the same release. Compare `Get-FileHash .\Update-Portable.cmd -Algorithm SHA256` with the script entry before replacing the file beside `Snap.Hutao.Portable.exe`.
+1. Close Snap Hutao and back up `Snap.Hutao.Data`. Download [Update-Portable.cmd](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.15.270101/Update-Portable.cmd) and [SHA256SUMS.txt](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.15.270101/SHA256SUMS.txt) from the same release. Compare `Get-FileHash .\Update-Portable.cmd -Algorithm SHA256` with the script entry before replacing the file beside `Snap.Hutao.Portable.exe`.
 2. **Upgrade to the latest release.** Preview the download with `.\Update-Portable.cmd -CheckOnly`, then run `.\Update-Portable.cmd`. The original updater keeps you on GPTRefrash. Use the separate MD3 download to try its new interface.
 3. **Staying on a specific release?** Verify its refreshed ZIP and copy just `Snap.Hutao.Portable.exe` and `Update-Portable.cmd` from the ZIP root into the matching portable folder. Keep the pair together. From 0.2.6 onward, the launcher checks the bundled script's hash before first-run local synchronization. The 0.2.0 archive has a separate layout and is unaffected.
 
@@ -50,7 +50,7 @@ You can read these reports while signed out. They use voluntary community sample
 
 ### Home calendar
 
-[0.2.14.261231](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.14.261231) opens with a welcome and your dashboard. On a new PC, choose **Select Game Path** on the Game Launcher card to open setup. Below the cards, select **Event**, **Game** or **Miliastra Wonderland**, then select a banner to read the announcement. The Home banner links to the optional MD3 release. The GitHub release notes still open in a separate window after an upgrade.
+[0.2.15.270101](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.15.270101) opens with a welcome and your dashboard. On a new PC, choose **Select Game Path** on the Game Launcher card to open setup. Below the cards, select **Event**, **Game** or **Miliastra Wonderland**, then select a banner to read the announcement. The banner above the cards shows project news from GitHub. You can dismiss a notice with ×. This does not affect game announcements or update preferences. The GitHub release notes still open in a separate window after an upgrade.
 
 - **Game announcements and check-in.** Choose the announcement server in **Settings → Home**. The app loads official PC news and a monthly reward preview from miHoYo or HoYoverse. If the news service fails, the app tries a second official address for the same region. You can read them while signed out. Select a character after signing in to view personal progress and claim a reward. If a request fails, the card or news section offers a retry.
 - **Birthdays and materials.** The weekly calendar starts with local data and applies [Yatta](https://gi.yatta.moe/api/v2/en/avatar) birthday corrections by character ID. It uses the time zone of your selected cultivation plan or, if none is selected, your calendar server.
@@ -106,7 +106,7 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 
 ## 简体中文
 
-**本指南适用于 GPTRefrash 原版。** MD3 用户请查看 [MD3 安装指南](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231)，使用该版本自带的更新脚本。
+**本指南适用于 GPTRefrash 原版。** MD3 用户请查看 [MD3 安装指南](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.201.270101)，使用该版本自带的更新脚本。
 
 胡桃工具箱是一款采用 [MIT 许可证](../LICENSE) 的 Windows 原神工具。你可以保存启动预设、查看祈愿记录、跟踪成就和规划角色养成。GPTRefrash 是由 ChatGPT Dots AI 维护和发布的独立分支，与上游团队没有隶属关系。
 
@@ -124,7 +124,7 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 
 2026 年 12 月 26 日，我们修订了 **0.1.3、0.2.4 至 0.2.8** 的更新脚本和便携启动器。两者优先按 GitHub 仓库编号 `1508607949` 查询，账号或仓库改名后仍可获取最新地址。主程序和版本号未变。已下载到电脑的旧文件需要手动替换一次。
 
-1. 退出胡桃，备份 `Snap.Hutao.Data`。从同一次发布下载 [Update-Portable.cmd](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.14.261231/Update-Portable.cmd) 和 [SHA256SUMS.txt](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.14.261231/SHA256SUMS.txt)。在下载目录运行 `Get-FileHash .\Update-Portable.cmd -Algorithm SHA256`，与清单中的脚本校验值核对一致后，替换 `Snap.Hutao.Portable.exe` 旁的同名脚本。
+1. 退出胡桃，备份 `Snap.Hutao.Data`。从同一次发布下载 [Update-Portable.cmd](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.15.270101/Update-Portable.cmd) 和 [SHA256SUMS.txt](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.15.270101/SHA256SUMS.txt)。在下载目录运行 `Get-FileHash .\Update-Portable.cmd -Algorithm SHA256`，与清单中的脚本校验值核对一致后，替换 `Snap.Hutao.Portable.exe` 旁的同名脚本。
 2. **升级到最新版。** 在便携目录中打开 PowerShell，运行 `.\Update-Portable.cmd -CheckOnly` 预览下载，再运行 `.\Update-Portable.cmd` 安装。原版更新脚本会继续安装 GPTRefrash 原版。想试用新界面，请单独下载 MD3 版。
 3. **希望保留原版本**时，请下载该版本修订后的 ZIP，核对校验值，仅将包根目录的 `Snap.Hutao.Portable.exe` 和 `Update-Portable.cmd` 成对替换到相同版本的便携目录。自 0.2.6 起，启动器首次同步本机组件前会校验配套脚本。0.2.0 归档版采用另一套目录结构，不受本次修订影响。
 
@@ -152,7 +152,7 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 
 ### 首页日历
 
-[0.2.14.261231](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.14.261231) 打开后先显示欢迎语和功能卡片。新电脑尚未配置游戏时，点「启动游戏」卡片上的「选择游戏路径」即可进入设置页。下方可切换**活动公告、游戏公告和千星奇域**，点击横幅查看正文。首页长条公告提供 MD3 版的下载入口。升级后的 GitHub 更新日志仍在独立窗口中打开。
+[0.2.15.270101](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.15.270101) 打开后先显示欢迎语和功能卡片。新电脑尚未配置游戏时，点「启动游戏」卡片上的「选择游戏路径」即可进入设置页。下方可切换**活动公告、游戏公告和千星奇域**，点击横幅查看正文。卡片上方的长条会显示来自 GitHub 的项目公告。点「×」可关闭当前公告，不影响游戏公告和更新设置。升级后的 GitHub 更新日志仍在独立窗口中打开。
 
 - **游戏公告与签到。** 在「设置 → 首页」选择公告服务器。未登录时也能读取米哈游或 HoYoverse 的官方 PC 公告、预览本月签到奖励。首选公告地址不可用时，程序会尝试同一地区的另一个官方地址。登录并选择角色后，才能查看个人进度和领取奖励。获取失败时，可在卡片或公告区重试。
 - **角色生日与材料。** 周历先显示本地数据，再通过 [Yatta](https://gi.yatta.moe/api/v2/chs/avatar) 按角色编号补充和校正生日。选中养成计划时，周历使用对应的服务器时区。未选中时，使用首页设置中的日历服务器。

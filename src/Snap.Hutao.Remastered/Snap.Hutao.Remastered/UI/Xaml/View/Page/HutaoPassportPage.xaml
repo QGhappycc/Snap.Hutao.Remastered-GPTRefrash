@@ -27,7 +27,7 @@
             <StackPanel HorizontalAlignment="Left" Spacing="12">
                 <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewStatsLegacyTitle}"/>
                 <TextBlock MaxWidth="760" AutomationProperties.AutomationId="LegacyCloudStatus" Text="{shuxm:ResourceString Name=ViewStatsLegacyBody}" TextWrapping="Wrap"/>
-                <HyperlinkButton Content="{shuxm:ResourceString Name=ViewStatsServiceGuide}" NavigateUri="https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.14.261231/docs/SERVICES.md#accounts"/>
+                <HyperlinkButton Content="{shuxm:ResourceString Name=ViewStatsServiceGuide}" NavigateUri="https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/blob/v0.2.15.270101/docs/SERVICES.md#accounts"/>
             </StackPanel>
         </Border>
     </ScrollViewer>

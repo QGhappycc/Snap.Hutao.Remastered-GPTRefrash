@@ -2,14 +2,14 @@ import hashlib, json, os, shutil, subprocess, sys, zipfile
 from pathlib import Path
 from portable_tools import current_script, prepare_launcher
 repo = 'QGhappycc/Snap.Hutao.Remastered-GPTRefrash'
-tag = 'v0.2.14.261231'
+tag = 'v0.2.15.270101'
 cmd = 'Update-Portable.cmd'
 exe = 'Snap.Hutao.Portable.exe'
 def sha(p):
     with open(p,'rb') as f:
         return hashlib.file_digest(f,'sha256').hexdigest()
 
-version = '0.2.14.261231'
+version = '0.2.15.270101'
 # Original: 0.2.x.YYMMDD. MD3: 2.0.2xx.YYMMDD. Only the original may own Latest.
 import datetime, re
 channel = 'original'
@@ -123,10 +123,6 @@ def prepare():
     independent_fps.apply(app)
     import public_services
     public_services.apply(app)
-    for path in (public/'Resource/Localization').glob('SH.*resx'):
-        dest = app/'Resource/Localization'/path.name
-        entry = next(line for line in path.read_text(encoding='utf-8').splitlines() if '<data name="EditionBanner"' in line)
-        replace(dest,b'</root>',(entry+'\n</root>').encode())
     # Keep extra language strings for the actual portable XAML in sync with the public files.
     from xml.etree import ElementTree as ET
     keys = {key for page in (app/'UI/Xaml/View/Page').glob('*Page.xaml')
@@ -156,7 +152,7 @@ def run(*args, log='build.log'):
         print('::error::Build step failed: '+str(args[0:2])+' '+str(codes))
         # Only report locations of diagnostics in the release UI, never private logs.
         errors_seen = set()
-        for location in re.finditer(r'((?:PublicStatistics|PublicServiceRoutes|PublicFeedClient\.(?:Statistics|Resources|Community|Wishes)|ServerDomainRedirectHandler|GachaLogHutaoCloudService|Hutao(?:WallpaperClient|InfrastructureClient|UserOptions|SpiralAbyssDatabaseViewModel|RoleCombatDatabaseViewModel|CloudStatisticsViewModel)|CommunityAbyssViewModel|FeedbackViewModel|SettingViewModel|BackgroundMediaPlayerService|StatisticsText|Team|TeamAppearanceView|ImageCacheDownloadOperation|AvatarStrategyService|SpiralAbyssViewModel|RoleCombatViewModel|Overview)\.cs|(?:GachaLog|SpiralAbyssRecord|RoleCombat|HutaoPassport|Feedback)Page\.xaml|AnnouncementPage\.xaml(?:\.cs)?|Public(?:FeedClient(?:\.Wiki|\.Home)?|CalendarData|GameData|WikiData)\.cs|LaunchGameCard\.xaml|LaunchGameViewModelSlim\.cs|SignInCard\.xaml|SignInViewModel\.cs|Wiki(?:Avatar|Weapon)Page\.xaml|Wiki(?:EquipmentGuide|AvatarStrategyComponent|AvatarViewModel|WeaponViewModel)\.cs|AnnouncementWebView2ContentProvider\.cs|Announcement\.cs|HomeActivity\.cs|AnnouncementViewModel\.cs|CalendarViewModel\.cs|CalendarDay\.cs|CalendarCard\.xaml|GuideViewModel\.cs|SettingHomeViewModel\.cs|GuideView\.xaml|SettingPage\.xaml|UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
+        for location in re.finditer(r'((?:PublicStatistics|PublicServiceRoutes|PublicFeedClient\.(?:Statistics|Resources|Community|Wishes)|ServerDomainRedirectHandler|GachaLogHutaoCloudService|Hutao(?:WallpaperClient|InfrastructureClient|UserOptions|SpiralAbyssDatabaseViewModel|RoleCombatDatabaseViewModel|CloudStatisticsViewModel)|CommunityAbyssViewModel|FeedbackViewModel|SettingViewModel|BackgroundMediaPlayerService|StatisticsText|Team|TeamAppearanceView|ImageCacheDownloadOperation|AvatarStrategyService|SpiralAbyssViewModel|RoleCombatViewModel|Overview)\.cs|(?:GachaLog|SpiralAbyssRecord|RoleCombat|HutaoPassport|Feedback)Page\.xaml|AnnouncementPage\.xaml(?:\.cs)?|Public(?:FeedClient(?:\.Wiki|\.Home)?|CalendarData|GameData|WikiData)\.cs|LaunchGameCard\.xaml|LaunchGameViewModelSlim\.cs|SignInCard\.xaml|SignInViewModel\.cs|Wiki(?:Avatar|Weapon)Page\.xaml|Wiki(?:EquipmentGuide|AvatarStrategyComponent|AvatarViewModel|WeaponViewModel)\.cs|AnnouncementWebView2ContentProvider\.cs|Announcement\.cs|HomeActivity\.cs|HomeNotice(?:Feed|Client)\.cs|AnnouncementPage\.Notices\.cs|AnnouncementViewModel\.cs|CalendarViewModel\.cs|CalendarDay\.cs|CalendarCard\.xaml|GuideViewModel\.cs|SettingHomeViewModel\.cs|GuideView\.xaml|SettingPage\.xaml|UpdateLogContentProvider\.cs|LaunchGamePage\.xaml|OverlayView\.xaml|LaunchOptions\.FrameRate\.cs|FrameRatePreference\.cs|LaunchGamePresetSettings\.FrameRate\.cs)\((\d+),\s*(\d+)\)[^\r\n]*?\b((?:WMC|CS)\d{3,6})\b', errors):
             if location.groups() not in errors_seen and len(errors_seen) < 8:
                 errors_seen.add(location.groups())
                 print(f'::error::{location[4]} in {location[1]} at {location[2]},{location[3]}')
@@ -175,6 +171,9 @@ def tests():
     passed = sum(t.get('outcome')=='Passed' for t in tests)
     skipped = sum(t.get('outcome')=='NotExecuted' for t in tests)
     assert passed and passed+skipped==len(tests)
+    notices = [t for t in tests if t.get('testName', '').startswith('HomeNotice')]
+    assert len(notices) >= 8 and all(t.get('outcome') == 'Passed' for t in notices)
+    print(f'::notice::Home notice selection, dismissal, links, cache and refresh checks: {len(notices)}')
     calendar = [t for t in tests if t.get('testName', '').startswith('Public')]
     assert len(calendar) >= 16 and all(t.get('outcome') == 'Passed' for t in calendar)
     services = [t for t in calendar if t.get('testName', '').startswith(('PublicStatistics', 'PublicServices'))]
@@ -218,7 +217,7 @@ def validate():
                 z.extract(item,app)
     binary = (app/'Snap.Hutao.Remastered.exe').read_bytes()
     assert f'https://github.com/{repo}/releases/latest'.encode('utf-16le') in binary
-    assert f'https://github.com/{repo}/releases/tag/v2.0.200.261231'.encode('utf-16le') in (app/'resources.pri').read_bytes()
+    assert f'https://raw.githubusercontent.com/{repo}/main/announcements/home.json'.encode('utf-16le') in binary
     assert '/statements/latest.html'.encode('utf-16le') not in binary
     print('::notice::Verified GitHub release URL in Native AOT executable and absence of legacy changelog path')
     subprocess.run([sys.executable, 'Check-PackagedUI.py', str(app/'resources.pri')], check=True)

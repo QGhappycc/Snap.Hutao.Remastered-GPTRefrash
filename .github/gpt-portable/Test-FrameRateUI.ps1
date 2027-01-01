@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $folder = if ($Mode -eq 'Previous') { 'Update' } else { $Mode }
 $root = Join-Path $env:RUNNER_TEMP "Hutao $folder"
 if (!$env:GITHUB_ACTIONS -or !$env:RUNNER_TEMP -or !(Test-Path "$root\Snap.Hutao.Data\marker.txt")) { throw 'Missing hosted worker fixture' }
-$version = if ($Mode -eq 'Previous') { '0.2.13.261228' } else { '0.2.14.261231' }
+$version = if ($Mode -eq 'Previous') { '0.2.14.261231' } else { '0.2.15.270101' }
 $profileDb = Join-Path $root 'Snap.Hutao.Data\Userdata.db'
 $launcher = Join-Path $root 'Snap.Hutao.Portable.exe'
 $mainExe = Join-Path $root 'App\Snap.Hutao.Remastered.exe'

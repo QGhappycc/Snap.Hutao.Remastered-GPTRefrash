@@ -31,7 +31,7 @@ try {
         }
         $window.Refresh()
         $hasWindow = $window.MainWindowHandle -ne 0
-        $correct = $hasWindow -and $window.MainWindowTitle.Contains('0.2.14.261231')
+        $correct = $hasWindow -and $window.MainWindowTitle.Contains('0.2.15.270101')
         $responsive = $hasWindow -and $window.Responding
         $hasDb = Test-Path "$root/Snap.Hutao.Data/Userdata.db"
         $next = "PID=$($window.Id) window=$hasWindow version=$correct responding=$responsive profile=$hasDb"
@@ -44,8 +44,8 @@ try {
             if ($stable -ge 10) { break }
         } else { $stable = 0 }
     }
-    if ($stable -lt 10) { throw "No stable 0.2.14.261231 window with isolated profile. Last sample $state" }
-    Write-Output '::notice::Window 0.2.14.261231 stayed responsive with isolated profile for ten consecutive samples'
+    if ($stable -lt 10) { throw "No stable 0.2.15.270101 window with isolated profile. Last sample $state" }
+    Write-Output '::notice::Window 0.2.15.270101 stayed responsive with isolated profile for ten consecutive samples'
 } catch {
     Write-Output "::error::Startup line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message -replace '[\r\n]+',' ')"
     Start-Sleep 2

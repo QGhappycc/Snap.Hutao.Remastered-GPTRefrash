@@ -21,7 +21,7 @@ def count_limits(data, high, low):
     return len(re.findall(constant(high) + constant(low), data, re.S))
 
 def verify(pri):
-    for marker in ("EditionBanner", "HomeGamePathPrompt", "HomeActivityCalendar", "HomeDashboard", "HomeBirthdayCalendar", "HomeBirthdayName", "HomeRedeemCodes",
+    for marker in ("EditionBanner", "HomeNoticeLink", "DismissHomeNotice", "HomeGamePathPrompt", "HomeActivityCalendar", "HomeDashboard", "HomeBirthdayCalendar", "HomeBirthdayName", "HomeRedeemCodes",
                    "HomeGreeting", "GameAnnouncementPivot", "GameAnnouncementCard", "HomeEventsTab", "HomeGameNewsTab",
                    "HomeMiliastraTab", "HomeSignInStatus", "HomeSignInSummary", "HomeSignInGuest", "HomeSignInRetry",
                    "WikiAvatarPairings", "WikiWeaponPairings", "ViewPageSettingHomeAnnouncementRegionHeader",

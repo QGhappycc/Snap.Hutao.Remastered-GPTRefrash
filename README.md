@@ -9,7 +9,7 @@ Launch Genshin Impact, check daily tasks, review wish history and achievements, 
 | Choose an edition | What you get |
 | --- | --- |
 | **[GPTRefrash · Recommended](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest)** | The original interface and standard updates. Start here if you already use Snap Hutao. |
-| **[Hutao GPT MD3](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231)** | An alternative layout with grouped navigation, a new dashboard and light or dark panels over your wallpaper. |
+| **[Hutao GPT MD3](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.201.270101)** | An alternative layout with grouped navigation, a new dashboard and light or dark panels over your wallpaper. |
 
 ### Get started
 
@@ -35,7 +35,7 @@ This independent fork is unaffiliated with the original team. Third-party tools 
 | 选择版本 | 适合谁 |
 | --- | --- |
 | **[GPTRefrash 原版 · 推荐](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest)** | 保留熟悉的操作布局，适合日常使用和原版用户升级。 |
-| **[Hutao GPT MD3重构版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231)** | 想体验分组导航、新首页和随明暗主题变化的壁纸衬底，可以选择这个版本。 |
+| **[Hutao GPT MD3重构版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.201.270101)** | 想体验分组导航、新首页和随明暗主题变化的壁纸衬底，可以选择这个版本。 |
 
 ### 初次使用
 

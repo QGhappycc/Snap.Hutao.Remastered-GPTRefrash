@@ -1,7 +1,7 @@
 name: GPTRefrash Windows x64
 on:
   push:
-    branches: [release/0.2.14.261231]
+    branches: [release/0.2.15.270101]
 permissions:
   contents: read
 defaults:
@@ -11,7 +11,7 @@ defaults:
 jobs:
   package:
     if: >-
-      github.repository_id == '1508607949' && startsWith(github.event.head_commit.message, 'release: build 0.2.14.261231')
+      github.repository_id == '1508607949' && startsWith(github.event.head_commit.message, 'release: build 0.2.15.270101')
     runs-on: windows-latest
     timeout-minutes: 70
     permissions:
@@ -92,7 +92,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $latest = gh api "repos/$env:GITHUB_REPOSITORY/releases/latest" | ConvertFrom-Json
-          if ($LASTEXITCODE -or $latest.tag_name -cne 'v0.2.14.261231' -or $latest.target_commitish -cne '4bb9d05a972535c542c0d9bb6f40b85a63690df1' -or $latest.assets.Count -ne 4) { throw 'Unexpected original release' }
+          if ($LASTEXITCODE -or $latest.tag_name -cne 'v0.2.15.270101' -or $latest.target_commitish -cne '4bb9d05a972535c542c0d9bb6f40b85a63690df1' -or $latest.assets.Count -ne 4) { throw 'Unexpected original release' }
           $publishedSource = $latest.target_commitish
           $built = 'f97bd10805db516600d7d0eed045f5de42aa896c'
           $diff = gh api "repos/$env:GITHUB_REPOSITORY/compare/$built...$publishedSource" | ConvertFrom-Json
@@ -108,8 +108,8 @@ jobs:
         run: ./Test-HomeUI.ps1 -InstallRoot "$env:RUNNER_TEMP/Hutao Full" -Scenario Default -Explore
       - name: Confirm the original launcher skips an unnecessary update
         shell: powershell
-        run: ./repair/Test-Launcher.ps1 -Version '0.2.14.261231' -Path "$env:RUNNER_TEMP/Hutao Full"
-      - name: Exercise the unmodified 0.2.13 updater and preserve the profile
+        run: ./repair/Test-Launcher.ps1 -Version '0.2.15.270101' -Path "$env:RUNNER_TEMP/Hutao Full"
+      - name: Exercise the unmodified 0.2.14 updater and preserve the profile
         shell: powershell
         run: ./Test-Live.ps1 -Mode Update -AppHash $env:APP_HASH -LauncherHash $env:LAUNCHER_HASH -ResourceHash $env:RESOURCE_HASH
       - name: Read original release notes in the upgraded app

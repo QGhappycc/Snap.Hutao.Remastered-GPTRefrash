@@ -12,7 +12,7 @@ trap { Write-Output "::error::Home $Origin $Scenario line $($_.InvocationInfo.Sc
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or !$env:RUNNER_TEMP) { throw 'Requires a hosted test worker' }
 $InstallRoot = (Resolve-Path -LiteralPath $InstallRoot).Path
 if (!$InstallRoot.StartsWith("$env:RUNNER_TEMP\", [StringComparison]::OrdinalIgnoreCase)) { throw 'Outside disposable work area' }
-$version = '0.2.14.261231'
+$version = '0.2.15.270101'
 if ((Get-Content "$InstallRoot\portable-version.txt" -Raw).Trim() -ne $version) { throw 'Unexpected portable version' }
 $exe = "$InstallRoot\App\Snap.Hutao.Remastered.exe"
 if ((Get-Item $exe).VersionInfo.ProductVersion -ne $version) { throw 'Unexpected executable version' }
@@ -20,7 +20,7 @@ if ((Get-Item $exe).VersionInfo.ProductVersion -ne $version) { throw 'Unexpected
 . "$PSScriptRoot/HomeTestProfile.ps1"
 $upgraded = $Origin -ne 'fresh'
 if ($upgraded) {
-    if ($Scenario -ne 'Default' -or $Origin -notmatch '^0\.(1\.3\.261225|2\.[4-9]\.261226|2\.1[01]\.261227|2\.1[23]\.261228)$' -or
+    if ($Scenario -ne 'Default' -or $Origin -notmatch '^0\.(1\.3\.261225|2\.[4-9]\.261226|2\.1[01]\.261227|2\.1[23]\.261228|2\.14\.261231)$' -or
         (Split-Path $InstallRoot -Leaf) -ne $Origin -or !(Test-Path "$InstallRoot\Snap.Hutao.Data\marker.txt")) {
         throw 'Not an isolated archived installation'
     }
@@ -254,8 +254,6 @@ try {
         Write-Output "::notice::Home $Scenario cache $($files -join ',')"
         throw "Home check failed. Activity=$eventsVisible birthday=$birthdayVisible preview=$previewVisible dashboard=$homeVisible. $lastScreen. Observed $($observedNames -join ' / ')"
     }
-    if ($ids -notcontains 'EditionBanner' -or $joined -notmatch 'MD3') { throw 'Missing MD3 announcement in original Home' }
-    Write-Output "::notice::Original $Origin Home includes a link to the separate MD3 release"
     if ($Scenario -eq 'Cached') {
         $recent = @(Get-ChildItem $cache -Filter '*.json' | Where-Object { $_.LastWriteTimeUtc -gt [DateTime]::UtcNow.AddMinutes(-30) })
         if ($recent.Count) { throw 'Expected to use the cache without a successful network refresh' }
@@ -267,6 +265,10 @@ try {
         try { & "$PSScriptRoot\Save-HomePreview.ps1" -ApplicationId $proc.Id -Version $version }
         catch { Write-Output "::notice::No separate Home image. $($_.Exception.Message)" }
         if ($proc.HasExited -or !$proc.Responding) { throw 'Home became unavailable after layout' }
+    }
+    if ($Scenario -eq 'Default' -and !$upgraded) {
+        powershell.exe -NonInteractive -NoProfile -File "$PSScriptRoot\Test-HomeNotice.ps1" -ApplicationId $proc.Id -Profile $profile -Version $version -Edition original -Dismiss
+        if ($LASTEXITCODE) { throw 'In-app Home notice test failed' }
     }
     if ($Explore -or $Scenario -eq 'Live') {
         if ($upgraded -or $Scenario -notin 'Default','Offline','Cached','Live') { throw 'Unexpected exploration scenario' }
@@ -280,7 +282,7 @@ try {
             throw 'Upgraded Home did not use the existing profile or lost administrator preference'
         }
     }
-    Write-Output "::notice::Home $Origin $Scenario verified on $version with a welcome and no tool notices. $lastScreen"
+    Write-Output "::notice::Home $Origin $Scenario verified on $version with a welcome and no legacy tool notices. $lastScreen"
 } finally {
     if ($proc -and !$proc.HasExited) {
         $null = $proc.CloseMainWindow()
