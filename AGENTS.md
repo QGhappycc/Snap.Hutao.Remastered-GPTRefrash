@@ -12,3 +12,7 @@
 ## 提交前检查
 
 对照修改前后的 `README.md`，确认警告框仍在第一行、英中各四项齐全、正文先英后中，且两种语言的下载入口指向相同的对应版本。常规更新若改动了警告框，先恢复再提交。发布到 GitHub 后，检查仓库首页的警告框是否在项目标题上方完整展开。
+
+## README 自动检查
+
+修改 README 后，在仓库根目录运行 `python .github/readme/check_readme.py`。创建发布分支时保留 `.github/workflows/readme.yml` 和 `.github/readme/`。GitHub Actions 的 **README guard** 会在相关推送和拉取请求中报告错误，保留直接推送权限。检查失败时，按标注的行号修复并重新提交。
