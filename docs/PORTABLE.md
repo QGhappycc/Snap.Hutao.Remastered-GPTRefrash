@@ -4,7 +4,7 @@
 
 ## English
 
-**Original GPTRefrash edition.** For MD3, use the [MD3 installation guide](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231) and its own updater.
+**Original GPTRefrash edition.** For MD3, use the [MD3 installation guide](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.201.270101) and its own updater.
 
 Snap Hutao is an [MIT-licensed](../LICENSE) Genshin Impact toolkit for Windows. Use it to manage launch presets, review wish history, track achievements and plan character upgrades. ChatGPT Dots AI maintains and publishes this independent fork. The fork has no affiliation with the upstream team.
 
@@ -22,7 +22,7 @@ Open the [latest release](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPT
 
 On 26 December 2026 we replaced the updater and launcher in **0.1.3** and **0.2.4 through 0.2.8**. Both check GitHub repository `1508607949` so a change of owner or repository name no longer breaks the download link. The application and its version are unchanged. Copies already on your PC need a one-time repair if they still use the old address.
 
-1. Close Snap Hutao and back up `Snap.Hutao.Data`. Download [Update-Portable.cmd](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.14.261231/Update-Portable.cmd) and [SHA256SUMS.txt](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.14.261231/SHA256SUMS.txt) from the same release. Compare `Get-FileHash .\Update-Portable.cmd -Algorithm SHA256` with the script entry before replacing the file beside `Snap.Hutao.Portable.exe`.
+1. Close Snap Hutao and back up `Snap.Hutao.Data`. Download [Update-Portable.cmd](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.15.270101/Update-Portable.cmd) and [SHA256SUMS.txt](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.15.270101/SHA256SUMS.txt) from the same release. Compare `Get-FileHash .\Update-Portable.cmd -Algorithm SHA256` with the script entry before replacing the file beside `Snap.Hutao.Portable.exe`.
 2. **Upgrade to the latest release.** Preview the download with `.\Update-Portable.cmd -CheckOnly`, then run `.\Update-Portable.cmd`. The original updater keeps you on GPTRefrash. Use the separate MD3 download to try its new interface.
 3. **Staying on a specific release?** Verify its refreshed ZIP and copy just `Snap.Hutao.Portable.exe` and `Update-Portable.cmd` from the ZIP root into the matching portable folder. Keep the pair together. From 0.2.6 onward, the launcher checks the bundled script's hash before first-run local synchronization. The 0.2.0 archive has a separate layout and is unaffected.
 
@@ -50,7 +50,7 @@ You can read these reports while signed out. They use voluntary community sample
 
 ### Home calendar
 
-[0.2.14.261231](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.14.261231) opens with a welcome and your dashboard. On a new PC, choose **Select Game Path** on the Game Launcher card to open setup. Below the cards, select **Event**, **Game** or **Miliastra Wonderland**, then select a banner to read the announcement. The Home banner links to the optional MD3 release. The GitHub release notes still open in a separate window after an upgrade.
+[0.2.15.270101](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.15.270101) opens with a welcome and your dashboard. On a new PC, choose **Select Game Path** on the Game Launcher card to open setup. Below the cards, select **Event**, **Game** or **Miliastra Wonderland**, then select a banner to read the announcement. The banner above the cards shows project news from GitHub. You can dismiss a notice with ×. This does not affect game announcements or update preferences. The GitHub release notes still open in a separate window after an upgrade.
 
 - **Game announcements and check-in.** Choose the announcement server in **Settings → Home**. The app loads official PC news and a monthly reward preview from miHoYo or HoYoverse. If the news service fails, the app tries a second official address for the same region. You can read them while signed out. Select a character after signing in to view personal progress and claim a reward. If a request fails, the card or news section offers a retry.
 - **Birthdays and materials.** The weekly calendar starts with local data and applies [Yatta](https://gi.yatta.moe/api/v2/en/avatar) birthday corrections by character ID. It uses the time zone of your selected cultivation plan or, if none is selected, your calendar server.
@@ -90,6 +90,14 @@ The standalone tool uses [genshin-fps-unlock v3.6.1](https://github.com/34736384
 | A component error while using frame rate | Check the selected launch preset for legacy options. You can turn the injection switch off and leave frame rate on. |
 | The updater cannot verify a download | Stop and check the exact version, filename and SHA-256 on the same release page. Discard a mismatched file. Download a fresh copy from GPTRefrash. |
 
+### Copy local data to MD3
+
+1. Exit both editions completely, including the tray icon. Back up both profiles, any custom data folder and a separate UIGF export of your wish history.
+2. Use a separate MD3 installation folder. If it already contains `Snap.Hutao.Data`, keep that folder as a separate backup. A folder copy does not merge histories.
+3. Copy the original `Snap.Hutao.Data` to the MD3 launcher folder. Check that the copy contains `Userdata.db`. If you changed your data location, the active database may be somewhere else. Find it and make an independent copy of that data folder before continuing.
+4. **Only edit the MD3 copy** of `settings.json`. The value of `Snap::Hutao::Application::ProfileDataFolderPath` can point to the original folder. If the copied database is in the MD3 profile root, remove this one entry, keeping the JSON valid. Otherwise set the value to the full path of your independent data copy, using `/` as the path separator. Never point both apps at the same database.
+5. Start MD3 with its own launcher and verify the active data folder, records and settings. Some sign-ins may need to be renewed. Do not share the database or settings files.
+
 ### Back up or remove Snap Hutao
 
 Close Snap Hutao before copying its directory. Keep a separate copy of `Snap.Hutao.Data` and any custom data folder. Local records that have never been synced may exist only there. To remove the portable edition, delete its extracted folder once you have verified your backup.
@@ -105,7 +113,7 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 
 ## 简体中文
 
-**本指南适用于 GPTRefrash 原版。** MD3 用户请查看 [MD3 安装指南](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231)，使用该版本自带的更新脚本。
+**本指南适用于 GPTRefrash 原版。** MD3 用户请查看 [MD3 安装指南](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.201.270101)，使用该版本自带的更新脚本。
 
 胡桃工具箱是一款采用 [MIT 许可证](../LICENSE) 的 Windows 原神工具。你可以保存启动预设、查看祈愿记录、跟踪成就和规划角色养成。GPTRefrash 是由 ChatGPT Dots AI 维护和发布的独立分支，与上游团队没有隶属关系。
 
@@ -123,7 +131,7 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 
 2026 年 12 月 26 日，我们修订了 **0.1.3、0.2.4 至 0.2.8** 的更新脚本和便携启动器。两者优先按 GitHub 仓库编号 `1508607949` 查询，账号或仓库改名后仍可获取最新地址。主程序和版本号未变。已下载到电脑的旧文件需要手动替换一次。
 
-1. 退出胡桃，备份 `Snap.Hutao.Data`。从同一次发布下载 [Update-Portable.cmd](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.14.261231/Update-Portable.cmd) 和 [SHA256SUMS.txt](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.14.261231/SHA256SUMS.txt)。在下载目录运行 `Get-FileHash .\Update-Portable.cmd -Algorithm SHA256`，与清单中的脚本校验值核对一致后，替换 `Snap.Hutao.Portable.exe` 旁的同名脚本。
+1. 退出胡桃，备份 `Snap.Hutao.Data`。从同一次发布下载 [Update-Portable.cmd](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.15.270101/Update-Portable.cmd) 和 [SHA256SUMS.txt](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/download/v0.2.15.270101/SHA256SUMS.txt)。在下载目录运行 `Get-FileHash .\Update-Portable.cmd -Algorithm SHA256`，与清单中的脚本校验值核对一致后，替换 `Snap.Hutao.Portable.exe` 旁的同名脚本。
 2. **升级到最新版。** 在便携目录中打开 PowerShell，运行 `.\Update-Portable.cmd -CheckOnly` 预览下载，再运行 `.\Update-Portable.cmd` 安装。原版更新脚本会继续安装 GPTRefrash 原版。想试用新界面，请单独下载 MD3 版。
 3. **希望保留原版本**时，请下载该版本修订后的 ZIP，核对校验值，仅将包根目录的 `Snap.Hutao.Portable.exe` 和 `Update-Portable.cmd` 成对替换到相同版本的便携目录。自 0.2.6 起，启动器首次同步本机组件前会校验配套脚本。0.2.0 归档版采用另一套目录结构，不受本次修订影响。
 
@@ -151,7 +159,7 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 
 ### 首页日历
 
-[0.2.14.261231](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.14.261231) 打开后先显示欢迎语和功能卡片。新电脑尚未配置游戏时，点「启动游戏」卡片上的「选择游戏路径」即可进入设置页。下方可切换**活动公告、游戏公告和千星奇域**，点击横幅查看正文。首页长条公告提供 MD3 版的下载入口。升级后的 GitHub 更新日志仍在独立窗口中打开。
+[0.2.15.270101](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v0.2.15.270101) 打开后先显示欢迎语和功能卡片。新电脑尚未配置游戏时，点「启动游戏」卡片上的「选择游戏路径」即可进入设置页。下方可切换**活动公告、游戏公告和千星奇域**，点击横幅查看正文。卡片上方的长条会显示来自 GitHub 的项目公告。点「×」可关闭当前公告，不影响游戏公告和更新设置。升级后的 GitHub 更新日志仍在独立窗口中打开。
 
 - **游戏公告与签到。** 在「设置 → 首页」选择公告服务器。未登录时也能读取米哈游或 HoYoverse 的官方 PC 公告、预览本月签到奖励。首选公告地址不可用时，程序会尝试同一地区的另一个官方地址。登录并选择角色后，才能查看个人进度和领取奖励。获取失败时，可在卡片或公告区重试。
 - **角色生日与材料。** 周历先显示本地数据，再通过 [Yatta](https://gi.yatta.moe/api/v2/chs/avatar) 按角色编号补充和校正生日。选中养成计划时，周历使用对应的服务器时区。未选中时，使用首页设置中的日历服务器。
@@ -190,6 +198,14 @@ An older installed edition can be removed from **Windows Settings → Apps → I
 | 重启后找不到游戏路径 | 通过根目录的启动器打开程序，确保 `App`、`portable-version.txt` 和可写的 `Snap.Hutao.Data` 文件夹仍在同一目录。移动过游戏时请重新选择本体。 |
 | 只用帧率功能却提示缺少组件 | 检查启动预设是否仍开启旧功能。可关闭注入总开关，保持独立帧率解锁开启。 |
 | 下载校验失败 | 暂停更新，核对同一发布页的版本、完整文件名和 SHA-256。请放弃校验不符的文件，重新从 GPTRefrash 下载。 |
+
+### 将本地资料复制到 MD3
+
+1. 完全退出两版程序，包括托盘中的胡桃。分别备份两个版本的资料和自定义数据目录，另行导出一份 UIGF 祈愿记录。
+2. 将 MD3 解压到单独的目录。如果里面已有 `Snap.Hutao.Data`，先将它单独备份并移开。复制文件夹不会合并两边的记录。
+3. 将原版的 `Snap.Hutao.Data` 复制到 MD3 启动器旁。确认副本中有 `Userdata.db`。之前改过数据位置的用户请先确认实际使用的数据库在哪里，并给该数据目录另做一份独立副本。
+4. **只编辑 MD3 副本里的 `settings.json`**。`Snap::Hutao::Application::ProfileDataFolderPath` 可能仍指向原版目录。如果复制的数据库就在 MD3 的 `Snap.Hutao.Data` 下，请移除这一项并保持 JSON 格式正确。如果使用其他独立副本，请把这一项改为副本的完整路径，可用 `/` 分隔目录。不要让两个版本共用同一个数据库。
+5. 通过 MD3 自带的启动器打开程序，核对数据目录、记录和设置。部分账号可能需要重新登录。请勿分享自己的数据库和设置文件。
 
 ### 备份和移除
 

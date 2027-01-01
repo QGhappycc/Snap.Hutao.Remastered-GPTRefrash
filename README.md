@@ -9,7 +9,7 @@ Launch Genshin Impact, check daily tasks, review wish history and achievements, 
 | Choose an edition | What you get |
 | --- | --- |
 | **[GPTRefrash · Recommended](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest)** | The original interface and standard updates. Start here if you already use Snap Hutao. |
-| **[Hutao GPT MD3](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231)** | An alternative layout with grouped navigation, a new dashboard and light or dark panels over your wallpaper. |
+| **[Hutao GPT MD3](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.201.270101)** | An alternative layout with grouped navigation, a new dashboard and light or dark panels over your wallpaper. |
 
 ### Get started
 
@@ -27,6 +27,8 @@ Launch Genshin Impact, check daily tasks, review wish history and achievements, 
 
 ### Updates and backups
 
+[Copy local records to MD3](docs/PORTABLE.md#copy-local-data-to-md3) using a separate data folder. A copied profile can still point to your original database.
+
 Close the app, back up `Snap.Hutao.Data`, then run the `Update-Portable.cmd` in that edition's folder. To switch editions, close the running instance and open the other folder's launcher. Keep private UIGF exports of your wishes. Legacy cloud backups are unavailable.
 
 This independent fork is unaffiliated with the original team. Third-party tools can affect game compatibility and account safety.
@@ -42,7 +44,7 @@ This independent fork is unaffiliated with the original team. Third-party tools 
 | 选择版本 | 适合谁 |
 | --- | --- |
 | **[GPTRefrash 原版 · 推荐](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/latest)** | 保留熟悉的操作布局，适合日常使用和原版用户升级。 |
-| **[Hutao GPT MD3重构版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231)** | 想体验分组导航、新首页和随明暗主题变化的壁纸衬底，可以选择这个版本。 |
+| **[Hutao GPT MD3重构版](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.201.270101)** | 想体验分组导航、新首页和随明暗主题变化的壁纸衬底，可以选择这个版本。 |
 
 ### 初次使用
 
@@ -59,6 +61,8 @@ This independent fork is unaffiliated with the original team. Third-party tools 
 </details>
 
 ### 更新和备份
+
+[把本地记录迁移到 MD3](docs/PORTABLE.md#将本地资料复制到-md3) 时请单独核对数据目录。复制后的配置可能仍指向原版数据库。
 
 退出程序，备份 `Snap.Hutao.Data`，再运行对应目录里的 `Update-Portable.cmd`。要切换版本，先退出当前程序，再打开另一目录的启动器。旧云备份服务已停用，建议单独导出并妥善保管 UIGF 祈愿记录。
 
