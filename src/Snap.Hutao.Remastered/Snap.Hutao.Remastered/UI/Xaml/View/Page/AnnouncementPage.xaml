@@ -1034,12 +1034,29 @@
                     </Grid>
                 </Border>
 
-                <Border Background="{ThemeResource NativeHomeCardBackgroundBrush}" Padding="12,4" CornerRadius="12">
-                    <HyperlinkButton HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                        AutomationProperties.AutomationId="EditionBanner"
-                        NavigateUri="https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases/tag/v2.0.200.261231">
-                        <TextBlock Text="{shuxm:ResourceString Name=EditionBanner}" TextWrapping="Wrap"/>
-                    </HyperlinkButton>
+                <Border x:Name="NoticePanel" Visibility="Collapsed"
+                    Background="{ThemeResource NativeHomeCardBackgroundBrush}" Padding="14,6,8,6" CornerRadius="12">
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <FontIcon x:Name="NoticeSymbol" FontSize="17" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            AutomationProperties.AccessibilityView="Raw"/>
+                        <TextBlock x:Name="NoticeText" Grid.Column="1" VerticalAlignment="Center"
+                            AutomationProperties.AutomationId="EditionBanner" TextWrapping="Wrap"/>
+                        <HyperlinkButton x:Name="NoticeAction" Grid.Column="2" Padding="6,4" MaxWidth="164"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" AutomationProperties.AutomationId="HomeNoticeLink"/>
+                        <Button x:Name="NoticeClose" Grid.Column="3" MinWidth="32" MinHeight="32" Padding="6"
+                            Style="{StaticResource SubtleButtonStyle}" Click="OnDismissHomeNotice"
+                            AutomationProperties.AutomationId="DismissHomeNotice"
+                            AutomationProperties.Name="{shuxm:ResourceString Name=ViewWindowExceptionClose}"
+                            ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewWindowExceptionClose}">
+                            <FontIcon Glyph="&#xE711;" FontSize="12"/>
+                        </Button>
+                    </Grid>
                 </Border>
                 <ItemsControl
                     x:Name="HutaoAnnouncementControl"

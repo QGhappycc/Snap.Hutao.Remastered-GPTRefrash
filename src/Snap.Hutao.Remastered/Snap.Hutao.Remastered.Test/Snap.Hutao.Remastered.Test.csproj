@@ -15,6 +15,8 @@
 
   <ItemGroup>
     <Compile Include="../Snap.Hutao.Remastered/Core/Graphics/Imaging/MemoryBufferByteAccess.cs" Link="Production/MemoryBufferByteAccess.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Service/Announcement/HomeNoticeFeed.cs" Link="Production/Notices/HomeNoticeFeed.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Service/Announcement/HomeNoticeClient.cs" Link="Production/Notices/HomeNoticeClient.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Core/LifeCycle/InterProcess/StartupPipeName.cs" Link="Production/StartupPipeName.cs" />
     <Compile Include="../Snap.Hutao.Remastered/UI/Xaml/ItemsSourceHelper.cs" Link="Production/ItemsSourceHelper.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Web/Hoyolab/Takumi/GameRecord/WorldExploration.cs" Link="Production/Http/WorldExploration.cs" />
