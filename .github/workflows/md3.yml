@@ -149,7 +149,7 @@ jobs:
           $root = Join-Path $env:RUNNER_TEMP 'Review'
           $version = (Get-Content "$root/portable-version.txt" -Raw).Trim()
           ./repair/Test-Launcher.ps1 -Version $version -Path $root
-      - name: Reapply the public MD3 update to the signed-out installation
+      - name: Reinstall MD3 and test the previous public updater with a signed-out profile
         if: env.HUTAO_MD3_PUBLIC == '1'
         shell: powershell
         run: ./Test-Md3Live.ps1
