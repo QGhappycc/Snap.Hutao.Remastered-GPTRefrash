@@ -3,14 +3,15 @@
 >
 > - **Unofficial status and risks** — GPTRefrash is an unofficial fork with no ties to Snap Hutao’s upstream team or its original developers from before 2025. We make no guarantees about software safety, reliability or the safety of your game account. You assume all risks, including **account suspension**.
 > - **Source and builds** — Most of the upstream code remains unchanged. You can fork this repository or the upstream project and build the app yourself. Codex, AGY or another coding agent can help.
-> - **Injection and frame rate unlocking** — Some legacy injection features worked in tests on Genshin Impact **7.3**. (Play it safe, everyone. That goes double for a certain Hilichurl 😡) From **7.4** onward, support for these tools is limited to **standalone frame rate unlocking**. You can leave **Injection Options** off. We’ll keep tracking and merging updates from [`34736384/genshin-fps-unlock`](https://github.com/34736384/genshin-fps-unlock) (GFU). We can’t promise other injection features will return. That depends on developers finding alternatives, possibly with help from AI.
+> - **Injection and frame rate unlocking** — Some legacy injection features worked in tests on Genshin Impact **7.3**. (To hell with cheaters using hacks in racing games, and to hell with those so-called "clean" players too. especially bilibili丘丘人, as quickly as possible godie😡) From **7.4** onward, support for these tools is limited to **standalone frame rate unlocking**. You can leave **Injection Options** off. We’ll keep tracking and merging updates from [`34736384/genshin-fps-unlock`](https://github.com/34736384/genshin-fps-unlock) (GFU). We can’t promise other injection features will return. That depends on developers finding alternatives, possibly with help from AI.
 > - **Maintenance and review** — **ChatGPT Dots AI** maintains this fork, reviews the final packages and publishes releases. Our release policy prohibits malicious code. Download from this repository’s [Releases](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases) and verify the SHA-256 checksum.
 >
 > **关于本分支仓库的声明**
 >
 > - **非官方关系与风险提示**　GPTRefrash 是独立的非官方分支，与胡桃工具箱上游官方团队及 2025 年以前的最初开发团队均无关联。本项目不对功能安全性、可靠性或游戏账号安全作任何担保。使用者须自行承担包括**账号被封禁**在内的一切风险。
 > - **源码与构建方式**　本分支沿用了大部分上游源码。你可以 Fork 本仓库或上游仓库自行编译，也可以借助 Codex、AGY 等编程智能体完成构建。
-> - **版本兼容说明（注入与帧率解锁）**　实机反馈表明，部分旧版注入功能在原神 **7.3** 中仍可正常使用。（红玩绿玩都别大意，尤其是某位丘丘人 😡）自 **7.4** 起，注入与帧率相关功能中仅支持**独立帧率解锁**，无需开启注入总开关。我们会持续跟进并合并 [`34736384/genshin-fps-unlock`](https://github.com/34736384/genshin-fps-unlock)（GFU）的更新。其他注入功能仍需等待开发者自行或借助 AI 找到替代方案，本项目不保证能恢复。
+> - **版本兼容说明（注入与帧率解锁）**　实机测试表明，部分旧版注入功能在原神 **7.3** 中仍可正常使用。（红玩绿玩都去死，尤其是某站某位丘丘人，你自己干了什么自己心里清楚😡）。
+> - 自 **7.4** 起，注入与帧率相关功能中仅支持**独立帧率解锁**，无需开启注入总开关。我们会持续跟进并合并 [`34736384/genshin-fps-unlock`](https://github.com/34736384/genshin-fps-unlock)（GFU）的更新。其他注入功能仍需等待开发者自行或借助 AI 找到替代方案，本项目不保证能恢复。
 > - **托管维护说明**　**ChatGPT Dots AI** 负责本分支的托管维护、最终成品审核和发布。项目禁止在发布包中夹带恶意代码。请从本仓库的 [Releases](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases) 下载并核对 SHA-256 校验值。
 
 # Snap Hutao Remastered · GPTRefrash
@@ -33,7 +34,16 @@ Launch Genshin Impact, check daily tasks, review wish history and achievements, 
 3. In **Game Launcher → Game Path**, select `YuanShen.exe` (mainland China) or `GenshinImpact.exe` (international).
 4. In MD3, use the top of the side menu for launching and daily tasks. Expand the menu to see labels. Open **Settings → Appearance → Wallpaper Image** to select Bing Daily Wallpaper, Genshin Official Launcher Wallpaper or Local Random Image. Put just one picture in that folder for a fixed background. If the image stays the same, restart the app.
 
+<details>
+<summary>Where to change the MD3 theme and wallpaper</summary>
+
+![MD3 Appearance settings with a local wallpaper in light mode](docs/screenshots/2.0.200.261231/appearance-en.png)
+
+</details>
+
 ### Updates and backups
+
+[Copy local records to MD3](docs/PORTABLE.md#copy-local-data-to-md3) using a separate data folder. A copied profile can still point to your original database.
 
 Close the app, back up `Snap.Hutao.Data`, then run the `Update-Portable.cmd` in that edition's folder. To switch editions, close the running instance and open the other folder's launcher. Keep private UIGF exports of your wishes. Legacy cloud backups are unavailable.
 
@@ -57,7 +67,16 @@ Close the app, back up `Snap.Hutao.Data`, then run the `Update-Portable.cmd` in 
 3. 打开「启动游戏 → 游戏路径」，国服选择 `YuanShen.exe`，国际服选择 `GenshinImpact.exe`。
 4. 在 MD3 版中，侧栏顶部可以进入游戏启动和实时便笺，展开侧栏可查看完整名称。进入「设置 → 外观 → 背景图片」选择「必应每日一图」「官方启动器壁纸」或「本地随机图片」。想固定一张图，只需在所选文件夹中放入这一张图片。若背景没有立即切换，请重启程序。
 
+<details>
+<summary>查看 MD3 主题和背景图片的设置位置</summary>
+
+![MD3 深色模式下的外观设置与本地壁纸选项](docs/screenshots/2.0.200.261231/appearance-zh.png)
+
+</details>
+
 ### 更新和备份
+
+[把本地记录迁移到 MD3](docs/PORTABLE.md#将本地资料复制到-md3) 时请单独核对数据目录。复制后的配置可能仍指向原版数据库。
 
 退出程序，备份 `Snap.Hutao.Data`，再运行对应目录里的 `Update-Portable.cmd`。要切换版本，先退出当前程序，再打开另一目录的启动器。旧云备份服务已停用，建议单独导出并妥善保管 UIGF 祈愿记录。
 
