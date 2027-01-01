@@ -63,9 +63,18 @@ def check_warning(lines):
         (zh, end, (r"账[号户]|帐号", r"源码|源代码", r"注入", r"ChatGPT Dots AI")),
     ):
         items = [i for i in range(start + 1, stop) if re.match(r"[-*+] +", quoted[i])]
-        if len(items) != 4:
-            raise ReadmeError(start + 1, "每种语言须保留四项警告，检查列表及每行开头的 >。")
-        for j, (i, next_i) in enumerate(zip(items, items[1:] + [stop])):
+        if len(items) < 4:
+            raise ReadmeError(start + 1, "每种语言须保留四个警告主题，检查列表及每行开头的 >。")
+
+        # Compatibility can span several bullets, with the GFU link in a later one.
+        # Keep the first two topics and the final maintenance notice separate.
+        for i, next_i in zip(items[2:-1], items[3:]):
+            part = " ".join(quoted[i:next_i])
+            if not re.search(r"\b(?:GFU|FPS|injection|frame[ -]?rate)\b|注入|帧率", part, re.I):
+                raise ReadmeError(i + 1, "兼容性说明的各项应与注入、帧率解锁或 GFU 相关。")
+
+        topics = items[:3] + items[-1:]
+        for j, (i, next_i) in enumerate(zip(topics, topics[1:] + [stop])):
             item = " ".join(quoted[i:next_i])
             if not re.search(terms[j], item, re.I):
                 raise ReadmeError(i + 1, "请按对应语言依次保留账号风险、源码构建、注入与帧率兼容性、维护审核说明。")
@@ -108,4 +117,4 @@ if __name__ == "__main__":
     except ReadmeError as error:
         print(f"::error file=README.md,line={error.line}::{error}")
         raise SystemExit(1)
-    print("README OK: bilingual warning (4 + 4), English before Simplified Chinese.")
+    print("README OK: bilingual warning (four topics per language), English before Simplified Chinese.")

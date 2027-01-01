@@ -29,6 +29,26 @@ class ReadmeTests(unittest.TestCase):
         check_readme(README.replace("下载便携版。", "下载 GPT 或 MD3 便携版。"))
         check_readme(README + "\n<details>\n\n## English\n\n</details>\n")
 
+    def test_compatibility_can_span_bullets_in_either_language(self):
+        zh = ZH.replace("注入与帧率兼容性及", "注入功能的实测情况。\n> - 仅支持独立帧率解锁，详见")
+        en = EN.replace("Injection and frame rate compatibility with",
+                        "Injection compatibility.\n> - Standalone frame rate unlocking.\n> - See")
+        check_readme(README.replace(ZH, zh))
+        check_readme(README.replace(EN, en))
+        check_readme(README.replace(ZH, zh).replace(EN, en))
+
+    def test_split_compatibility_still_requires_all_topics_and_the_link(self):
+        split = README.replace("注入与帧率兼容性及", "注入功能说明。\n> - 帧率支持详见")
+        missing_link = split.replace(f"帧率支持详见 {GFU}", "帧率支持详见 GFU")
+        with self.assertRaisesRegex(ReadmeError, "GFU 上游链接"):
+            check_readme(missing_link)
+        for item in ("提醒账号风险。", "从源码构建。", "注入功能说明。", "ChatGPT Dots AI 负责审核。"):
+            with self.subTest(item=item), self.assertRaises(ReadmeError):
+                check_readme(split.replace("> - " + item, ">"))
+        for position in ("注入功能说明。", "帧率支持详见"):
+            with self.subTest(position=position), self.assertRaises(ReadmeError):
+                check_readme(split.replace(position, "其他公告。\n> - " + position))
+
     def test_missing_or_hidden_warning(self):
         for example in ("", "# Title\n" + README, README.replace(WARNING, ""),
                         README.replace("WARNING", "NOTE"), f"<details>\n{README}\n</details>",
