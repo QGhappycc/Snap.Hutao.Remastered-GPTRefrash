@@ -1,0 +1,41 @@
+{
+  "enabled": true,
+  "announcements": [
+    {
+      "id": "original-md3-invite",
+      "enabled": true,
+      "target": "original",
+      "type": "update",
+      "message": {
+        "zh-CN": "想换个界面？试试 Hutao GPT MD3 重构版，体验分组导航和新首页。",
+        "zh-Hant": "想換個介面？試試 Hutao GPT MD3 重構版，體驗分組導覽和新首頁。",
+        "en": "Try Hutao GPT MD3 for a new Home layout and grouped navigation."
+      },
+      "buttonText": {
+        "zh-CN": "体验 MD3",
+        "zh-Hant": "體驗 MD3",
+        "en": "Get MD3"
+      },
+      "url": "https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases",
+      "dismissible": true
+    },
+    {
+      "id": "md3-welcome",
+      "enabled": true,
+      "target": "md3",
+      "type": "info",
+      "message": {
+        "zh-CN": "欢迎使用 Hutao GPT MD3 重构版。可在「设置 → 外观」更换首页壁纸。",
+        "zh-Hant": "歡迎使用 Hutao GPT MD3 重構版。可在「設定 → 外觀」更換首頁桌布。",
+        "en": "Welcome to Hutao GPT MD3. Choose your wallpaper in Settings → Appearance."
+      },
+      "buttonText": {
+        "zh-CN": "使用指南",
+        "zh-Hant": "使用指南",
+        "en": "Quick start"
+      },
+      "url": "https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash#readme",
+      "dismissible": true
+    }
+  ]
+}
