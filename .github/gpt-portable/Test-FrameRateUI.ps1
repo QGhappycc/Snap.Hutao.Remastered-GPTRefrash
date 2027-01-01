@@ -47,7 +47,7 @@ if ($Mode -ne 'Update') {
 }
 if ($Mode -eq 'Previous') {
     Set-DisposableCase 'previous'
-    Write-Output '::notice::Initialized a genuine 0.2.13 profile with admin opt-out, independent FPS and saved 144/30 FPS'
+    Write-Output '::notice::Initialized a genuine 0.2.14 profile with admin opt-out, independent FPS and saved 144/30 FPS'
     return
 }
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes

@@ -99,7 +99,7 @@ try {
     if ($Offline) {
         Write-Output "::notice::$Mode verified the bilingual retry page after a simulated GitHub connection failure"
     } else {
-        Write-Output "::notice::$Mode verified GitHub release $expected in the real startup WebView2 window after upgrading from 0.2.13"
+        Write-Output "::notice::$Mode verified GitHub release $expected in the real startup WebView2 window after upgrading from 0.2.14"
     }
 } finally {
     if ($process -and !$process.HasExited) {
