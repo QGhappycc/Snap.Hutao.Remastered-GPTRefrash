@@ -1,15 +1,17 @@
 > [!WARNING]
-> **About Snap Hutao Remastered · GPTRefrash**
+> **About this fork**
 >
-> ChatGPT Dots AI maintains and publishes GPTRefrash independently of the original Snap Hutao team. Third-party tools can affect game stability and **put your account at risk of suspension**. We cannot guarantee that features will work reliably or that your account will remain safe. Use them at your own discretion.
+> - **Unofficial status and risks** — GPTRefrash is an unofficial fork with no ties to Snap Hutao’s upstream team or its original developers from before 2025. We make no guarantees about software safety, reliability or the safety of your game account. You assume all risks, including **account suspension**.
+> - **Source and builds** — Most of the upstream code remains unchanged. You can fork this repository or the upstream project and build the app yourself. Codex, AGY or another coding agent can help.
+> - **Injection and frame rate unlocking** — Some legacy injection features worked in tests on Genshin Impact **7.3**. (Play it safe, everyone. That goes double for a certain Hilichurl 😡) From **7.4** onward, support for these tools is limited to **standalone frame rate unlocking**. You can leave **Injection Options** off. We’ll keep tracking and merging updates from [`34736384/genshin-fps-unlock`](https://github.com/34736384/genshin-fps-unlock) (GFU). We can’t promise other injection features will return. That depends on developers finding alternatives, possibly with help from AI.
+> - **Maintenance and review** — **ChatGPT Dots AI** maintains this fork, reviews the final packages and publishes releases. Our release policy prohibits malicious code. Download from this repository’s [Releases](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases) and verify the SHA-256 checksum.
 >
-> Earlier tests covered some legacy injection features on Genshin Impact **7.3**. These features may stop working from **7.4** onward. You can use **Unlock frame rate** with **Injection Options** turned off.
+> **关于本分支仓库的声明**
 >
-> **关于胡桃工具箱 GPTRefrash 分支**
->
-> GPTRefrash 由 ChatGPT Dots AI 独立维护和发布，与原胡桃团队无隶属关系。使用第三方工具可能影响游戏稳定性，并有**账号被封禁的风险**。项目不保证功能可用性、可靠性或账号安全，请自行评估风险。
->
-> 此前的实机反馈表明，部分旧版注入功能在原神 **7.3** 中可以使用，从 **7.4** 起可能失效。如只需解锁帧率，可保持注入总开关关闭，单独开启「帧率解锁」。
+> - **非官方关系与风险提示**　GPTRefrash 是独立的非官方分支，与胡桃工具箱上游官方团队及 2025 年以前的最初开发团队均无关联。本项目不对功能安全性、可靠性或游戏账号安全作任何担保。使用者须自行承担包括**账号被封禁**在内的一切风险。
+> - **源码与构建方式**　本分支沿用了大部分上游源码。你可以 Fork 本仓库或上游仓库自行编译，也可以借助 Codex、AGY 等编程智能体完成构建。
+> - **版本兼容说明（注入与帧率解锁）**　实机反馈表明，部分旧版注入功能在原神 **7.3** 中仍可正常使用。（红玩绿玩都别大意，尤其是某位丘丘人 😡）自 **7.4** 起，注入与帧率相关功能中仅支持**独立帧率解锁**，无需开启注入总开关。我们会持续跟进并合并 [`34736384/genshin-fps-unlock`](https://github.com/34736384/genshin-fps-unlock)（GFU）的更新。其他注入功能仍需等待开发者自行或借助 AI 找到替代方案，本项目不保证能恢复。
+> - **托管维护说明**　**ChatGPT Dots AI** 负责本分支的托管维护、最终成品审核和发布。项目禁止在发布包中夹带恶意代码。请从本仓库的 [Releases](https://github.com/QGhappycc/Snap.Hutao.Remastered-GPTRefrash/releases) 下载并核对 SHA-256 校验值。
 
 # Snap Hutao Remastered · GPTRefrash
 
