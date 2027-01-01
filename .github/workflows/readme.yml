@@ -1,0 +1,39 @@
+name: README guard
+
+on:
+  push:
+    branches: [main, 'release/0.2.*', release/md3]
+    paths:
+      - README.md
+      - AGENTS.md
+      - .github/readme/**
+      - .github/workflows/readme.yml
+  pull_request:
+    branches: [main, 'release/0.2.*', release/md3]
+    paths:
+      - README.md
+      - AGENTS.md
+      - .github/readme/**
+      - .github/workflows/readme.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    name: README warning and language order
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /README.md
+            /.github/readme/
+          sparse-checkout-cone-mode: false
+      - name: Validate the pinned warning and bilingual guide
+        run: python3 -I .github/readme/check_readme.py
+      - name: Test valid and invalid README examples
+        run: python3 -I -m unittest discover -s .github/readme -v
